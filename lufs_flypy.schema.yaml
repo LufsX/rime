@@ -4,7 +4,7 @@
 schema:
   schema_id: lufs_flypy
   name: 小鹤双拼
-  version: "2025-04-25"
+  version: "2026-11-29"
   author:
     - double pinyin layout by 鶴
     - Rime schema by 佛振 <chen.sst@gmail.com>

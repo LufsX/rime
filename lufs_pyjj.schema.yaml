@@ -4,7 +4,7 @@
 schema:
   schema_id: lufs_pyjj
   name: 拼音加加双拼
-  version: "2025-04-25"
+  version: "2026-11-29"
   author:
     - Modified by Lufs_X <i@isteed.cc>
   description: |

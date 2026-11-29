@@ -1,7 +1,7 @@
 # Rime default settings
 # encoding: utf-8
 
-config_version: "2025-04-25"
+config_version: "2026-11-29"
 
 schema_list:
   - schema: lufs_flypy # 小鹤双拼
