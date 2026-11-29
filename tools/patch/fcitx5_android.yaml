@@ -1,0 +1,5 @@
+# 小企鹅输入法（Fcitx5 for Android）手机端补丁
+# 数字 0-9（含小键盘）直接上屏；联想候选时空格只上屏空格。
+# 用法：手机 Rime 用户目录下，为每个启用方案各建 <schema_id>.custom.yaml，写入下面 patch 后重新部署。
+patch:
+  engine/processors/@before 0: "lua_processor@*fcitx5_mobile"
