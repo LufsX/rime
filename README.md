@@ -1,6 +1,8 @@
 # [Rime](https://blog.isteed.cc/post/rime-2022/)
 
-# 预览
+这是一套开箱即用的 Rime 简体中文输入法配置，覆盖全拼和常见双拼，自带整理好的四层词库、长句语言模型 `qwen-zh-hans.gram` 以及上屏联想库 `predict.db`。
+
+## 预览
 
 <img src="https://cdn.isteed.cc/img/rime-2022/pn1.png" width="50%" /><img src="https://cdn.isteed.cc/img/rime-2022/pn2.png" width="50%" />
 <img src="https://cdn.isteed.cc/img/rime-2022/pn3.png" width="50%" /><img src="https://cdn.isteed.cc/img/rime-2022/pn4.png" width="50%" />
@@ -8,71 +10,64 @@
 <img src="https://cdn.isteed.cc/img/rime-2022/fn1.png" width="50%" /><img src="https://cdn.isteed.cc/img/rime-2022/fn2.png" width="50%" />
 <img src="https://cdn.isteed.cc/img/rime-2022/fn3.png" width="50%" /><img src="https://cdn.isteed.cc/img/rime-2022/fn4.png" width="50%" />
 
-# 使用
+## 安装与定制
 
-安装方法见 [仓库 Wiki](https://github.com/LufsX/rime/wiki/安装输入法方案) 或见 [我的 Rime 配置文件](https://blog.isteed.cc/post/rime-2022/#安装)～
+- **安装步骤**：参考 [仓库 Wiki 安装指南](https://github.com/LufsX/rime/wiki/安装输入法方案) 或博客文章 [我的 Rime 配置文件](https://blog.isteed.cc/post/rime-2022/#安装)
+- **进阶定制**：参考 [仓库 Wiki 定制指南](https://github.com/LufsX/rime/wiki/定制指南) 与 [鼠须管配置使用](https://blog.isteed.cc/post/squirrel-customization-2022/)
+- **皮肤与排序**：参考 [macOS 皮肤预览](<https://github.com/LufsX/rime/wiki/皮肤预览(macOS)>) 与 [候选排序说明](https://github.com/LufsX/rime/wiki/候选排序)
 
-# 定制
+## 主要特性
 
-定制方法见 [仓库 Wiki](https://github.com/LufsX/rime/wiki/定制指南) 及 [鼠须管配置使用](https://blog.isteed.cc/post/squirrel-customization-2022/)～
+### 输入方案与日常体验
 
-# 特性
+- 提供朙月拼音全拼，以及小鹤、微软、自然码、拼音加加四套双拼；全拼额外开启了按键纠错与拼写容错
+- 支持常见模糊音、Emoji 滤镜、按需简繁切换与 `custom_phrase.txt` 自定义短语
+- 支持中英混输自动补空格，默认关闭，可在方案菜单开启 `auto_space`
+- 内置日期 `date`、时间 `time`、星期 `week`、时间戳 `timestamp`、以词定字与 `U` 前缀 Unicode 输入，详见 [Lua 扩展说明](lua/README.md)
 
-- 全拼 + 常见双拼
-- 支持常见的模糊音
-- 支持 Emoji 输入
-- 「朙月拼音」支持按键纠错与容错拼写
-- 快捷输入（日期 `date`，星期 `week`，时间 `time`，时间戳 `timestamp` 等）
-- 以词定字
-- 好看的皮肤～
-  - 详见 [仓库 Wiki](<https://github.com/LufsX/rime/wiki/皮肤预览(macOS)>) 或 [我的 Rime 配置文件](https://blog.isteed.cc/post/rime-2022/#皮肤)～
+### 词库、语言模型与联想
 
----
+- **四层词库**：共 16 个分库、`343,687` 条词，约 `8.98 MiB`。按基础、扩展、专业领域、流行兴趣拆分，不需要的词库可以在 `extended.dict.yaml` 里直接注释掉，全词库均由 `Qwen3.8 27B` 进行复核，详见 [词库说明](dicts/README.md)
+- **长句语言模型**：自带 `14.51 MiB` 的 `qwen-zh-hans.gram`，使用 `Qwen3.5 35B A3B Base` 模型蒸馏得到，用于改善整句连打与开启模糊音时的首选准确率
+- **上屏联想**：自带 `2.27 MiB` 的 `predict.db`，使用 Rime 官方 `librime-predict` 插件。部署后按 <kbd>F2</kbd> 打开方案菜单勾选「联想」即可启用，推荐手机使用；继续打字、敲标点或按 <kbd>Esc</kbd> 会自动收起候选
 
-- 词库总大小仅 `9.7MB`
-- 极简的简体字典
-- 自带长句模型
-- 全简体词库
-- THUOCL 词库
-- 萌娘百科词库
-- 部分搜狗词库
-- 支持自定义词典（自造词）
+### 默认按键
 
----
+候选栏默认每页展示 4 个候选词，常用按键如下：
 
-- macOS 可使用 `Caps_Lock` 切换系统英文输入法
-- Windows 默认 `Shift_R` 切换中英文输入（需按照安装说明取消注释）
-- 默认四候选项，便于选词
-- 按键绑定
-  - <kbd>;</kbd>：二选
-  - <kbd>'</kbd>：三选
-  - <kbd>Tab</kbd> / <kbd>+</kbd>：下一页
-  - <kbd>Shift</kbd> + <kbd>Tab</kbd> / <kbd>-</kbd>：上一页
-  - <kbd>[</kbd>：选中词组的第一个字
-  - <kbd>]</kbd>：选中词组的最后一个字
-- 四种候选排序选择
-  - 详见 [仓库 Wiki](https://github.com/LufsX/rime/wiki/候选排序)
+<!--prettier-ignore-->
+| 按键 | 平台或范围 | 作用 |
+| --- | --- | --- |
+| <kbd>;</kbd> / <kbd>'</kbd> | 通用 | 二选 / 三选 |
+| <kbd>Tab</kbd> 或 <kbd>+</kbd> | 通用 | 下一页 |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd> 或 <kbd>-</kbd> | 通用 | 上一页 |
+| <kbd>[</kbd> / <kbd>]</kbd> | 通用 | 以词定字，分别上屏当前词的首字或尾字 |
+| <kbd>Caps_Lock</kbd> | macOS | 切换系统英文输入法 |
+| <kbd>Shift_R</kbd> | Windows | 切换中英文输入，需按安装说明取消对应注释 |
 
-# 待办
+## 维护与文档
 
-- [x] 更新搜狗词库（已实现 Github Action 自动更新）
-- [x] 添加深色主题
-- [x] 添加 Emoji 支持
-- [x] ~~添加「[同文输入法](https://github.com/osfans/trime)」支持~~
-- [x] 添加模糊拼音支持
-- [x] 更好的适配「小狼毫」（Thanks [@luminosara](https://github.com/LufsX/rime/pull/22)、[@fbewivpjsbsby](https://github.com/LufsX/rime/discussions/29)）
-- [x] 更多双拼方案的支持
-- [x] ~~更好的适配「同文输入法」~~ [fcitx5-android](https://github.com/fcitx5-android/fcitx5-android) 支持～
-- [x] 脚本自动部署/更新（使用 [东风破 /plum/](https://github.com/rime/plum)）
-- [x] 已有主题的深色支持
-- [x] fcitx5-rime 支持（发现本来就适配的很完善，不需要改东西）
-- [x] 更好的词库与词频？
-- [ ] 优化中文单字词库可能的缺字
+日常使用直接部署即可，不需要跑任何脚本。如果你打算自己同步词库、重算词频或折腾模型，相关脚本和记录都在 [tools/](tools/README.md) 下：
+
+- [词库分层、词频标定与联想构建](tools/docs/lexicon-and-freq.md)
+- [语言模型蒸馏与审计记录](tools/docs/gram-distillation.md)
+- [基准测试与历史版本对比](tools/docs/benchmarks.md)
+- [本地缓存与模型调用总账](tools/docs/assets-and-resources.md)
+
+## 待办
+
+- [x] 本地脚本按需同步搜狗与上游词库
+- [x] 完善深色主题适配
+- [x] 支持 Emoji 与模糊拼音
+- [x] 适配小狼毫、fcitx5-rime 与 [fcitx5-android](https://github.com/fcitx5-android/fcitx5-android)，感谢 [@luminosara](https://github.com/LufsX/rime/pull/22) 与 [@fbewivpjsbsby](https://github.com/LufsX/rime/discussions/29)
+- [x] 补齐主流双拼方案与 [东风破 /plum/](https://github.com/rime/plum) 配方
+- [x] 重整四层词库、词频与语言模型
+- [ ] 持续补全生僻单字缺字
 - [ ] 反查支持
 
-欢迎提 ISSUE/PR/DISCUSSIONS 哈～
+欢迎提 Issue、PR 或在 Discussions 交流～
 
-# 感谢/参考
+## 致谢与参考
 
 - [BlindingDark/rime-lua-select-character](https://github.com/BlindingDark/rime-lua-select-character)
 - [KyleBing/rime-wubi86-jidian](https://github.com/KyleBing/rime-wubi86-jidian/)
