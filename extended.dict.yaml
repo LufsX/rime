@@ -6,31 +6,30 @@
 
 ---
 name: extended
-version: "2026-11-26"
+version: "2026-11-28"
 
 import_tables:
   # ======================== L1 基础层（必开） ========================
   - dicts/base_chars       # 通用规范汉字表（唯一单字源）
-  - dicts/base_core        # 现代汉语核心常用短词（≤4 字）
+  - dicts/base_core        # 现代汉语核心常用词
 
   # ======================== L2 扩展层（推荐默认开启） ========================
-  - dicts/ext_common       # 现代汉语通用补充短词（≤4 字）
-  - dicts/ext_idiom        # 成语俗语（≤4 字）
-  - dicts/ext_poem         # 精选常见古诗词名句（5–7 字）
-  - dicts/ext_place        # 地名（≤4 字）
-  - dicts/ext_person       # 历史与常见人名（≤4 字）
+  - dicts/ext_common       # 现代汉语通用补充词
+  - dicts/ext_idiom        # 成语俗语与惯用语
+  - dicts/ext_poem         # 精选常见古诗词名句
+  - dicts/ext_place        # 地名与机构
+  - dicts/ext_person       # 历史与常见人名
 
   # ======================== L3 专业领域层（按职业/场景开关） ========================
-  - dicts/domain_it        # IT / 互联网术语（≤5 字）
-  - dicts/domain_cs_ai     # CS / AI 前沿术语（≤5 字，Qwen3.8-27B 生成）
-  - dicts/domain_finance   # 财经金融（≤4 字）
-  - dicts/domain_medical   # 医学药学（≤4 字）
-  - dicts/domain_food      # 饮食菜品（≤4 字）
-  - dicts/domain_animal    # 动物生物（≤4 字）
+  - dicts/domain_tech      # IT / CS / AI 与计算机工程术语
+  - dicts/domain_finance   # 财经金融
+  - dicts/domain_medical   # 医学药学
+  - dicts/domain_food      # 饮食菜品
+  - dicts/domain_animal    # 动物生物
 
   # ======================== L4 流行 / 兴趣 / 补全层（按个人偏好开关） ========================
-  - dicts/extra_net        # 网络热词与流行语（≤4 字）
-  - dicts/extra_acg        # ACG / 二次元（萌娘百科 + 东方 Project，≤4 字）
-  - dicts/extra_minecraft  # Minecraft 词条（≤4 字）
-  - dicts/extra_emoji      # Emoji 触发补全短词（≤4 字，仅主库未覆盖词）
+  - dicts/extra_net        # 网络热词与流行语（本地同步 ≤5 字）
+  - dicts/extra_acg        # ACG / 二次元（萌娘百科 + 东方 Project，本地同步 ≤4/5 字）
+  - dicts/extra_minecraft  # Minecraft 词条（本地同步 ≤6 字）
+  - dicts/extra_emoji      # Emoji 触发补全（仅主库未覆盖词，权重上限 2,000）
 ...
