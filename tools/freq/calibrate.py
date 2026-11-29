@@ -32,6 +32,10 @@ EVERYDAY_PATHS = (TOOLS / "predict" / "overrides.tsv", TOOLS / "predict" / "ever
 SCHEMA = 4
 MAX_WEIGHT = 100_000_000
 HAN = re.compile(r"[\u3400-\u9fff\U00020000-\U000323af]")
+REFERENCE_TIERS = ("base_core", "ext_common")
+REFERENCE_MIN_WEIGHT = 10_000
+REFERENCE_RATIO_LIMIT = 16.0
+REFERENCE_MIX = 0.5
 
 # 按字长（2–8 字独立分桶）对齐到 Rime 词典权重对数空间，保持单调平滑阶梯。
 TARGET_MEDIAN = {"2": 10.2, "3": 9.4, "4": 9.2, "5": 6.2, "6": 5.7, "7": 5.3, "8": 4.9}
@@ -387,8 +391,7 @@ def save_json(path: Path, value: dict, compress: bool = False, indent: int | Non
         temporary_path.unlink(missing_ok=True)
 
 
-def load_weights() -> dict:
-    path = CACHE / "weights.json.gz"
+def load_weights(path: Path = CACHE / "weights.json.gz") -> dict:
     with gzip.open(path, "rt", encoding="utf-8") as source:
         data = json.load(source)
     if data.get("schema") != SCHEMA:
@@ -475,6 +478,70 @@ def apply_weights(
         return words.get(word, current if current is not None else 1)
 
     process_all(str(directory), weight_for=weight_for)
+
+
+def align_reference(args) -> None:
+    """用参考词频离线校准已有通用词的权重。"""
+    if args.base_weights.resolve() == args.weights_out.resolve():
+        raise ValueError("基线缓存和输出缓存必须使用不同路径")
+    data = load_weights(args.base_weights)
+    if "reference_alignment" in data:
+        raise ValueError("请使用未经参考词频校准的基线缓存")
+
+    _, _, word_pinyins, py_groups = read_lexicon(args.dict_dir)
+    protected = {word for word, _ in load_homophone_calibrations()}
+    protected.update(word for word, _ in load_polyphone_weights()[1])
+    eligible = {
+        (word, pinyin): stem
+        for pinyin, rows in py_groups.items()
+        for stem, word, _ in rows
+        if stem in REFERENCE_TIERS and 2 <= len(word) <= 4 and word not in protected
+    }
+    words = data["words"]
+    readings = data.setdefault("word_readings", {})
+    updates: dict[str, dict[str, int]] = defaultdict(dict)
+    max_shift = math.log(REFERENCE_RATIO_LIMIT)
+    for word, pinyin, reference_weight in read_dict(str(args.reference))[1]:
+        if reference_weight is None or reference_weight < REFERENCE_MIN_WEIGHT:
+            continue
+        stem = eligible.pop((word, pinyin), None)
+        if stem is None or word not in words:
+            continue
+        baseline = readings.get(f"{word}\t{pinyin}", words[word])
+        if not 0 < baseline < reference_weight:
+            continue
+        shift = min(max_shift, math.log(reference_weight / baseline))
+        ceiling = max(baseline, TIER_PRIORS[stem][1])
+        weight = integer_weight(baseline * math.exp(REFERENCE_MIX * shift), ceiling)
+        if weight != baseline:
+            updates[word][pinyin] = weight
+
+    if not updates:
+        raise ValueError("参考词典与基线缓存没有需要校准的共有词条")
+    for word, changed_readings in sorted(updates.items()):
+        adjusted = {
+            pinyin: changed_readings.get(pinyin, readings.get(f"{word}\t{pinyin}", words[word]))
+            for pinyin in sorted(word_pinyins[word])
+        }
+        words[word] = max(adjusted.values())
+        for pinyin, weight in adjusted.items():
+            key = f"{word}\t{pinyin}"
+            if weight == words[word]:
+                readings.pop(key, None)
+            else:
+                readings[key] = weight
+
+    data["reference_alignment"] = {
+        "reference": args.reference.name,
+        "tiers": REFERENCE_TIERS,
+        "mix": REFERENCE_MIX,
+        "ratio_limit": REFERENCE_RATIO_LIMIT,
+        "min_reference": REFERENCE_MIN_WEIGHT,
+        "boost_only": True,
+    }
+    save_json(args.weights_out, data, compress=True)
+    apply_weights(args.dict_dir, data, only_words=set(updates))
+    print(f"[frequency] aligned {len(updates):,} existing words using {args.reference.name}", flush=True)
 
 
 def build(args) -> None:
@@ -608,6 +675,8 @@ def build(args) -> None:
             "words": dict(sorted(merged_words.items())),
             "word_readings": dict(sorted(merged_readings.items())),
         }
+        if cached_data is not None and "reference_alignment" in cached_data:
+            data["reference_alignment"] = cached_data["reference_alignment"]
         # 默认仅在操作仓库词库目录时更新本地缓存；显式指定 --weights-out 时写到指定路径供 sync.py 原子提交。
         # 首次无缓存且存在待标定词时，即使本次 0 个拿到评分，也保存排除待补标词的旧词基线，便于补齐评分后自动补标。
         weights_target = args.weights_out
@@ -751,9 +820,18 @@ def main() -> None:
             selection.add_argument("--words", nargs="+", help="仅给这些词请求模型分数")
             selection.add_argument("--words-file", type=Path, help=argparse.SUPPRESS)
             command.add_argument("--weights-out", type=Path, default=None, help=argparse.SUPPRESS)
+        if name == "apply":
+            command.add_argument("--weights-file", type=Path, default=CACHE / "weights.json.gz")
+    alignment = commands.add_parser("align-reference", help="使用本地参考词频校准已有通用词")
+    alignment.add_argument("--dict-dir", type=Path, default=Path(DICTS_DIR))
+    alignment.add_argument("--reference", type=Path, required=True, help="提供数值权重的参考 Rime 词典")
+    alignment.add_argument("--base-weights", type=Path, required=True, help="未经参考校准的基线权重缓存")
+    alignment.add_argument("--weights-out", type=Path, required=True, help="校准后缓存的输出路径")
     args = parser.parse_args()
     if args.command == "apply":
-        apply_weights(args.dict_dir, load_weights())
+        apply_weights(args.dict_dir, load_weights(args.weights_file))
+    elif args.command == "align-reference":
+        align_reference(args)
     elif args.command == "status":
         show_status(args)
     else:
