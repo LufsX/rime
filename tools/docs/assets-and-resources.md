@@ -1,72 +1,49 @@
 # 缓存资产与算力总账
 
-这份清单和统计由 [`tools/docs/update_ledger.py`](update_ledger.py) 根据模板 [`templates/assets-and-resources.md`](templates/assets-and-resources.md) 扫描 `tools/.cache/` 自动渲染生成。修改版式或说明文字请直接编辑模板文件，再执行 `python3 tools/docs/update_ledger.py` 刷新；跑完词频、联想或对比打分脚本后也会自动更新。
+本文档由 [`tools/docs/update_ledger.py`](update_ledger.py) 依据模板 [`templates/assets-and-resources.md`](templates/assets-and-resources.md) 生成。
 
-## 本地缓存清单
+## 核心数据
 
-`tools/.cache/` 已加入 `.gitignore`，目前共占用 `799 MiB`。
+以下为重建模型所需的原始概率与语料数据，请勿删除：
 
-### 模型蒸馏、打分与语料缓存
-
-这部分共占 `792 MiB`，保存着重编模型必需的原始概率数据，请勿删除：
-
-| 路径 | 体积 | 内容与用途 |
+| 路径 | 体积 | 内容 |
 | --- | ---: | --- |
-| `tools/.cache/gram/qwen27b_clean.sqlite3` | 315 MiB | `Qwen3.8-27B` 句中对数概率 `2,163,846` 条与口语搭配 `44,244` 组，用于 `.gram` 同音、残片和条件桥接审计 |
-| `tools/.cache/gram/qwen35_v2/*.tsv` | 285 MiB | `Qwen3.5-35B-A3B-Base` 全词表主蒸馏结果，含 `stage1` `9,051,660`、`stage2` `187,957`、`rear` `70,382`、`unigrams` `308,571`，供 `.gram` 和 `predict.db` 共用 |
-| `tools/.cache/gram/qwen35_v24_inc/*.tsv` | 100 MiB | `Qwen3.5-35B-A3B-Base` 增量蒸馏结果，含 `stage1` `2,869,960`、`stage2` `72,596`、`bigram2` `58,626`、`rear` `44,040`、`unigrams` `372,441` |
-| `tools/.cache/frequency/scores.sqlite3` | 75 MiB | 三语境词频对数概率缓存 `848,906` 行，`tools/freq/` 与 `tools/gram/` 共用 |
-| `tools/.cache/gram/contrastive_v23/` | 8.1 MiB | 对比蒸馏训练集 `3,940` 句、盲测留出集 `758` 句、教师打分 `30,096` 条与句尾陷阱审计 `109` 条 |
-| `tools/.cache/frequency/{weights.json.gz,...}` | 5.3 MiB | `335,292` 个多字词的权重快照、单 token 词表、缺词审计 `20,726` 条与长词回收 `12,059` 条 |
-| `tools/.cache/predict/particles.sqlite3` | 2.0 MiB | `35,566` 个核心键的 `的/地/得` 条件概率缓存 |
-| `tools/.cache/gram/lexicon_tok_index.json` | 1.9 MiB | 分词索引缓存 |
+| `gram/qwen27b_clean.sqlite3` | 315 MiB | Qwen3.8-27B 句中对数概率 2,163,846 条、口语搭配 44,244 组，用于同音、残片与条件桥接审计 |
+| `gram/qwen35_v2/*.tsv` | 285 MiB | Qwen3.5-35B 全词表主蒸馏：`stage1` 9,051,660、`stage2` 187,957、`rear` 70,382、`unigrams` 308,571 |
+| `gram/qwen35_v24_inc/*.tsv` | 100 MiB | Qwen3.5-35B 增量蒸馏：`stage1` 2,869,960、`stage2` 72,596、`bigram2` 58,626、`rear` 44,040、`unigrams` 372,441 |
+| `frequency/scores.sqlite3` | 75 MiB | 三语境词频对数概率 848,906 行，`tools/freq/` 与 `tools/gram/` 共用 |
+| `gram/contrastive_v23/` | 8.1 MiB | 对比训练集 3,940 句、盲测留出集 758 句、教师打分 30,096 条、句尾陷阱 109 条 |
+| `frequency/weights.json.gz` 等 | 5.3 MiB | 335,292 个多字词权重快照、单 token 词表、缺词审计 20,726 条、长词回收 12,059 条 |
+| `predict/particles.sqlite3` | 2.0 MiB | 35,566 个核心键的 的/地/得 条件概率 |
+| `gram/lexicon_tok_index.json` | 1.9 MiB | 分词索引缓存 |
 
-### 编译二进制与评测产物
+## 离线重编
 
-这部分共占 `6.9 MiB`，删掉后可由脚本重新编译或导出：
-
-- `tools/.cache/native_predict/{build_predict, dump_predict, dump_predict.cc, lookup_predict}`：`predict.db` 编译和往返校验程序。
-- `tools/.cache/predict/predict.tsv`：体积 `2.7 MiB`，供 `tools/predict/validate.py` 对照校验。
-- `tools/.cache/bench/{rime_probe, history_unified_eval.json, v22_fuzzy_matrix.json, v23_fuzzy_matrix.json, v23_tier_refactor_report.json, v26_full_report.json, v26_fuzzy_matrix.json}`：`librime` 评测探针与各轮基准测试报告。
-- `tools/.cache/frequency/{top1_probe*, prediction-controls*, real_typing_audit.py, rime_api.h}`：词库拆词与联想状态机回归探针。
-
----
-
-## 离线重编命令
-
-只要本地缓存齐全，下面几步都可以在本机直接跑完，不需要再请求推理服务：
+缓存齐全时，以下步骤均可在本机完成，无需请求推理服务：
 
 ```bash
-# 重编语言模型基础包
-python3 tools/gram/assemble_qwen35_v2.py --name candidate \
-  --inc-dir tools/.cache/gram/qwen35_v24_inc --inc-cap 5 --inc-min-clp -4.8 --inc-min-pmi 3.8 \
-  --cap-char 64 --rear-traps tools/.cache/gram/contrastive_v23/rear_traps.json --rear-trap-margin 0.8 \
-  --enable-bigram2 --b2-min-plp -15.5 --b2-margin 0.0 --b2-hi 138000
-
-# 从快照回写全部词库权重
+# 重建语言模型基础包
+python3 tools/gram/assemble_qwen35_v2.py --name candidate --inc-dir tools/.cache/gram/qwen35_v24_inc --inc-cap 5 --inc-min-clp -4.8 --inc-min-pmi 3.8 --cap-char 64 --rear-traps tools/.cache/gram/contrastive_v23/rear_traps.json --rear-trap-margin 0.8 --enable-bigram2 --b2-min-plp -15.5 --b2-margin 0.0 --b2-hi 138000
+# 从快照回写词库权重
 python3 tools/freq/calibrate.py apply
-
 # 重建并校验 predict.db
-python3 tools/predict/build.py
-python3 tools/predict/validate.py
+python3 tools/predict/build.py && python3 tools/predict/validate.py
 ```
 
----
+## 算力总账
 
-## 模型调用与计算总账
-
-整个开发和迭代周期的模型用量，跨库复用的打分记录已经去重，HTTP 请求数按脚本运行时的实际批大小折算。
+统计口径：跨库复用的打分已去重，HTTP 请求数按实际批大小折算。`Qwen3.8-27B-Fast` 与 `Qwen3.8-27B` 为同一模型的两个部署，合并计。
 
 ### 总体规模
 
-| 模型或引擎 | 运行方式 | 主要用途 | 累计用量 |
+| 模型 | 运行方式 | 主要用途 | 累计用量 |
 | --- | --- | --- | --- |
-| `Qwen3.8-27B` 与 `27B-Fast` | vLLM 批量并发接口 | 三语境词频标定、词库清洗分类、`.gram` 同音与条件桥接审计、对比判别、`predict.db` 生成重排与虚词门控 | 正式管线评估 **`434.8 万` 条**，约 **`13.9 万次` 请求**；连同早期探索共约 **`802 万` 条** / **`31.6 万次` 请求** |
-| `Qwen3.5-35B-A3B-Base` | `llama.cpp` HTTP 与 `libllama` C++ 批前向 | v1 HTTP 蒸馏、v2 全词表主蒸馏、v2.4 增量与 `bigram2` 蒸馏 | 共 **`208.6 万` 条前向序列**，其中 HTTP `470,851` 次、原生批前向 `1,615,097` 条，累计计算 **`58.93 亿次`** 词元条件概率 |
-| 本机 `librime` | 原生 C 探针 `rime_probe` | 历史与消融 `.gram` 评测、5 方案 435 项基准、9 组模糊音矩阵、758 句盲测与同步首候选过滤 | 跑一轮 5 方案全量约 45–55s，9 组模糊音矩阵约 135s |
-| **合计** | — | — | 正式管线共约 **`61.0 万次` HTTP 请求**加 **`161.5 万` 条原生批前向**，合计约 **`643 万` 条序列评估**；连同探索阶段共约 **`78.7 万次` HTTP 请求** / **`1011 万` 条评估** |
+| Qwen3.8-27B（含 Fast 部署） | vLLM 批量并发接口 | 三语境词频标定、词库清洗分类、同音与条件桥接审计、对比判别、联想生成与重排 | 正式管线 434.8 万条、约 13.9 万次请求；连同早期探索约 802 万条、31.6 万次 |
+| Qwen3.5-35B-A3B-Base | `llama.cpp` HTTP 与 `libllama` C++ 批前向 | `.gram` 主蒸馏与增量蒸馏 | 208.6 万条前向序列，约 58.93 亿次词元条件概率 |
+| 本机 librime | 原生 C 探针 `rime_probe` | 5 方案基准、9 组模糊音矩阵、758 句盲测 | 单轮全量约 45–55 秒 |
+| 合计 | — | — | 正式管线约 61.0 万次 HTTP 请求、161.5 万条原生批前向，约 643 万条序列评估 |
 
-### `Qwen3.8-27B` 与 `27B-Fast` 分项明细
+### Qwen3.8-27B 分项明细
 
 | 阶段 | 状态 | 数据表或产物 | 去重样本数 | 接口与批大小 | 折合请求数 |
 | --- | --- | --- | ---: | --- | ---: |
@@ -82,11 +59,22 @@ python3 tools/predict/validate.py
 | 后训练模型开放续写试探 | 已中止 | 已清理 | `~81,000` | 上下文与句中评估 | `~9,600` |
 | **正式管线小计** | 在用项汇总 | — | **`4,348,365`** | — | **`~138,717`** |
 
-### `Qwen3.5-35B-A3B-Base` 蒸馏明细
+### Qwen3.5-35B-A3B-Base 蒸馏明细
 
-| 阶段 | 状态 | 推理方式与产物 | 前向序列数 | 词元概率计算量 | 原始产出规模 | 推理耗时 |
-| --- | --- | --- | ---: | ---: | --- | ---: |
-| v1 HTTP 蒸馏 | 已归档 | `llama-server` `--parallel 128` | `470,851` 次 HTTP | 受 `n_probs=120` 截断 | 314.1 MiB SQLite，已清理 | 约 45 min |
-| v2 全词表主蒸馏 | 在用 | `gram_distill.cc` `batch=128` 输出至 `qwen35_v2/` | `1,010,604` 条序列 | 39.16 亿次，共 `3,916,283,265` | `stage1` 905.2 万、`stage2` 18.8 万、`rear` 7.0 万、`unigrams` 30.9 万 | 30.1 min |
-| v2.4 增量与 `bigram2` 蒸馏 | 在用 | `gram_distill.cc` `batch=128` 输出至 `qwen35_v24_inc/` | `604,493` 条序列 | 19.77 亿次，共 `1,977,000,000` | `stage1` 287.0 万、`stage2` 7.26 万、`bigram2` 5.86 万、`rear` 4.40 万、`unigrams` 37.24 万 | 12.7 min |
-| **合计** | — | — | **`2,085,948`** | **`58.93 亿次`** | **1,303.6 万条原生记录** | **有效推理 1.46 h** |
+| 阶段 | 状态 | 推理方式与产物 | 前向序列数 | 词元概率计算量 | 原始产出规模 |
+| --- | --- | --- | ---: | ---: | --- |
+| v1 HTTP 蒸馏 | 已归档 | `llama-server` `--parallel 128` | `470,851` 次 HTTP | 受 `n_probs=120` 截断 | 314.1 MiB SQLite，已清理 |
+| v2 全词表主蒸馏 | 在用 | `gram_distill.cc` `batch=128` 输出至 `qwen35_v2/` | `1,010,604` 条序列 | 39.16 亿次，共 `3,916,283,265` | `stage1` 905.2 万、`stage2` 18.8 万、`rear` 7.0 万、`unigrams` 30.9 万 |
+| v2.4 增量与 `bigram2` 蒸馏 | 在用 | `gram_distill.cc` `batch=128` 输出至 `qwen35_v24_inc/` | `604,493` 条序列 | 19.77 亿次，共 `1,977,000,000` | `stage1` 287.0 万、`stage2` 7.26 万、`bigram2` 5.86 万、`rear` 4.40 万、`unigrams` 37.24 万 |
+| **合计** | — | — | **`2,085,948`** | **`58.93 亿次`** | **1,303.6 万条原生记录** |
+
+### 临时验证轮次
+
+以下两轮为模型改造的临时验证，均未发布，用量单列：
+
+| 时间 | 内容 | Qwen3.8-27B 用量 | Qwen3.5-35B-A3B-Base 用量 |
+| --- | --- | --- | --- |
+| 2026-11-29 | 跨词搭配重蒸馏与对比审计 | 约 821 次请求、24,469 条打分 | 207,793 语境、956,688 次双 token 展开，1,664.6 万条产出 |
+| 2026-11-30 | 定向扩词后的重蒸馏与对比审计 | 1,532 次请求、24,436 条打分 | 211,509 语境、972,954 次双 token 展开，1,707.9 万条产出 |
+
+两轮合计：Qwen3.8-27B 约 2,353 次请求、48,905 条打分；Qwen3.5-35B 419,302 语境、1,929,642 次展开、3,372.5 万条产出。
