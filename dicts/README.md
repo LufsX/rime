@@ -1,6 +1,6 @@
 # 词库说明
 
-`dicts/` 下共有 16 个词库文件，合计 `343,687` 条词、约 `8.98 MiB`。所有词库按四层前缀命名，由根目录的 [extended.dict.yaml](../extended.dict.yaml) 统一引入；平时用不上的领域库或兴趣库，直接在 `extended.dict.yaml` 里注释掉对应行再重新部署即可。
+`dicts/` 下共有 16 个词库文件，合计 `344,937` 条词、约 `9.02 MiB`。所有词库按四层前缀命名，由根目录的 [extended.dict.yaml](../extended.dict.yaml) 统一引入；平时用不上的领域库或兴趣库，直接在 `extended.dict.yaml` 里注释掉对应行再重新部署即可。
 
 ## 四层结构与规模
 
@@ -8,7 +8,7 @@
 | --- | --- | --- | ---: | ---: | --- |
 | **L1 基础** | 必开 | `base_chars.dict.yaml` | 8,910 | 114 KiB | 全仓唯一单字源，在 8105 字表基础上补齐常用缺字并做多音字分权 |
 | | 必开 | `base_core.dict.yaml` | 52,350 | 1.21 MiB | 现代汉语高频核心词 |
-| **L2 扩展** | 推荐开启 | `ext_common.dict.yaml` | 24,991 | 661 KiB | 通用书面语与基础学科常见词 |
+| **L2 扩展** | 推荐开启 | `ext_common.dict.yaml` | 26,241 | 696 KiB | 通用书面语与基础学科常见词 |
 | | 推荐开启 | `ext_idiom.dict.yaml` | 8,261 | 302 KiB | 成语、俗语与惯用短语 |
 | | 推荐开启 | `ext_poem.dict.yaml` | 4,788 | 223 KiB | 5–16 字常见古诗词名句 |
 | | 推荐开启 | `ext_place.dict.yaml` | 36,393 | 947 KiB | 行政区划、地标、高校与常见机构 |
