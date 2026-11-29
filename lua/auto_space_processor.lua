@@ -1,11 +1,5 @@
--- auto_space_processor: 配合 lua/auto_space.lua 处理「不在词库中的英文/编码回车上屏」与「换行/移动光标清空状态」
--- 1. 处于输入态且开启 auto_space 时：按 Return/KP_Enter 将未入库的纯 ASCII 输入（如 antigravity、React、vLLM）
---    直接上屏前，若与前一条已上屏汉字连续衔接（且未换行/超时），自动补一个前导空格；
---    同时支持「多段输入前半段已选中文 + 后半段纯 ASCII 回车上屏」的段间补空格。
--- 2. 非输入态下按 Return/BackSpace/Escape/方向键等会改变光标位置或换行的键时，立即标记重置，
---    防止下一行行首或切光标后误加前导空格。
+-- auto_space_processor: 同一组合内「已确认中文 + 后续纯 ASCII」之间补空格；换行/退格/方向键时清空状态。
 
-local STALE_SECONDS = 8
 local RESET_KEYS = {
     Return = true,
     KP_Enter = true,
@@ -67,24 +61,6 @@ local function needs_space(prev_text, next_text)
     end
     return (is_cjk(prev_cp) and is_ascii_alnum(curr_cp))
         or (is_ascii_alnum(prev_cp) and is_cjk(curr_cp))
-end
-
-local function recent_prev_text(context)
-    if context:get_property("auto_space_cleared") == "1" then
-        return nil
-    end
-    local ts = tonumber(context:get_property("auto_space_ts") or "0") or 0
-    if ts <= 0 or (os.time() - ts) > STALE_SECONDS then
-        return nil
-    end
-    local history = context.commit_history
-    if history and not history:empty() then
-        local last = history:back()
-        if last and last.text then
-            return last.text
-        end
-    end
-    return nil
 end
 
 local M = {}
@@ -150,18 +126,13 @@ function M.func(key, env)
         end
     end
 
+    -- 仅处理同一组合内的中英衔接，不做跨上屏边界的推断
     local out
     if confirmed ~= "" then
         local sep = needs_space(confirmed, tail) and " " or ""
-        local prev = recent_prev_text(context)
-        local lead = (prev and needs_space(prev, confirmed)) and " " or ""
-        out = lead .. confirmed .. sep .. tail
+        out = confirmed .. sep .. tail
     else
-        local prev = recent_prev_text(context)
-        if not (prev and needs_space(prev, raw_input)) then
-            return 2 -- 无需补空格，交还给 express_editor 原生处理
-        end
-        out = " " .. raw_input
+        return 2 -- 不跨上屏边界补空格，交还给 express_editor 原生处理
     end
 
     engine:commit_text(out)
