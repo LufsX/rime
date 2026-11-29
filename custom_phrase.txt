@@ -21,23 +21,33 @@ Rime	rime	3
 ⇧	shift
 
 Android	android
+API	api
 Apple	apple
 Apple ID	appleid
+ChatGPT	chatgpt
 Clash	clash
+Claude	claude
 Cloudflare	cloudflare
 Cloudflare Workers	cloudflareworkers
+CPU	cpu
 CSS	css
-Dropbox	dropbox
+Cursor	cursor
+DeepSeek	deepseek
 Docker	docker
+Dropbox	dropbox
 GBK	gbk
+Gemini	gemini
+Git	git
 GitHub	github
+GitLab	gitlab
 Google	google
-Linux linux
+GPU	gpu
 HTML	html
+HTTP	http
+HTTPS	https
 iCloud	icloud
 iMac	imac
 iOS	ios
-iPad	ipad
 iPad	ipad
 iPhone	iphone
 iPhone Xʀ	iphonexr
@@ -50,14 +60,15 @@ Java	java
 JavaScript	javascript
 jQuery	jquery
 Linux	linux
+LLM	llm
 Mac	mac
 Mac App Store	mas
 MacBook	macbook
 MacBook Air	mba
 MacBook Pro	mbp
-macOS	macos	8
-macOS Golden Gate	macOS	9
-macOS Tahoe	macOS	8
+macOS	macos	10
+macOS Golden Gate	macos	9
+macOS Tahoe	macos	8
 macOS Sequoia	macos	7
 macOS Sonoma	macos	6
 macOS Ventura	macos	5
@@ -66,14 +77,18 @@ macOS Catalina	macos	3
 macOS Mojave	macos	2
 macOS High Sierra	macos	1
 Magisk	magisk
+Markdown	markdown
+MCP	mcp
 Minecraft	minecraft
 MySQL	mysql
-Objective-C	ojbc
+Objective-C	objc
 OneDrive	onedrive
+OpenAI	openai
 OS X	osx
 Pixel	pixel
 Python	python
 Quantumult	quantumult
+Qwen	qwen
 Ruby	ruby
 Rust	rust
 SQL	sql
@@ -84,7 +99,9 @@ Tailscale	tailscale
 TypeScript	typescript
 T恤	txu
 UTF-8	utfba
+U盘	upan
 U盘	upj
+VS Code	vscode
 WeChat	wechat
 Wi-Fi	wifi
 Windows	win
