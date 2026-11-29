@@ -15,7 +15,7 @@ install_files: >-
   lua/*/*.*
   lufs*.yaml
   opencc/*.*
-  rime.lua
   squirrel.yaml
   weasel.yaml
-  zh-hans-t-essay-bgw.gram
+  predict.db
+  qwen-zh-hans.gram
