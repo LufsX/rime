@@ -1,0 +1,504 @@
+# LufsX/rime Comprehensive Multi-Dimensional IME Benchmark Suite
+# Format: category	mode	ctx_pinyin	ctx_text	pinyin	expected
+# Modes: sentence | phrase | jianpin | contextual | predict | feature
+# Canonical readings use space-separated syllables (ü->v, lue/nue->lve/nve)
+# so run_bench.py can deterministically project them onto all 5 schemas (pinyin/flypy/mspy/dpy/pyjj).
+
+# ==============================================================================
+# 1. daily_chat: 日常微信聊天 / 职场沟通 / 高频口语（40 句）
+# ==============================================================================
+daily_chat	sentence			ba wen jian fa gei wo	把文件发给我
+daily_chat	sentence			wo jin tian xia ban bi jiao wan	我今天下班比较晚
+daily_chat	sentence			jin tian wan shang yi qi chi fan ba	今天晚上一起吃饭吧
+daily_chat	sentence			shen me shi hou you kong jian ge mian	什么时候有空见个面
+daily_chat	sentence			wo zai lou xia deng ni xia lai	我在楼下等你下来
+daily_chat	sentence			bang wo kan yi xia zhe ge wen dang	帮我看一下这个文档
+daily_chat	sentence			bu hao yi si rang ni jiu deng le	不好意思让你久等了
+daily_chat	sentence			ni dao na le kuai dao le ma	你到哪了快到了吗
+daily_chat	sentence			gang dao jia zhun bei xi ge zao shui jiao	刚到家准备洗个澡睡觉
+daily_chat	sentence			wai mai hai mei dao wo dou e si le	外卖还没到我都饿死了
+daily_chat	sentence			ming tian zao shang jiu dian kai hui bie wang le	明天早上九点开会别忘了
+daily_chat	sentence			zhou mo you kong yi qi qu kan dian ying ma	周末有空一起去看电影吗
+daily_chat	sentence			wo shou ji kuai mei dian le xian bu liao le	我手机快没电了先不聊了
+daily_chat	sentence			zhe ge lian jie da bu kai ni chong fa yi xia	这个链接打不开你重发一下
+daily_chat	sentence			lu shang xiao xin dao le gen wo shuo yi sheng	路上小心到了跟我说一声
+daily_chat	sentence			jin tian tian qi zhen hao shi he chu qu wan	今天天气真好适合出去玩
+daily_chat	sentence			wai mian xia yu le ji de dai ba san	外面下雨了记得带把伞
+daily_chat	sentence			zui jin tai lei le xiang qing jia xiu xi liang tian	最近太累了想请假休息两天
+daily_chat	sentence			gang cai mei ting qing ma fan zai shuo yi bian	刚才没听清麻烦再说一遍
+daily_chat	sentence			qian yi jing zhuan gei ni le ni cha shou yi xia	钱已经转给你了你查收一下
+daily_chat	sentence			qu chao shi mai dian dong xi	去超市买点东西
+daily_chat	sentence			zhou mo you shen me an pai	周末有什么安排
+daily_chat	sentence			zao shang ba dian chu fa	早上八点出发
+daily_chat	sentence			zui jin gong zuo bi jiao mang	最近工作比较忙
+daily_chat	sentence			zuo di tie geng fang bian	坐地铁更方便
+daily_chat	sentence			qian wan bu yao fang qi	千万不要放弃
+daily_chat	sentence			zao shui zao qi hao xi guan	早睡早起好习惯
+daily_chat	sentence			zhe ge wen ti jie jue le	这个问题解决了
+daily_chat	sentence			ni xian mang wan shou tou de shi qing	你先忙完手头的事情
+daily_chat	sentence			hui tou wo zai fa ge xiao xi que ren yi xia	回头我再发个消息确认一下
+daily_chat	sentence			ming tian shang wu wo ke neng yao wan dian dao	明天上午我可能要晚点到
+daily_chat	sentence			bang wo dai yi ping kuang quan shui shang lai	帮我带一瓶矿泉水上来
+daily_chat	sentence			men kou de kuai di ji de shun shou na jin lai	门口的快递记得顺手拿进来
+daily_chat	sentence			zhe zhou wu wan shang da jia yi qi ju ge can	这周五晚上大家一起聚个餐
+daily_chat	sentence			xia ci jian mian de shi hou zai xiang xi liao	下次见面的时候再详细聊
+daily_chat	sentence			ni fang xin zhe jian shi jiao gei wo lai ban	你放心这件事交给我来办
+daily_chat	sentence			shi jian lai bu ji le wo men zhua jin yi dian	时间来不及了我们抓紧一点
+daily_chat	sentence			bie tai wan shui le ming tian hai yao zao qi	别太晚睡了明天还要早起
+daily_chat	sentence			xian zai pao de zen me yang le	现在跑得怎么样了
+daily_chat	sentence			yi jing gai wan ni yan shou yi xia	已经改完你验收一下
+
+# ==============================================================================
+# 2. spoken_homophone: 高频同音词 / 虚词 / 真实用户报错回归（63 条）
+# ==============================================================================
+spoken_homophone	sentence			you xie wen ti ting yan zhong de	有些问题挺严重的
+spoken_homophone	sentence			wo zai tian ba huo jia ba you	我再添把火加把油
+spoken_homophone	sentence			zhe ge ri chang de ye da cuo le	这个日常的也打错了
+spoken_homophone	sentence			ji ran shi wo men zi ji zheng liu de	既然是我们自己蒸馏的
+spoken_homophone	sentence			ran hou ni zhe ge ren wu zai wan shang nong	然后你这个任务在晚上弄
+spoken_homophone	sentence			bai tian hui ying xiang dao bie ren	白天会影响到别人
+spoken_homophone	sentence			fu zhi bao cun dan du yi hang mei bi yao	复制保存单独一行没必要
+spoken_homophone	sentence			ran hou bu tong suo fang xia de wen ti mei you chu li hao	然后不同缩放下的问题没有处理好
+spoken_homophone	sentence			ran hou duo ci fen xi de ye you hua yi xia	然后多次分析的也优化一下
+spoken_homophone	sentence			zen me rang qi zhi cong zui hou duo shao duo shao hang kai shi	怎么让其只从最后多少多少行开始
+spoken_homophone	sentence			hai shi xiao dian chi	还是小电池
+spoken_homophone	sentence			hai hao qi shi	还好其实
+spoken_homophone	sentence			hao hao zhun bei xia ti xian ni dui zhe ge de zhong shi cheng du	好好准备下体现你对这个的重视程度
+spoken_homophone	sentence			ni lia jia qi lai	你俩加起来
+spoken_homophone	sentence			duo ci fen xi de	多次分析的
+spoken_homophone	sentence			da ge zen me yang le	大哥怎么样了
+spoken_homophone	sentence			hao liu zuo ji lu	好留作记录
+spoken_homophone	sentence			qing deng lu ni de zhang hao mi ma	请登录你的账号密码
+spoken_homophone	sentence			tai feng ming tian jiang zai yan hai deng lu	台风明天将在沿海登陆
+spoken_homophone	sentence			bao ming shi jian jie zhi dao ben zhou wu	报名时间截止到本周五
+spoken_homophone	sentence			jie zhi mu qian yi jing shou dao san bai fen jian li	截至目前已经收到三百份简历
+spoken_homophone	sentence			wo men bi xu zhi ding ming que de ji hua	我们必须制定明确的计划
+spoken_homophone	sentence			zhe shi chu men lv xing de bi xu pin	这是出门旅行的必需品
+spoken_homophone	sentence			ta de fan ying su du fei chang kuai	他的反应速度非常快
+spoken_homophone	sentence			zhe ge wen ti fan ying le xi tong de que xian	这个问题反映了系统的缺陷
+spoken_homophone	sentence			gong min xiang you yi fa wei quan de quan li	公民享有依法维权的权利
+spoken_homophone	sentence			bu neng lan yong shou zhong de quan li	不能滥用手中的权力
+spoken_homophone	sentence			shun li du guo le zhe ci nan guan	顺利度过了这次难关
+spoken_homophone	sentence			gong zuo tai mang yi zhi wang ji chi fan	工作太忙以致忘记吃饭
+spoken_homophone	sentence			zhe jian shi chu li de fei chang tuo dang	这件事处理得非常妥当
+spoken_homophone	sentence			ta kai xin de tiao le qi lai	他开心地跳了起来
+spoken_homophone	sentence			qing zai zhe li qian xia ni de ming zi	请在这里签下你的名字
+spoken_homophone	sentence			wo zai kao lv yi xia zhe ge jian yi	我再考虑一下这个建议
+spoken_homophone	sentence			qing wu zai gong gong chang suo da sheng xuan hua	请勿在公共场所大声喧哗
+spoken_homophone	sentence			ta de yin yue zao yi hen shen	他的音乐造诣很深
+
+# 短输入与成对语境，覆盖判断句的「是」及时间用法的「时」
+spoken_homophone	phrase			an zhuang shi an zhuang	安装是安装
+spoken_homophone	sentence			an zhuang shi an zhuang pei zhi shi pei zhi	安装是安装配置是配置
+spoken_homophone	sentence			an zhuang shi an zhuang bao bu neng shan	安装时安装包不能删
+spoken_homophone	sentence			an zhuang shi bie guan chuang kou	安装时别关窗口
+spoken_homophone	sentence			geng xin shi geng xin chong zhuang shi chong zhuang	更新是更新重装是重装
+spoken_homophone	sentence			geng xin shi xian bao cun wen jian	更新时先保存文件
+spoken_homophone	sentence			ce ping shi ce ping an zhuang shi an zhuang	测评是测评安装是安装
+spoken_homophone	sentence			bu shu shi ji de jian cha ri zhi	部署时记得检查日志
+spoken_homophone	sentence			bei fen shi bei fen tong bu shi tong bu	备份是备份同步是同步
+spoken_homophone	sentence			bei fen shi bie duan wang	备份时别断网
+spoken_homophone	sentence			zhe ge ban ben shi wen ding ban	这个版本是稳定版
+spoken_homophone	sentence			zhe ge ban ben shi zuo tian fa de	这个版本是昨天发的
+
+# 日常短句里的再/在、的/地/得、时间/事件、哪/那、做/作
+spoken_homophone	sentence			deng wo dao le zai shuo	等我到了再说
+spoken_homophone	sentence			wo zai deng ni shi fen zhong	我再等你十分钟
+spoken_homophone	sentence			ta hai zai deng hui fu	他还在等回复
+spoken_homophone	sentence			zhe shi gang fa de wen jian	这是刚发的文件
+spoken_homophone	sentence			zhe ci pao de ting kuai	这次跑得挺快
+spoken_homophone	sentence			ta ren zhen de he dui le yi bian	他认真地核对了一遍
+spoken_homophone	phrase			jian mian de shi jian	见面的时间
+spoken_homophone	sentence			zhe ge shi jian hai zai diao cha	这个事件还在调查
+spoken_homophone	sentence			ni zai na jia dian	你在哪家店
+spoken_homophone	sentence			na jia dian hai kai zhe	那家店还开着
+spoken_homophone	sentence			wo xian zuo ge bei fen	我先做个备份
+spoken_homophone	sentence			zhe zhang piao yi jing zuo fei le	这张票已经作废了
+spoken_homophone	phrase			dui ying de	对应的
+spoken_homophone	phrase			dui ying dian	对应点
+spoken_homophone	sentence			zhe shi dui ying de wen jian	这是对应的文件
+spoken_homophone	sentence			zhe liang ge dui ying dian chong he	这两个对应点重合
+
+# ==============================================================================
+# 3. fuzzy_stress: 前后鼻音 & 平翘舌模糊音抗干扰压力测试（30 句）
+# ==============================================================================
+fuzzy_stress	sentence			xian gong xiang ping mu yan shi yi xia fang an	先共享屏幕演示一下方案
+fuzzy_stress	sentence			shu ju ku lian jie chi man le dao zhi chao shi	数据库连接池满了导致超时
+fuzzy_stress	sentence			zhe ge xu qiu ming tian shang xian qian neng ce wan ma	这个需求明天上线前能测完吗
+fuzzy_stress	sentence			zhe duan shi jian xin ku ni le	这段时间辛苦你了
+fuzzy_stress	sentence			xiang mu zheng zai you tiao bu wen de jin xing	项目正在有条不紊地进行
+fuzzy_stress	sentence			wo men ying gai ba zhe jian shi shuo qing chu	我们应该把这件事说清楚
+fuzzy_stress	sentence			zhe zhong qing kuang xia xu yao bao chi leng jing	这种情况下需要保持冷静
+fuzzy_stress	sentence			ti jiao shen qing hou deng dai shen pi jie guo	提交申请后等待审批结果
+fuzzy_stress	sentence			zhe ge shi yan chong fen zheng ming le wo men de cai xiang	这个实验充分证明了我们的猜想
+fuzzy_stress	sentence			fu wu zai sheng chan huan jing xia yun xing wen ding	服务在生产环境下运行稳定
+fuzzy_stress	sentence			jin cheng zhan yong nei cun guo gao ying xiang xing neng	进程占用内存过高影响性能
+fuzzy_stress	sentence			kua ping tai jian rong xing ce shi quan bu tong guo	跨平台兼容性测试全部通过
+fuzzy_stress	sentence			ren zhen dui dai mei yi ge xi jie ken ding hui cheng gong	认真对待每一个细节肯定会成功
+fuzzy_stress	sentence			sheng yin tai xiao le wo ting bu tai qing chu	声音太小了我听不太清楚
+fuzzy_stress	sentence			zi dong sheng cheng de bao gao nei rong hen xiang xi	自动生成的报告内容很详细
+fuzzy_stress	sentence			ta sheng cheng zhe ge ban ben mei you ren he wen ti	他声称这个版本没有任何问题
+fuzzy_stress	sentence			sheng huo zhong yao xue hui diao jie zi ji de qing xu	生活中要学会调节自己的情绪
+fuzzy_stress	sentence			zhe ge xiang fa zhen bang wo men ma shang kai shi	这个想法真棒我们马上开始
+fuzzy_stress	sentence			ji shu fang an yi jing jing guo le duo lun ping shen	技术方案已经经过了多轮评审
+fuzzy_stress	sentence			da jia zheng qu zai ben yue di qian wan cheng jiao fu	大家争取在本月底前完成交付
+fuzzy_stress	sentence			shang ci de jing yan jiao xun zhi de wo men zong jie	上次的经验教训值得我们总结
+fuzzy_stress	sentence			fang zhi xin xi xie lou shi an quan gong zuo de zhong dian	防止信息泄漏是安全工作的重点
+fuzzy_stress	sentence			bing fa qing qiu liang zeng jia hou xiang ying shi jian bian chang	并发请求量增加后响应时间变长
+fuzzy_stress	sentence			zheng chang qing kuang xia bu hui chu xian zhe zhong yi chang	正常情况下不会出现这种异常
+fuzzy_stress	sentence			cong chang yuan lai kan zhe ge tou ru fei chang zhi de	从长远来看这个投入非常值得
+fuzzy_stress	sentence			xi wang neng gou jian shao bu bi yao de gou tong cheng ben	希望能够减少不必要的沟通成本
+fuzzy_stress	sentence			cheng xu zai ben di huan jing wan quan zheng chang	程序在本地环境完全正常
+fuzzy_stress	sentence			ping jun mei tian xu yao chu li shang wan tiao ji lu	平均每天需要处理上万条记录
+fuzzy_stress	sentence			gong cheng shi zheng zai jin ji pai cha gu zhang yuan yin	工程师正在紧急排查故障原因
+fuzzy_stress	sentence			xing neng ping jing zhu yao ji zhong zai ci pan du xie shang	性能瓶颈主要集中在磁盘读写上
+
+# ==============================================================================
+# 4. polyphone: 多音字语境消歧（30 句）
+# ==============================================================================
+polyphone	sentence			wo dei qu yin hang ban dian shi	我得去银行办点事
+polyphone	sentence			zhe shou ge de qu diao fei chang hao ting	这首歌的曲调非常好听
+polyphone	sentence			ta zuo wei dai biao can jia le hui yi	他作为代表参加了会议
+polyphone	sentence			chong xin tiao zheng yi xia shi jian an pai	重新调整一下时间安排
+polyphone	sentence			jin liang zao dian chu fa bie chi dao le	尽量早点出发别迟到了
+polyphone	sentence			zhe ge wen ti kan qi lai ting fu za de	这个问题看起来挺复杂的
+polyphone	sentence			ba zhong yao zi liao bei fen dao ying pan li	把重要资料备份到硬盘里
+polyphone	sentence			zhe ge fang an wo jue de xing de tong	这个方案我觉得行得通
+polyphone	sentence			pian yi mei hao huo bie tan xiao pian yi	便宜没好货别贪小便宜
+polyphone	sentence			chong fu cao zuo hui lang fei hen duo shi jian	重复操作会浪费很多时间
+polyphone	sentence			ta yi jing zhang da le bu zai shi xiao hai zi	他已经长大了不再是小孩子
+polyphone	sentence			zhe tiao lu hen chang xu yao zou ban ge xiao shi	这条路很长需要走半个小时
+polyphone	sentence			kuai le de shi guang zong shi guo de hen kuai	快乐的时光总是过得很快
+polyphone	sentence			wo xi huan ting gu dian yin yue fang song xin qing	我喜欢听古典音乐放松心情
+polyphone	sentence			jie de shu ji de zai zhou wu qian huan gei wo	借的书记得在周五前还给我
+polyphone	sentence			ta hai zai ban gong shi jia ban mei hui jia	他还在办公室加班没回家
+polyphone	sentence			zhe liang ge jie guo cha bie bu shi hen da	这两个结果差别不是很大
+polyphone	sentence			xia zhou wo yao qu shang hai chu chai san tian	下周我要去上海出差三天
+polyphone	sentence			zhe ge di fang de feng jing fei chang mei li	这个地方的风景非常美丽
+polyphone	sentence			ta man man de zou jin le jiao shi	他慢慢地走进了教室
+polyphone	sentence			zuo wan mei shui hao jiao jin tian hen kun	昨晚没睡好觉今天很困
+polyphone	sentence			wo jue de zhe ge jian yi fei chang he li	我觉得这个建议非常合理
+polyphone	sentence			gong zuo xiao lv ti gao le yi bei yi shang	工作效率提高了一倍以上
+polyphone	sentence			ta shuai ling tuan dui wan cheng le zhe ci ren wu	他率领团队完成了这次任务
+polyphone	sentence			zhe pian ren wu zhuan ji xie de hen jing cai	这篇人物传记写得很精彩
+polyphone	sentence			xiao xi hen kuai jiu chuan bian le zheng ge gong si	消息很快就传遍了整个公司
+polyphone	sentence			yi fu zang le ji de ji shi qing xi	衣服脏了记得及时清洗
+polyphone	sentence			shui mian bu zu hui ying xiang shen ti jian kang	睡眠不足会影响身体健康
+polyphone	sentence			zhe jian shi qing mei you ni xiang de na me nan	这件事情没有你想的那么难
+polyphone	sentence			ta xi shang xie dai zhun bei chu men pao bu	他系上鞋带准备出门跑步
+
+# ==============================================================================
+# 5. modern_life: 现代生活 / 消费 / 出行 / 流行热词（35 句）
+# ==============================================================================
+modern_life	sentence			dian yi bei bing mei shi shao bing bu jia tang	点一杯冰美式少冰不加糖
+modern_life	sentence			wan shang chi huo guo hai shi chi shao kao	晚上吃火锅还是吃烧烤
+modern_life	sentence			wo dian le ge rui xing sheng ye na tie	我点了个瑞幸生椰拿铁
+modern_life	sentence			shun bian bang wo na yi xia lou xia de kuai di	顺便帮我拿一下楼下的快递
+modern_life	sentence			gao de di tu xian shi qian mian du che le	高德地图显示前面堵车了
+modern_life	sentence			xiao hong shu shang hen duo ren tui jian zhe jia dian	小红书上很多人推荐这家店
+modern_life	sentence			mei tuan wai mai man jian ting hua suan de	美团外卖满减挺划算的
+modern_life	sentence			gao tie wan dian le da gai yao deng ban xiao shi	高铁晚点了大概要等半小时
+modern_life	sentence			zai pin duo duo mai le ge chong dian bao	在拼多多买了个充电宝
+modern_life	sentence			qu shan mu chao shi mai dian niu rou he shui guo	去山姆超市买点牛肉和水果
+modern_life	sentence			zhou mo qu gong yuan lu ying shai tai yang	周末去公园露营晒太阳
+modern_life	sentence			xin neng yuan che zai gao su shang zhao bu dao chong dian zhuang	新能源车在高速上找不到充电桩
+modern_life	sentence			xiao si wo le zhe ye tai chou xiang le ba	笑死我了这也太抽象了吧
+modern_life	sentence			jia ren men shui dong a wo zhen de beng bu zhu le	家人们谁懂啊我真的绷不住了
+modern_life	sentence			ban wei tai zhong le xu yao chu qu wan qu qu ban wei	班味太重了需要出去玩去去班味
+modern_life	sentence			qing xu jia zhi zhi jie la man	情绪价值直接拉满
+modern_life	sentence			ni fa xiao xi ta yi du bu hui zhen de wu yu	你发消息他已读不回真的无语
+modern_life	sentence			mo yu bei lao ban zhua le ge zheng zhao tai she si le	摸鱼被老板抓了个正着太社死了
+modern_life	sentence			zhao ge fan da zi yi qi qu chi ma la tang	找个饭搭子一起去吃麻辣烫
+modern_life	sentence			ding dong ji da gou jiao xiao bu huo le	叮咚鸡大狗叫笑不活了
+modern_life	sentence			zhe ge bi lei tie jiu le wo yi ming	这个避雷贴救了我一命
+modern_life	sentence			mai wan fa xian shi zhi shang shui che di po fang le	买完发现是智商税彻底破防了
+modern_life	sentence			zhe kuan jiang zao er ji dai zhe fei chang shu fu	这款降噪耳机戴着非常舒服
+modern_life	sentence			mai le yi ba ren ti gong xue yi huan jie yao suan	买了一把人体工学椅缓解腰酸
+modern_life	sentence			zhe ge dan hua jia chong dian tou ti ji hen xiao	这个氮化镓充电头体积很小
+modern_life	sentence			chi fan de shi hou zong xiang zhao dian dian zi zha cai	吃饭的时候总想找点电子榨菜
+modern_life	sentence			ta de zhuang tai kan qi lai hen you song chi gan	他的状态看起来很有松弛感
+modern_life	sentence			zhe jia dian de yang zhi gan lu zhen de hen hao he	这家店的杨枝甘露真的很好喝
+modern_life	sentence			shuang shi yi cou dan man jian sheng le bu shao qian	双十一凑单满减省了不少钱
+modern_life	sentence			zhou mo he peng you yi qi qu wan mi shi tao tuo	周末和朋友一起去玩密室逃脱
+modern_life	sentence			zhe jian wai tao zhao dao le xing jia bi hen gao de ping ti	这件外套找到了性价比很高的平替
+modern_life	sentence			xia ban hou qu jian shen fang pao bu ban xiao shi	下班后去健身房跑步半小时
+modern_life	sentence			di tie gao feng qi tai ji le gen ben shang bu qu	地铁高峰期太挤了根本上不去
+modern_life	sentence			jin tian de ji xie jian pan qiao qi lai shou gan bu cuo	今天的机械键盘敲起来手感不错
+modern_life	sentence			zhe ge you hui quan dao dian zhi jie sao ma he xiao	这个优惠券到店直接扫码核销
+
+# ==============================================================================
+# 6. cs_ai_tech: 计算机科学 / 大模型 / 系统工程 / 职场研发（45 句）
+# ==============================================================================
+cs_ai_tech	sentence			bang wo kan kan zhe duan dai ma wei shen me bao cuo	帮我看看这段代码为什么报错
+cs_ai_tech	sentence			xian shang fu wu gang cai tu ran beng kui le	线上服务刚才突然崩溃了
+cs_ai_tech	sentence			da mo xing de ti shi ci xu yao zai tiao yi xia	大模型的提示词需要再调一下
+cs_ai_tech	sentence			wo men zai ben di bu shu le kai yuan da mo xing	我们在本地部署了开源大模型
+cs_ai_tech	sentence			zhe ge jie kou fan hui de shu ju ge shi bu dui	这个接口返回的数据格式不对
+cs_ai_tech	sentence			xia zhou yi shang wu shi dian zhun shi kai zhou hui	下周一上午十点准时开周会
+cs_ai_tech	sentence			ba zhou bao he bao xiao fa piao yi qi fa wo	把周报和报销发票一起发我
+cs_ai_tech	sentence			tui ce jie ma ti su	推测解码提速
+cs_ai_tech	sentence			jiang di shou zi yan chi	降低首字延迟
+cs_ai_tech	sentence			jian zhi huan cun zhan yong gao	键值缓存占用高
+cs_ai_tech	sentence			suan zi rong he you hua	算子融合优化
+cs_ai_tech	sentence			fan xiang chuan bo yu ti du	反向传播与梯度
+cs_ai_tech	sentence			he han shu de xian cheng shu	核函数的线程束
+cs_ai_tech	sentence			ti gao huan cun ming zhong	提高缓存命中
+cs_ai_tech	sentence			bi mian wei gong xiang chong tu	避免伪共享冲突
+cs_ai_tech	sentence			zai chang shang xia wen xia	在长上下文下
+cs_ai_tech	sentence			di zhi zi shi ying wei tiao	低秩自适应微调
+cs_ai_tech	sentence			yu xian tui huo xue xi lv	余弦退火学习率
+cs_ai_tech	sentence			zhang liang bing xing tong xin	张量并行通信
+cs_ai_tech	sentence			fen ye zhu yi li ji zhi	分页注意力机制
+cs_ai_tech	sentence			qu chong hou de shu ju ji	去重后的数据集
+cs_ai_tech	sentence			jian suo yu chong pai xu	检索与重排序
+cs_ai_tech	sentence			shuang shu zu zi dian shu biao	双数组字典树表
+cs_ai_tech	sentence			quan zhong liang hua tui li	权重量化推理
+cs_ai_tech	sentence			bian yi qi tao yi fen xi	编译期逃逸分析
+cs_ai_tech	sentence			yu xie ri zhi hui fu	预写日志恢复
+cs_ai_tech	sentence			chu fa rong duan jiang ji	触发熔断降级
+cs_ai_tech	sentence			jian zhi huan cun sui pian	键值缓存碎片
+cs_ai_tech	sentence			fen ye zhu yi li huan cun	分页注意力缓存
+cs_ai_tech	sentence			di zhi jin si ju zhen	低秩近似矩阵
+cs_ai_tech	sentence			nao fu dian hun he jing du	脑浮点混合精度
+cs_ai_tech	sentence			he bing fang cun you hua	合并访存优化
+cs_ai_tech	sentence			cun chu ti chong tu yan zhong	存储体冲突严重
+cs_ai_tech	sentence			xu lie bing xing you hua	序列并行优化
+cs_ai_tech	sentence			zhuan jia bing xing lu you	专家并行路由
+cs_ai_tech	sentence			chang shang xia wen wai tui	长上下文外推
+cs_ai_tech	sentence			ci yuan hua yu wei deng lu ci	词元化与未登录词
+cs_ai_tech	sentence			duo tou qian zai zhu yi li	多头潜在注意力
+cs_ai_tech	sentence			qian zhui huan cun ming zhong	前缀缓存命中
+cs_ai_tech	sentence			dan diao zhan qiu ji zhi	单调栈求极值
+cs_ai_tech	sentence			an zhi he bing you hua	按秩合并优化
+cs_ai_tech	sentence			si suo jian ce suan fa	死锁检测算法
+cs_ai_tech	sentence			zhan zhen yu diao yong zhan	栈帧与调用栈
+cs_ai_tech	sentence			ke chong ru yu mi deng	可重入与幂等
+cs_ai_tech	sentence			du xie suo yu zi xuan suo	读写锁与自旋锁
+
+# ==============================================================================
+# 7. finance_law: 财经 / 金融 / 商业 / 法律（25 句）
+# ==============================================================================
+finance_law	sentence			zhe kuan li cai chan pin de nian hua shou yi lv bu gao	这款理财产品的年化收益率不高
+finance_law	sentence			zi chan fu zhai biao fan ying le gong si de cai wu zhuang kuang	资产负债表反映了公司的财务状况
+finance_law	sentence			yang hang tiao zheng huo bi zheng ce yi wen ding shi chang yu qi	央行调整货币政策以稳定市场预期
+finance_law	sentence			tong huo peng zhang hui dao zhi huo bi gou mai li xia jiang	通货膨胀会导致货币购买力下降
+finance_law	sentence			gong si tui chu le mian xiang he xin gu gan de gu quan ji li ji hua	公司推出了面向核心骨干的股权激励计划
+finance_law	sentence			he tong zhong ming que gui ding le shuang fang de wei yue ze ren	合同中明确规定了双方的违约责任
+finance_law	sentence			yin bu ke kang li dao zhi de yan wu ke yi mian ze	因不可抗力导致的延误可以免责
+finance_law	sentence			bao hu zhi shi chan quan you zhu yu gu li ji shu chuang xin	保护知识产权有助于鼓励技术创新
+finance_law	sentence			fa wu bu men zheng zai dui zhe fen xie yi jin xing he gui shen cha	法务部门正在对这份协议进行合规审查
+finance_law	sentence			bian ji cheng ben sui zhe sheng chan gui mo kuo da er jiang di	边际成本随着生产规模扩大而降低
+finance_law	sentence			xian jin liu duan lie shi hen duo chuang ye gong si shi bai de yuan yin	现金流断裂是很多创业公司失败的原因
+finance_law	sentence			jing zi chan shou yi lv shi heng liang ying li neng li de zhong yao zhi biao	净资产收益率是衡量盈利能力的重要指标
+finance_law	sentence			ji de shen bao jin nian de ge ren suo de shui zhuan xiang fu jia kou chu	记得申报今年的个人所得税专项附加扣除
+finance_law	sentence			zhe bi kua jing hui kuan xu yao san ge gong zuo ri dao zhang	这笔跨境汇款需要三个工作日到账
+finance_law	sentence			tou zi you feng xian ru shi xu jin shen	投资有风险入市须谨慎
+finance_law	sentence			shuang fang qian shu le bao mi xie yi he ji shu he zuo bei wang lu	双方签署了保密协议和技术合作备忘录
+finance_law	sentence			zhe jia gong si shun li tong guo le shou ci gong kai mu gu shen he	这家公司顺利通过了首次公开募股审核
+finance_law	sentence			gong ying lian jin rong huan jie le zhong xiao qi ye de rong zi nan ti	供应链金融缓解了中小企业的融资难题
+finance_law	sentence			shi chang jian guan bu men yi fa cha chu le xu jia xuan chuan xing wei	市场监管部门依法查处了虚假宣传行为
+finance_law	sentence			lao dong he tong jie chu hou ying an gui ding zhi fu jing ji bu chang	劳动合同解除后应按规定支付经济补偿
+finance_law	sentence			cai wu shen ji bao gao xian shi qu nian ying shou wen bu zeng zhang	财务审计报告显示去年营收稳步增长
+finance_law	sentence			qi ye xu yao jian li wan shan de nei bu kong zhi zhi du	企业需要建立完善的内部控制制度
+finance_law	sentence			yin hang li lv xia diao jian qing le fang dai hai kuan ya li	银行利率下调减轻了房贷还款压力
+finance_law	sentence			zhe xiang zhao biao gong cheng cai qu gong kai jing jia fang shi	这项招标工程采取公开竞价方式
+finance_law	sentence			gu dong da hui biao jue tong guo le nian du fen hong fang an	股东大会表决通过了年度分红方案
+
+# ==============================================================================
+# 8. medical_health: 医疗 / 健康 / 生物（20 句）
+# ==============================================================================
+medical_health	sentence			yi sheng jian yi xian zuo ge xue chang gui jian cha	医生建议先做个血常规检查
+medical_health	sentence			tang hua xue hong dan bai fan ying jin san ge yue de xue tang shui ping	糖化血红蛋白反映近三个月的血糖水平
+medical_health	sentence			ming tian shang wu qu yi yuan zuo he ci gong zhen	明天上午去医院做核磁共振
+medical_health	sentence			gao xue ya huan zhe yao an shi fu yao ding qi jian ce	高血压患者要按时服药定期监测
+medical_health	sentence			lan yong kang sheng su hui zeng jia xi jun nai yao xing	滥用抗生素会增加细菌耐药性
+medical_health	sentence			ti jian bao gao xian shi jia zhuang xian you yi ge xiao jie jie	体检报告显示甲状腺有一个小结节
+medical_health	sentence			chun ji rong yi fa zuo guo min xing bi yan	春季容易发作过敏性鼻炎
+medical_health	sentence			you men luo gan jun gan ran xu yao gui fan zhi liao	幽门螺杆菌感染需要规范治疗
+medical_health	sentence			wei chuang shou shu ju you chuang shang xiao hui fu kuai de you dian	微创手术具有创伤小恢复快的优点
+medical_health	sentence			shu hou kang fu xun lian dui gong neng hui fu fei chang guan jian	术后康复训练对功能恢复非常关键
+medical_health	sentence			ding qi jie zhong yi miao ke yi you xiao yu fang chuan ran bing	定期接种疫苗可以有效预防传染病
+medical_health	sentence			yi dao su di kang shi tang niao bing de zhong yao you yin	胰岛素抵抗是糖尿病的重要诱因
+medical_health	sentence			jiu zuo bu dong rong yi yin qi jing zhui bing he yao zhui jian pan tu chu	久坐不动容易引起颈椎病和腰椎间盘突出
+medical_health	sentence			kong fu chou xue qian ba xiao shi bu yao jin shi	空腹抽血前八小时不要进食
+medical_health	sentence			hu xi dao gan ran qi jian yao duo he wen shui zhu yi xiu xi	呼吸道感染期间要多喝温水注意休息
+medical_health	sentence			xin dian tu jian cha jie guo xian shi dou xing xin lv zheng chang	心电图检查结果显示窦性心律正常
+medical_health	sentence			he li shan shi he shi liang yun dong you zhu yu zeng qiang mian yi li	合理膳食和适量运动有助于增强免疫力
+medical_health	sentence			zhe zhong chu fang yao bi xu zai yi sheng zhi dao xia shi yong	这种处方药必须在医生指导下使用
+medical_health	sentence			qing du zhi fang gan tong guo kong zhi yin shi ke yi ni zhuan	轻度脂肪肝通过控制饮食可以逆转
+medical_health	sentence			chang qi ao ye hui dao zhi nei fen mi shi tiao he shi mian	长期熬夜会导致内分泌失调和失眠
+
+# ==============================================================================
+# 9. idiom_typo_trap: 成语俗语与经典易错字陷阱（30 句）
+# ==============================================================================
+idiom_typo_trap	sentence			xi wang da jia zai jie zai li	希望大家再接再厉
+idiom_typo_trap	sentence			bi dao zou tou wu lu	逼到走投无路
+idiom_typo_trap	sentence			shuo hua zhi jie liao dang	说话直截了当
+idiom_typo_trap	sentence			an bu jiu ban chong gou	按部就班重构
+idiom_typo_trap	sentence			sun shi yi jing shou lian le	损失已经收敛了
+idiom_typo_trap	sentence			ba qu chong shu ju dao chu	把去重数据导出
+idiom_typo_trap	sentence			zhuo zhong pai cha xie lou	着重排查泄漏
+idiom_typo_trap	sentence			zhu zai li wu bi jiao an jing	住在里屋比较安静
+idiom_typo_trap	sentence			yi dian dou bu zai yi	一点都不在意
+idiom_typo_trap	sentence			che liang chuan liu bu xi	车辆川流不息
+idiom_typo_trap	sentence			jue de mo ming qi miao	觉得莫名其妙
+idiom_typo_trap	sentence			po bu ji dai xiang kan	迫不及待想看
+idiom_typo_trap	sentence			zhe li jian zhi shi shi wai tao yuan	这里简直是世外桃源
+idiom_typo_trap	sentence			wo men yao yi gu zuo qi wan cheng ren wu	我们要一鼓作气完成任务
+idiom_typo_trap	sentence			bu neng mo shou cheng gui yao yong yu chuang xin	不能墨守成规要勇于创新
+idiom_typo_trap	sentence			zhe wei zhuan jia zhen shi ming fu qi shi	这位专家真是名副其实
+idiom_typo_trap	sentence			ta zai tai shang tan xiao feng sheng	他在台上谈笑风生
+idiom_typo_trap	sentence			mian dui zhe ge nan ti da jia yi chou mo zhan	面对这个难题大家一筹莫展
+idiom_typo_trap	sentence			ta de shi li rang dui shou gan bai xia feng	他的实力让对手甘拜下风
+idiom_typo_trap	sentence			zhe pian wen zhang kuai zhi ren kou	这篇文章脍炙人口
+idiom_typo_trap	sentence			jue bu neng rang lan yu chong shu de ren hun jin lai	绝不能让滥竽充数的人混进来
+idiom_typo_trap	sentence			zhe ge xiao xi bu jing er zou	这个消息不胫而走
+idiom_typo_trap	sentence			zai tie zheng mian qian ta zhong yu yuan xing bi lu	在铁证面前他终于原形毕露
+idiom_typo_trap	sentence			xue xi ying gai xun xu jian jin bu neng ji yu qiu cheng	学习应该循序渐进不能急于求成
+idiom_typo_trap	sentence			li lun yu shi jian xiang fu xiang cheng	理论与实践相辅相成
+idiom_typo_trap	sentence			ta zai zhe ge xiang mu zhong qi zhe ju zu qing zhong de zuo yong	他在这个项目中起着举足轻重的作用
+idiom_typo_trap	sentence			gong jiang jing shen jiu shi yao jing yi qiu jing	工匠精神就是要精益求精
+idiom_typo_trap	sentence			zhao dui fang fa neng gou shi ban gong bei	找对方法能够事半功倍
+idiom_typo_trap	sentence			wo men yao jian chi shi shi qiu shi de tai du	我们要坚持实事求是的态度
+idiom_typo_trap	sentence			shi qing de zhen xiang zhong yu shui luo shi chu	事情的真相终于水落石出
+
+# ==============================================================================
+# 10. poetry_culture: 古诗词名句与历史人文地理（20 句）
+# ==============================================================================
+poetry_culture	sentence			chuang qian ming yue guang	床前明月光
+poetry_culture	sentence			chun mian bu jue xiao	春眠不觉晓
+poetry_culture	sentence			yu qiong qian li mu	欲穷千里目
+poetry_culture	sentence			hai nei cun zhi ji	海内存知己
+poetry_culture	sentence			tian sheng wo cai bi you yong	天生我材必有用
+poetry_culture	sentence			chang feng po lang hui you shi	长风破浪会有时
+poetry_culture	sentence			hui dang ling jue ding	会当凌绝顶
+poetry_culture	sentence			luo xia yu gu wu qi fei	落霞与孤鹜齐飞
+poetry_culture	sentence			xian tian xia zhi you er you	先天下之忧而忧
+poetry_culture	sentence			dan yuan ren chang jiu	但愿人长久
+poetry_culture	sentence			qin shi huang tong yi le liu guo	秦始皇统一了六国
+poetry_culture	sentence			si ma qian xie le shi ji	司马迁写了史记
+poetry_culture	sentence			hang zhou xi hu de feng jing ru shi ru hua	杭州西湖的风景如诗如画
+poetry_culture	sentence			xi an da yan ta shi zhu ming de li shi gu ji	西安大雁塔是著名的历史古迹
+poetry_culture	sentence			cheng du kuan zhai xiang zi hen shi he man you	成都宽窄巷子很适合慢游
+poetry_culture	sentence			chong qing hong ya dong de ye jing fei chang zhen han	重庆洪崖洞的夜景非常震撼
+poetry_culture	sentence			su zhou yuan lin yi jing qiao dian ya wen ming	苏州园林以精巧典雅闻名
+poetry_culture	sentence			gu gong bo wu yuan zhen cang le da liang wen wu	故宫博物院珍藏了大量文物
+poetry_culture	sentence			li bai he du fu shi tang dai zui wei da de shi ren	李白和杜甫是唐代最伟大的诗人
+poetry_culture	sentence			chang jiang he huang he shi zhong hua min zu de mu qin he	长江和黄河是中华民族的母亲河
+
+# ==============================================================================
+# 11. long_sentence: 超长连续句（15~26 字无停顿整句输入压力测试，20 句）
+# ==============================================================================
+long_sentence	sentence			ru guo ming tian tian qi bu cuo de hua wo men jiu zao dian chu fa qu gong yuan san bu	如果明天天气不错的话我们就早点出发去公园散步
+long_sentence	sentence			zhe ge ban ben xiu fu le duo ge yi zhi wen ti bing xian zhu ti sheng le xi tong wen ding xing	这个版本修复了多个已知问题并显著提升了系统稳定性
+long_sentence	sentence			zai gao bing fa chang jing xia he li she zhi huan cun guo qi shi jian fei chang zhong yao	在高并发场景下合理设置缓存过期时间非常重要
+long_sentence	sentence			qing zai xia ban qian ba ben zhou de gong zuo zong jie he xia zhou ji hua fa dao qun li	请在下班前把本周的工作总结和下周计划发到群里
+long_sentence	sentence			yin wei lu shang you dian du che suo yi wo ke neng yao chi dao shi fen zhong zuo you	因为路上有点堵车所以我可能要迟到十分钟左右
+long_sentence	sentence			zhe ge suan fa tong guo jian shao bu bi yao de nei cun kao bei da fu ti gao le yun xing xiao lv	这个算法通过减少不必要的内存拷贝大幅提高了运行效率
+long_sentence	sentence			wo men xu yao xian que ren xu qiu bian jie zai ping gu kai fa zhou qi he ren li cheng ben	我们需要先确认需求边界再评估开发周期和人力成本
+long_sentence	sentence			zai shi yong da mo xing jin xing tui li shi xian cun zhan yong wang wang shi zhu yao ping jing	在使用大模型进行推理时显存占用往往是主要瓶颈
+long_sentence	sentence			zhe jia can ting bu jin wei dao hen zheng zong er qie fu wu tai du ye fei chang re qing	这家餐厅不仅味道很正宗而且服务态度也非常热情
+long_sentence	sentence			zuo wan jia ban dao shi yi dian cai hui jia jin tian zao shang cha dian shui guo tou le	昨晚加班到十一点才回家今天早上差点睡过头了
+long_sentence	sentence			wei le bao zheng shu ju an quan jian yi mei tian ding shi zuo yi ci zi dong zeng liang bei fen	为了保证数据安全建议每天定时做一次自动增量备份
+long_sentence	sentence			zhe ci ce shi fu gai le chang jian de kou yu biao da zhuan ye shu yu he mo hu yin chang jing	这次测试覆盖了常见的口语表达专业术语和模糊音场景
+long_sentence	sentence			jing guo ji lun you hua zhi hou zheng ge xiang ying yan chi cong liang bai hao miao jiang dao san shi hao miao	经过几轮优化之后整个响应延迟从两百毫秒降到三十毫秒
+long_sentence	sentence			ni yao shi jue de zhe ge fang an hai you gai jin kong jian ke yi sui shi zai wen dang li liu yan	你要是觉得这个方案还有改进空间可以随时在文档里留言
+long_sentence	sentence			xin mai de bi ji ben dian nao xu hang neng li hen qiang dai chu qu ban gong yi zheng tian dou bu yong chong dian	新买的笔记本电脑续航能力很强带出去办公一整天都不用充电
+long_sentence	sentence			zhe pian lun wen xiang xi jie shao le ru he li yong yu xun lian mo xing zheng liu qing liang ji yu yan mo xing	这篇论文详细介绍了如何利用预训练模型蒸馏轻量级语言模型
+long_sentence	sentence			fang jia de shi hou wo da suan dai jia ren qu yun nan lv you shun bian fang song yi xia xin qing	放假的时候我打算带家人去云南旅游顺便放松一下心情
+long_sentence	sentence			shang xian zhi qian yi ding yao zai yu fa bu huan jing wan zheng pao yi bian hui gui ce shi	上线之前一定要在预发布环境完整跑一遍回归测试
+long_sentence	sentence			sui ran zhe ge xu qiu kan qi lai hen jian dan dan shi bian jie tiao jian qi shi fei chang duo	虽然这个需求看起来很简单但是边界条件其实非常多
+long_sentence	sentence			da jia ru guo yu dao ren he bao cuo qing ji de ba wan zheng ri zhi he fu xian bu zhou yi qi fa guo lai	大家如果遇到任何报错请记得把完整日志和复现步骤一起发过来
+
+# ==============================================================================
+# 12. jianpin_abbrev: 简拼 / 首字母缩写 / 卷舌简拼 zh/ch/sh（30 项，仅全拼评测 Top-1 & Top-4）
+# ==============================================================================
+jianpin_abbrev	jianpin			zg	中国
+jianpin_abbrev	jianpin			bj	北京
+jianpin_abbrev	jianpin			gz	广州
+jianpin_abbrev	jianpin			sz	深圳
+jianpin_abbrev	jianpin			cd	成都
+jianpin_abbrev	jianpin			nj	南京
+jianpin_abbrev	jianpin			jsj	计算机
+jianpin_abbrev	jianpin			rgzn	人工智能
+jianpin_abbrev	jianpin			sjk	数据库
+jianpin_abbrev	jianpin			dmx	大模型
+jianpin_abbrev	jianpin			bhys	不好意思
+jianpin_abbrev	jianpin			smsh	什么时候
+jianpin_abbrev	jianpin			jt	今天
+jianpin_abbrev	jianpin			mt	明天
+jianpin_abbrev	jianpin			ws	晚上
+jianpin_abbrev	jianpin			zm	怎么
+jianpin_abbrev	jianpin			wt	问题
+jianpin_abbrev	jianpin			yh	优化
+jianpin_abbrev	jianpin			cs	测试
+jianpin_abbrev	jianpin			bsh	部署
+jianpin_abbrev	jianpin			zhg	中国
+jianpin_abbrev	jianpin			shj	时间
+jianpin_abbrev	jianpin			chx	程序
+jianpin_abbrev	jianpin			zhsh	知识
+jianpin_abbrev	jianpin			shh	生活
+jianpin_abbrev	jianpin			chf	出发
+jianpin_abbrev	jianpin			zhb	准备
+jianpin_abbrev	jianpin			shf	是否
+jianpin_abbrev	jianpin			zhc	正常
+jianpin_abbrev	jianpin			shd	收到
+
+# ==============================================================================
+# 13. contextual_colloc: 真实跨轮次上下文续写测试（先上屏 ctx_text 再打 pinyin，25 项）
+# ==============================================================================
+contextual_colloc	contextual	huan cun	缓存	ming zhong	命中
+contextual_colloc	contextual	zhu yi li	注意力	ji zhi	机制
+contextual_colloc	contextual	zhang liang	张量	bing xing	并行
+contextual_colloc	contextual	xian cheng	线程	shu	束
+contextual_colloc	contextual	yu xian	余弦	tui huo	退火
+contextual_colloc	contextual	jian zhi	键值	huan cun	缓存
+contextual_colloc	contextual	tui ce	推测	jie ma	解码
+contextual_colloc	contextual	ti du	梯度	cai jian	裁剪
+contextual_colloc	contextual	fan xiang	反向	chuan bo	传播
+contextual_colloc	contextual	zhu zai	住在	li wu	里屋
+contextual_colloc	contextual	bu hao	不好	yi si	意思
+contextual_colloc	contextual	you hua	优化	yi xia	一下
+contextual_colloc	contextual	zhong shi	重视	cheng du	程度
+contextual_colloc	contextual	tao yi	逃逸	fen xi	分析
+contextual_colloc	contextual	bing xing	并行	ji suan	计算
+contextual_colloc	contextual	yan shou	验收	yi xia	一下
+contextual_colloc	contextual	he bing	合并	fang cun	访存
+contextual_colloc	contextual	xian cun	显存	zhan yong	占用
+contextual_colloc	contextual	dai ma	代码	bao cuo	报错
+contextual_colloc	contextual	shu ju	数据	ge shi	格式
+contextual_colloc	contextual	xi tong	系统	wen ding	稳定
+contextual_colloc	contextual	jie kou	接口	fan hui	返回
+contextual_colloc	contextual	fu wu	服务	beng kui	崩溃
+contextual_colloc	contextual	wen ti	问题	jie jue	解决
+contextual_colloc	contextual	ying xiang	影响	dao	到
+
+# ==============================================================================
+# 14. predict_smoke: 上屏联想核心回归（librime-predict Top-4，14 项）
+# ==============================================================================
+predict_smoke	predict	xi'an	西安		旅游
+predict_smoke	predict	xiao si	笑死		我了
+predict_smoke	predict	ding dong ji	叮咚鸡		大狗叫
+predict_smoke	predict	bei jing	北京		地铁
+predict_smoke	predict	bu hao yi si	不好意思		打扰
+predict_smoke	predict	jin tian	今天		晚上
+predict_smoke	predict	ming tian	明天		见
+predict_smoke	predict	xie xie	谢谢		你
+predict_smoke	predict	you kong	有空		的话
+predict_smoke	predict	wan an	晚安		好梦
+predict_smoke	predict	hen	很		好
+predict_smoke	predict	tai	太		好了
+predict_smoke	predict	kan	看		一下
+predict_smoke	predict	xian cun	显存		占用
+
+# ==============================================================================
+# 15. feature_check: Lua / Unicode / 符号 / Emoji / 简繁转换功能回归（8 项）
+# ==============================================================================
+feature_check	feature	date_regex		date	^\d{4}-\d{2}-\d{2}$
+feature_check	feature	time_regex		time	^\d{2}:\d{2}:\d{2}$
+feature_check	feature	datetime_regex		datetime	^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}
+feature_check	feature	timestamp_regex		timestamp	^\d{10}$
+feature_check	feature	unicode_exact		U4e2d	中
+feature_check	feature	symbol_exact		/xl	α
+feature_check	feature	emoji_contains		kai xin	😄
+feature_check	feature	trad_exact		zhong guo	中國

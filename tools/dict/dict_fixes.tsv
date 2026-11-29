@@ -1,0 +1,2635 @@
+# Rime 词库统一修正表
+#
+# 格式：
+#   [char]   单字<TAB>拼音<TAB>初始权重（可选第4列：例词）
+#   [word]   错词<TAB>正词（可选第3列：指定正确拼音）
+#   [drop]   永久剔除的半截/粘连伪词（可选第2列：说明）
+#   [pinyin] 词语<TAB>错音<TAB>正确音
+
+[char]
+# 基础字表之外仍有明确用例的字形，读音参考 Unihan 和例词。
+# 「碁」另收宏碁品牌读音 ji；「贠」另收汉典所载姓氏读音 yun。
+儁	jun	1	慕容儁
+卌	xi	1	十廿卅卌
+叒	ruo	1	又双叒叕
+叡	rui	1	曹叡
+喰	can	1	蛇喰梦子
+嘢	ye	1	乜嘢
+囍	xi	1	红白囍
+坵	qiu	1	大坵
+垅	long	1	大水垅
+埈	jun	1	林孝埈
+堺	jie	1	堺雅人
+塚	zhong	1	手塚治虫
+塨	gong	1	李塨
+塽	shuang	1	郑克塽
+夿	ba	1	奤夿屯村
+奤	ha	1	奤夿屯村
+嬅	hua	1	李施嬅
+寔	shi	1	刘寔
+寯	jun	1	祁寯藻
+崑	kun	1	乾崑
+巏	quan	1	储巏
+巘	yan	1	重湖叠巘清嘉
+幰	xian	1	马骄偏避幰
+廞	xin	1	赵廞
+廻	hui	1	廻龙村
+旼	min	1	黄旼炫
+昚	shen	1	赵昚
+昰	shi	1	赵昰
+晸	zheng	1	文晸赫
+暐	wei	1	黄暐
+暠	gao	1	李暠
+暻	jing	1	都暻秀
+曧	rong	1	罗惇曧
+朥	lao	1	潮汕朥糕
+柾	jiu	1	田柾国
+桜	ying	1	千本桜
+梶	wei	1	梶浦由记
+棅	bing	1	高棅
+榎	jia	1	榎本
+榘	ju	1	韩复榘
+槙	dian	1	槙原敬之
+槻	gui	1	若槻千夏
+毘	pi	1	毘沙门天
+気	qi	1	元気森林
+泘	hu	1	马泘沱
+滽	yong	1	屠滽
+漍	guo	1	北漍镇
+濙	ying	1	胡濙
+濬	jun	1	王濬
+灝	hao	1	洪灝
+炡	zheng	1	金旼炡
+炤	zhao	1	李文炤
+焄	xun	1	朴志焄
+熤	yi	1	严如熤
+犽	ya	1	奇犽
+玏	le	1	杨玏
+琍	li	1	马伊琍
+琠	tian	1	吴琠
+琹	qin	1	杜凯琹
+瑠	liu	1	米泽瑠美
+瑮	li	1	查嗣瑮
+瑴	jue	1	梅瑴成
+瑸	bin	1	陈瑸
+甙	dai	1	芸香甙
+甽	zhen	1	深甽镇
+畇	yun	1	赵畇
+畊	geng	1	刘畊宏
+皝	huang	1	慕容皝
+睍	xian	1	李睍
+睒	shan	1	钟睒睒
+砦	zhai	1	里砦镇
+硷	jian	1	周家硷镇
+碁	qi	1	石碁
+碁	ji	1	宏碁集团
+礤	ca	1	九礤村
+禥	qi	1	赵禥
+竜	long	1	者竜乡
+笘	shan	1	三笘薫
+筴	ce	1	竹筴鱼
+篠	xiao	1	篠冢大登
+粄	ban	1	艾粄
+糸	mi	1	鱼丁糸
+糸	si	1	四糸乃
+綝	chen	1	孙綝
+纁	xun	1	宋纁
+肜	rong	1	叶韦肜
+脇	xie	1	宫脇咲良
+臁	lian	1	臁疮
+茇	ba	1	荜茇
+荍	qiao	1	荍坝乡
+菓	guo	1	冰菓
+薫	xun	1	三笘薫
+蚖	yuan	1	北碚肯蚖
+蚵	he	1	蚵仔煎
+蝜	fu	1	蝜蝂
+螉	weng	1	花尾鹰螉
+螲	die	1	螲蟷科
+蟟	liao	1	蛁蟟
+蟳	xun	1	软蟳粥
+蟷	dang	1	螲蟷科
+蠮	ye	1	蠮螉
+蠵	xi	1	蠵龟
+蠽	jie	1	蠽蟟
+褧	jiong	1	袁褧
+襀	ji	1	襀翅目
+詝	zhu	1	奕詝
+譞	xuan	1	郑雅譞
+贠	yun	1	贠建民
+躄	bi	1	躄鱼
+輮	rou	1	輮使之然也
+郕	cheng	1	郕王
+鄤	man	1	郑鄤
+酄	huan	1	柳树酄镇
+醁	lu	1	醽醁
+醽	ling	1	醽醁
+銶	qiu	1	梁銶琚
+鋕	zhi	1	孔传鋕
+鋹	chang	1	刘鋹
+錤	ji	1	郭明錤
+鐈	qiao	1	沈维鐈
+铦	xian	1	蒋攸铦
+雲	yun	1	黄霄雲
+霑	zhan	1	黄霑
+頔	di	1	马頔
+飚	biao	1	耿飚
+魟	hong	1	赤魟
+鮀	tuo	1	鮀江街道
+鮄	fu	1	豹鲂鮄
+鮈	ju	1	北方鮈鱥
+鮗	dong	1	鮗科
+鮟	an	1	鮟鱇
+鮠	wei	1	薄护尾鮠
+鮧	yi	1	鮧鱼
+鮨	yi	1	豹纹刺鮨
+鮰	hui	1	红烧鮰鱼
+鯭	meng	1	沙鯭鱼
+鯮	zong	1	鯮鱼饼
+鰋	yan	1	长须鰋
+鱇	kang	1	鮟鱇
+鱎	jiao	1	海南似鱎
+鱥	gui	1	阿勒泰鱥
+鱵	zhen	1	澳洲斜鱵
+鳽	jian	1	黑苇鳽
+鴗	li	1	翠鴗科
+鴜	ci	1	鴜鹭树镇
+鵖	bi	1	白冠黑鵖
+鵙	ju	1	暗灰鹃鵙
+鵟	kuang	1	大鵟
+鷃	yan	1	斥鷃每闻欺大鸟
+鷉	ti	1	秘鲁鸊鷉
+鸊	pi	1	秘鲁鸊鷉
+鹥	yi	1	驷玉虬以桀鹥兮
+龑	yan	1	张龑
+俩	lia	250000	你俩（修正上游字表权重 198 导致全拼 lia 拆成 li+a）
+仨	sa	60000	爷儿仨
+
+[drop]
+在某	半截介词短语（在某个/在某种）
+有一	半截动量前缀（有一个/有一些，劫持 有意/友谊）
+是一	半截系词前缀（是一个/是一种，劫持 十一/事宜）
+是人	系词粘连伪词（劫持 诗人/世人）
+是指	百科释义粘连伪词（劫持 实质/市值/食指）
+是件	系词量词粘连伪词
+
+[word]
+骨幹网络	骨干网络
+并査集	并查集
+滷白菜	卤白菜
+人蔘鸡	人参鸡
+地圖寶螺	地图宝螺
+錦綢榧螺	锦绸榧螺
+
+[pinyin]
+一个没过	yi ge mo guo	yi ge mei guo
+一樽还酹江月	yi zun hai lei jiang yue	yi zun huan lei jiang yue
+一着不慎	yi zhe bu shen	yi zhao bu shen
+一石	yi shi	yi dan
+一科没过	yi ke mo guo	yi ke mei guo
+一行复一行	yi xing fu yi xing	yi hang fu yi hang
+一行白鹭上青天	yi xing bai lu shang qing tian	yi hang bai lu shang qing tian
+丁佛言	ding fu yan	ding fo yan
+丁咯地尔	ding ge de er	ding luo di er
+丁家堡	ding jia bao	ding jia pu
+丁家堡村	ding jia bao cun	ding jia pu cun
+七月七日长生殿	qi yue qi ri zhang sheng dian	qi yue qi ri chang sheng dian
+万柏林	wan bo lin	wan bai lin
+万柏林区	wan bo lin qu	wan bai lin qu
+万里长征人未还	wan li chang zheng ren wei hai	wan li chang zheng ren wei huan
+万里长江横渡	wan li zhang jiang heng du	wan li chang jiang heng du
+万里长江水	wan li zhang jiang shui	wan li chang jiang shui
+万里长江边	wan li zhang jiang bian	wan li chang jiang bian
+三十一年还旧国	san shi yi nian hai jiu guo	san shi yi nian huan jiu guo
+三十顷地	san shi qing de	san shi qing di
+三千里地山河	san qian li de shan he	san qian li di shan he
+三号地村	san hao de cun	san hao di cun
+三省	san sheng	san xing
+三短一长	san duan yi zhang	san duan yi chang
+三维弹球	san wei dan qiu	san wei tan qiu
+三维重构	san wei zhong gou	san wei chong gou
+三长一短	san zhang yi duan	san chang yi duan
+三长村	san zhang cun	san chang cun
+上不着天	shang bu zhe tian	shang bu zhao tian
+上地	shang de	shang di
+上地七街	shang de qi jie	shang di qi jie
+上地五街	shang de wu jie	shang di wu jie
+上地佳园	shang de jia yuan	shang di jia yuan
+上地南口	shang de nan kou	shang di nan kou
+上地南路	shang de nan lu	shang di nan lu
+上地村	shang de cun	shang di cun
+上地桥东	shang de qiao dong	shang di qiao dong
+上地雄辅	shang de xiong fu	shang di xiong fu
+上海莘城	shang hai shen cheng	shang hai xin cheng
+上肢长	shang zhi zhang	shang zhi chang
+上都	shang dou	shang du
+上都村	shang dou cun	shang du cun
+下嘞	xia le	xia lei
+下班咯	xia ban ge	xia ban lo
+下自成蹊	xia zi cheng qi	xia zi cheng xi
+下都村	xia dou cun	xia du cun
+下雪嘞	xia xue le	xia xue lei
+下麦地乡	xia mai de xiang	xia mai di xiang
+不便宜	bu bian yi	bu pian yi
+不如早还家	bu ru zao hai jia	bu ru zao huan jia
+不得中行而与之	bu de zhong hang er yu zhi	bu de zhong xing er yu zhi
+不得回	bu de hui	bu dei hui
+不必取长途	bu bi qu zhang tu	bu bi qu chang tu
+不清楚嘞	bu qing chu le	bu qing chu lei
+不知地之厚也	bu zhi de zhi hou ye	bu zhi di zhi hou ye
+不破楼兰终不还	bu po lou lan zhong bu hai	bu po lou lan zhong bu huan
+不见有人还	bu jian you ren hai	bu jian you ren huan
+不越雷池	bu yue lei shi	bu yue lei chi
+不辞长作岭南人	bu ci zhang zuo ling nan ren	bu ci chang zuo ling nan ren
+与你同行	yu ni tong hang	yu ni tong xing
+与民更始	yu ren geng shi	yu min geng shi
+与神同行	yu shen tong hang	yu shen tong xing
+与辉同行	yu hui tong hang	yu hui tong xing
+东泊子	dong bo zi	dong po zi
+东涌	dong yong	dong chong
+东涌中学	dong yong zhong xue	dong chong zhong xue
+东涌湾	dong yong wan	dong chong wan
+东都	dong dou	dong du
+东都花园	dong dou hua yuan	dong du hua yuan
+东长沟村	dong zhang gou cun	dong chang gou cun
+东长治路	dong zhang zhi lu	dong chang zhi lu
+丝朿蛤属	si ci ha shu	si ci ge shu
+两行泪	liang xing lei	liang hang lei
+中华地鳖	zhong hua de bie	zhong hua di bie
+中国劲酒	zhong guo jing jiu	zhong guo jin jiu
+中国杓蛤	zhong guo biao ha	zhong guo shao ge
+中国紫蛤	zhong guo zi ha	zhong guo zi ge
+中地蜂	zhong de feng	zhong di feng
+中大夫	zhong dai fu	zhong da fu
+中的	zhong di	zhong de
+中都	zhong dou	zhong du
+丰永利行	feng yong li xing	feng yong li hang
+丰臣秀长	feng chen xiu zhang	feng chen xiu chang
+丰都	feng dou	feng du
+丰都村	feng dou cun	feng du cun
+临夜传	lin ye chuan	lin ye zhuan
+丹佛	dan fu	dan fo
+丹棱	dan leng	dan ling
+为他人作嫁衣裳	wei ta ren zuo jia yi shang	wei ta ren zuo jia yi chang
+乄乂	shi yi	wu yi
+乌副防长	wu fu fang chang	wu fu fang zhang
+乌拉地尔	wu la de er	wu la di er
+乌拉泊	wu la po	wu la bo
+乌灵参	wu ling can	wu ling shen
+乍暖还寒	zha nuan hai han	zha nuan huan han
+乍暖还寒时候	zha nuan hai han shi hou	zha nuan huan han shi hou
+乐亭	le ting	lao ting
+乐山大佛	le shan da fu	le shan da fo
+乐正绫	le zheng ling	yue zheng ling
+乐满地	le man de	le man di
+乐进	le jin	yue jin
+乐都县	le dou xian	le du xian
+乐陵县	le ling xian	lao ling xian
+乐陵市	le ling shi	lao ling shi
+乐青地乡	le qing de xiang	le qing di xiang
+乔勒潘乡	qiao lei pan xiang	qiao le pan xiang
+乖乖嘞	guai guai le	guai guai lei
+九都乡	jiu dou xiang	jiu du xiang
+九都路	jiu dou lu	jiu du lu
+也得	ye de	ye dei
+了哥王	le ge wang	liao ge wang
+事了拂衣去	shi le fu yi qu	shi liao fu yi qu
+事如芳草春长在	shi ru fang cao chun zhang zai	shi ru fang cao chun chang zai
+二十里堡	er shi li bao	er shi li pu
+二月春风似剪刀	er yue chun feng shi jian dao	er yue chun feng si jian dao
+于都	yu dou	yu du
+于都人	yu dou ren	yu du ren
+于都县城	yu dou xian cheng	yu du xian cheng
+于都河	yu dou he	yu du he
+云想衣裳	yun xiang yi shang	yun xiang yi chang
+云想衣裳花想容	yun xiang yi shang hua xiang rong	yun xiang yi chang hua xiang rong
+云杉木	yun sha mu	yun shan mu
+云水长和岛屿青	yun shui zhang he dao yu qing	yun shui chang he dao yu qing
+云襄传	yun xiang chuan	yun xiang zhuan
+五十亩地	wu shi mu de	wu shi mu di
+五味什字	wu wei shen zi	wu wei shi zi
+五指耙	wu zhi ba	wu zhi pa
+五行八作	wu hang ba zuo	wu xing ba zuo
+五香仔鸽	wu xiang zai ge	wu xiang zi ge
+交情郑重金相似	jiao qing zheng zhong jin xiang shi	jiao qing zheng zhong jin xiang si
+京藏高速	jing cang gao su	jing zang gao su
+亲子丼	qin zi jing	qin zi dan
+亲签	qin qian	qing qian
+人似浮云影不留	ren shi fu yun ying bu liu	ren si fu yun ying bu liu
+人似秋鸿来有信	ren shi qiu hong lai you xin	ren si qiu hong lai you xin
+人在行云里	ren zai hang yun li	ren zai xing yun li
+人情似故乡	ren qing shi gu xiang	ren qing si gu xiang
+人才难得	ren cai cai de	ren cai nan de
+人生到处知何似	ren sheng dao chu zhi he shi	ren sheng dao chu zhi he si
+人生在世不称意	ren sheng zai shi bu cheng yi	ren sheng zai shi bu chen yi
+人生长恨水长东	ren sheng zhang hen shui zhang dong	ren sheng chang hen shui chang dong
+什伐赤	shen fa chi	shi fa chi
+什刹海	shen sha hai	shi cha hai
+什坊院	shen fang yuan	shi fang yuan
+什巴乡	shen ba xiang	shi ba xiang
+什邡县	shen fang xian	shi fang xian
+什邡市	shen fang shi	shi fang shi
+什香菜	shen xiang cai	shi xiang cai
+仇兆鳌	chou zhao ao	qiu zhao ao
+仇深似海	chou shen shi hai	chou shen si hai
+仔猪	zai zhu	zi zhu
+他朝	ta zhao	ta chao
+他朝若是	ta chao ruo shi	ta zhao ruo shi
+仙地	xian de	xian di
+仙界传	xian jie chuan	xian jie zhuan
+仙都	xian dou	xian du
+仙都村	xian dou cun	xian du cun
+代码重构	dai ma zhong gou	dai ma chong gou
+代码重用	dai ma zhong yong	dai ma chong yong
+以牙还牙	yi ya hua ya	yi ya huan ya
+以身许国	yi sheng xu guo	yi shen xu guo
+任长霞	ren zhang xia	ren chang xia
+仿刺参	fang ci can	fang ci shen
+伊什塔尔	yi shen ta er	yi shi ta er
+伊塞勒	yi sai lei	yi sai le
+伍长华	wu zhang hua	wu chang hua
+伐地那非	fa de na fei	fa di na fei
+会稽愚妇轻买臣	hui ji yu fu qing mai chen	kuai ji yu fu qing mai chen
+会稽王	hui ji wang	kuai ji wang
+会稽郡	hui ji jun	kuai ji jun
+伴我同行	ban wo tong hang	ban wo tong xing
+伺服电机	ci fu dian ji	si fu dian ji
+似刺鳊鮈	shi ci bian ju	si ci bian ju
+似动现象	shi dong xian xiang	si dong xian xiang
+似四钩科	shi si gou ke	si si gou ke
+似奇棘鮗	shi qi ji dong	si qi ji dong
+似奥克龙	shi ao ke long	si ao ke long
+似小鳔鮈	shi xiao biao ju	si xiao biao ju
+似提姆龙	shi ti mu long	si ti mu long
+似然函数	shi ran han shu	si ran han shu
+似然方程	shi ran fang cheng	si ran fang cheng
+似然比	shi ran bi	si ran bi
+似白鮈	shi bai ju	si bai ju
+似飞鱵	shi fei zhen	si fei zhen
+似鱎	shi jiao	si jiao
+似鱤	shi gan	si gan
+伽拉泰亚	ga la tai ya	jia la tai ya
+伽拉狭螨	ga la xia man	jia la xia man
+伽湖鯻	ga hu la	jia hu la
+但愿君心似我心	dan yuan jun xin shi wo xin	dan yuan jun xin si wo xin
+但愿长醉不复醒	dan yuan zhang zui bu fu xing	dan yuan chang zui bu fu xing
+但见长江送流水	dan jian zhang jiang song liu shui	dan jian chang jiang song liu shui
+位标识	wei biao zhi	wei biao shi
+体育没过	ti yu mo guo	ti yu mei guo
+何事长向别时圆	he shi zhang xiang bie shi yuan	he shi chang xiang bie shi yuan
+何似在人间	he shi zai ren jian	he si zai ren jian
+何曾惧	he zeng ju	he ceng ju
+何美钿	he mei dian	he mei tian
+余生很长	yu sheng hen zhang	yu sheng hen chang
+佛公饼	fu gong bing	fo gong bing
+佛冈	fu gang	fo gang
+佛图关	fu tu guan	fo tu guan
+佛坪	fu ping	fo ping
+佛子庄	fu zi zhuang	fo zi zhuang
+佛宁门	fu ning men	fo ning men
+佛岭	fu ling	fo ling
+佛岭村	fu ling cun	fo ling cun
+佛平路	fu ping lu	fo ping lu
+佛心桥	fu xin qiao	fo xin qiao
+佛振	fu zhen	fo zhen
+佛星镇	fu xing zhen	fo xing zhen
+佛朗哥	fu lang ge	fo lang ge
+佛楼镇	fu lou zhen	fo lou zhen
+佛焰花序	fu yan hua xu	fo yan hua xu
+佛焰苞	fu yan bao	fo yan bao
+佛耶戈	fu ye ge	fo ye ge
+佛蒙特州	fu meng te zhou	fo meng te zhou
+佛跳墙	fu tiao qiang	fo tiao qiang
+佛陈大桥	fu chen da qiao	fo chen da qiao
+佛陈路	fu chen lu	fo chen lu
+你得	ni de	ni dei
+佳都科技	jia dou ke ji	jia du ke ji
+使劲吹	shi jing chui	shi jin chui
+使徒行传	shi tu xing chuan	shi tu xing zhuan
+侏长尾猴	zhu zhang wei hou	zhu chang wei hou
+供给	gong gei	gong ji
+依依似君子	yi yi shi jun zi	yi yi si jun zi
+依楼似月悬	yi lou shi yue xuan	yi lou si yue xuan
+侧马尾	ce ma yi	ce ma wei
+侯门一入深似海	hou men yi ru shen shi hai	hou men yi ru shen si hai
+俄勒冈州	e lei gang zhou	e le gang zhou
+保护地	bao hu de	bao hu di
+俞兆晟	yu zhao cheng	yu zhao sheng
+俟我于城隅	qi wo yu cheng yu	si wo yu cheng yu
+信号重构	xin hao zhong gou	xin hao chong gou
+信达地产	xin da de chan	xin da di chan
+俺不中嘞	an bu zhong le	an bu zhong lei
+像模像样	xiang mo xiang yang	xiang mu xiang yang
+儒勒斯	ru lei si	ru le si
+儿女忽成行	er nv hu cheng hang	er nv hu cheng xing
+儿童咳液	er tong hai ye	er tong ke ye
+元参	yuan can	yuan shen
+元气囝仔	yuan qi jian zai	yuan qi nan zai
+光纤	guang qian	guang xian
+克什克腾	ke shen ke teng	ke shi ke teng
+克咳敏	ke hai min	ke ke min
+克咳胶囊	ke hai jiao nang	ke ke jiao nang
+克长乡	ke zhang xiang	ke chang xiang
+兔叭咯	tu ba ge	tu ba lo
+兔脯	tu pu	tu fu
+入行	ru xing	ru hang
+全没过	quan mo guo	quan mei guo
+八圩镇	ba wei zhen	ba xu zhen
+八犬传	ba quan chuan	ba quan zhuan
+八重山蝎	ba zhong shan xie	ba chong shan xie
+公安厅长	gong an ting chang	gong an ting zhang
+六合路	lu he lu	liu he lu
+六硍镇	liu xian zhen	liu yin zhen
+六都村	liu dou cun	liu du cun
+六重	liu zhong	liu chong
+兰石重装	lan shi chong zhuang	lan shi zhong zhuang
+关云长	guan yun zhang	guan yun chang
+关卜乡	guan bo xiang	guan bu xiang
+关键帧	guan jian zheng	guan jian zhen
+关键帧动画	guan jian zheng dong hua	guan jian zhen dong hua
+兴都花园	xing dou hua yuan	xing du hua yuan
+兴隆地	xing long de	xing long di
+其真无马邪	qi zhen wu ma xie	qi zhen wu ma ye
+典当行	dian dang xing	dian dang hang
+养血调经	yang xue diao jing	yang xie tiao jing
+内核调优	nei he diao you	nei he tiao you
+冈田麿里	gang tian mi li	gang tian mo li
+写完咯	xie wan ge	xie wan lo
+军阀重开战	jun fa zhong kai zhan	jun fa chong kai zhan
+农发行	nong fa xing	nong fa hang
+冯地坑乡	feng de keng xiang	feng di keng xiang
+冲卡	chong ka	chong qia
+冷不着	leng bu zhe	leng bu zhao
+冷的嘞	leng de le	leng de lei
+凤栖梧桐	feng xi wu tong	feng qi wu tong
+凯勒	kai lei	kai le
+凯地	kai de	kai di
+凯茜	kai qian	kai xi
+凸杓蛤	tu biao ha	tu shao ge
+出头露面	chu tou lu mian	chu tou lou mian
+刀镡	dao chan	dao xin
+分期还款	fen qi hai kuan	fen qi huan kuan
+刑不上大夫	xing bu shang dai fu	xing bu shang da fu
+刑警队长	xing jing dui chang	xing jing dui zhang
+刘世珩	liu shi hang	liu shi heng
+刘劲松	liu jin song	liu jing song
+刘家堡	liu jia bao	liu jia pu
+刘禅	liu chan	liu shan
+刘行镇	liu xing zhen	liu hang zhen
+刘长佑	liu zhang you	liu chang you
+初闻涕泪满衣裳	chu wen ti lei man yi shang	chu wen ti lei man yi chang
+删除行	shan chu xing	shan chu hang
+刨汤肉	bao tang rou	pao tang rou
+刨猪汤	bao zhu tang	pao zhu tang
+利什曼病	li shen man bing	li shi man bing
+别露头	bie lu tou	bie lou tou
+到乡翻似烂柯人	dao xiang fan shi lan ke ren	dao xiang fan si lan ke ren
+到教室咯	dao jiao shi ge	dao jiao shi lo
+刹帝利	sha di li	cha di li
+刺参	ci can	ci shen
+刺参科	ci can ke	ci shen ke
+刺猫爪蛤	ci mao zhao ha	ci mao zhao ge
+削除	xiao chu	xue chu
+前列地尔	qian lie de er	qian lie di er
+前臂长	qian bi zhang	qian bi chang
+前长颌鮃	qian zhang he ping	qian chang he ping
+剥脱	bao tuo	bo tuo
+加尔鲁什	jia er lu shen	jia er lu shi
+加长峨螺	jia zhang e luo	jia chang e luo
+动如参与商	dong ru can yu shang	dong ru shen yu shang
+动态重定位	dong tai zhong ding wei	dong tai chong ding wei
+动态重构	dong tai zhong gou	dong tai chong gou
+劲乐团	jin yue tuan	jing yue tuan
+劲松	jin song	jing song
+劲爆	jin bao	jing bao
+劲舞	jin wu	jing wu
+劲舞团	jin wu tuan	jing wu tuan
+劲酒	jing jiu	jin jiu
+劲霸橙汁	jin ba cheng zhi	jing ba cheng zhi
+劲霸汤皇	jin ba tang huang	jing ba tang huang
+劲霸鸡汁	jin ba ji zhi	jing ba ji zhi
+勒克斯	lei ke si	le ke si
+勒克莱尔	lei ke lai er	le ke lai er
+勒夏特列	lei xia te lie	le xia te lie
+勒布	lei bu	le bu
+勒布朗	lei bu lang	le bu lang
+勒普	lei pu	le pu
+勒秀乡	lei xiu xiang	le xiu xiang
+勒竹	lei zhu	le zhu
+勒脖子	le bo zi	lei bo zi
+勒车犬	lei che quan	le che quan
+勒马尔	lei ma er	le ma er
+包宿	bao su	bao xiu
+包扎	bao zha	bao za
+北什轴乡	bei shen zhou xiang	bei shi zhou xiang
+北地郡	bei de jun	bei di jun
+北大地	bei da de	bei da di
+北长路	bei zhang lu	bei chang lu
+北风卷地白草折	bei feng juan de bai cao zhe	bei feng juan di bai cao zhe
+匚匸凵冂	fang xi kan tong	fang xi kan jiong
+区乐民	qu le min	ou le min
+区大相	qu da xiang	ou da xiang
+区星	qu xing	ou xing
+十亩地乡	shi mu de xiang	shi mu di xiang
+千佛岭乡	qian fu ling xiang	qian fo ling xiang
+千佛林	qian fu lin	qian fo lin
+千佛洞是	qian fu dong shi	qian fo dong shi
+千佛阁村	qian fu ge cun	qian fo ge cun
+千石	qian shi	qian dan
+千磨万击还坚劲	qian mo wan ji hai jian jin	qian mo wan ji hai jian jing
+千里江陵一日还	qian li jiang ling yi ri hai	qian li jiang ling yi ri huan
+千里澄江似练	qian li cheng jiang shi lian	qian li cheng jiang si lian
+升降调	sheng jiang tiao	sheng jiang diao
+半扎	ban zha	ban za
+半藏	ban cang	ban zang
+华仔	hua zi	hua zai
+华地	hua de	hua di
+华地村	hua de cun	hua di cun
+华城新都	hua cheng xin dou	hua cheng xin du
+华天都	hua tian dou	hua tian du
+华山参	hua shan can	hua shan shen
+华润置地	hua run zhi de	hua run zhi di
+华都饭店	hua dou fan dian	hua du fan dian
+卒中	zu zhong	cu zhong
+单亲家庭	dan qing jia ting	dan qin jia ting
+单依纯	dan yi chun	shan yi chun
+单县一中	dan xian yi zhong	shan xian yi zhong
+单晓娜	dan xiao na	shan xiao na
+单田芳	dan tian fang	shan tian fang
+单行函数	dan xing han shu	dan hang han shu
+单雄信	dan xiong xin	shan xiong xin
+卖文为生	mai wen wei shen	mai wen wei sheng
+南岸晶都	nan an jing dou	nan an jing du
+南无	nan wu	na mo
+南枝阿嬷	nan zhi a mo	nan zhi a ma
+南沙参	nan sha can	nan sha shen
+南澳厚蛤	nan ao hou ha	nan ao hou ge
+南通文蛤	nan tong wen ha	nan tong wen ge
+南都	nan dou	nan du
+南都花园	nan dou hua yuan	nan du hua yuan
+博人传	bo ren chuan	bo ren zhuan
+卜万苍	bo wan cang	bu wan cang
+卜凤波	bo feng bo	bu feng bo
+卜家庄乡	bo jia zhuang xiang	bu jia zhuang xiang
+卜祥志	bo xiang zhi	bu xiang zhi
+卡维地洛	ka wei de luo	ka wei di luo
+卡缪	ka mou	ka miu
+卢见曾	lu jian ceng	lu jian zeng
+卤地菊	lu de ju	lu di ju
+印加地鸠	yin jia de jiu	yin jia di jiu
+印模	yin mo	yin mu
+印模材料	yin mo cai liao	yin mu cai liao
+卵小樱蛤	luan xiao ying ha	luan xiao ying ge
+卷地风来忽吹散	juan de feng lai hu chui san	juan di feng lai hu chui san
+厦蓉高速	sha rong gao su	xia rong gao su
+去似朝云无觅处	qu shi chao yun wu mi chu	qu si zhao yun wu mi chu
+参数调优	can shu diao you	can shu tiao you
+参杞颗粒	can qi ke li	shen qi ke li
+参考帧	can kao zheng	can kao zhen
+参芍片	can shao pian	shen shao pian
+参芪片	can qi pian	shen qi pian
+参芪胶囊	can qi jiao nang	shen qi jiao nang
+参芪颗粒	can qi ke li	shen qi ke li
+参花茶	can hua cha	shen hua cha
+参苏丸	can su wan	shen su wan
+参莲胶囊	can lian jiao nang	shen lian jiao nang
+参阳胶囊	can yang jiao nang	shen yang jiao nang
+参附汤	can fu tang	shen fu tang
+参麦团鱼	can mai tuan yu	shen mai tuan yu
+又岂在朝朝暮暮	you qi zai chao zhao mu mu	you qi zai zhao zhao mu mu
+又重之以修能	you zhong zhi yi xiu neng	you chong zhi yi xiu neng
+又长又宽	you zhang you kuan	you chang you kuan
+及时调整	ji shi diao zheng	ji shi tiao zheng
+双人成行	shuang ren cheng hang	shuang ren cheng xing
+双佛镇	shuang fu zhen	shuang fo zhen
+反弹	fan dan	fan tan
+反町隆史	fan ting long shi	fan ding long shi
+发卡银行	fa qia yin hang	fa ka yin hang
+取命令行	qu ming ling xing	qu ming ling hang
+受不了	shou bu le	shou bu liao
+变长参数	bian zhang can shu	bian chang can shu
+口前吻长	kou qian wen zhang	kou qian wen chang
+口角炎	kou jue yan	kou jiao yan
+古乐伴宴	gu le ban yan	gu yue ban yan
+古佛乡	gu fu xiang	gu fo xiang
+古长须鲨	gu zhang xu sha	gu chang xu sha
+句芒	gou mang	ju mang
+只愿君心似我心	zhi yuan jun xin shi wo xin	zhi yuan jun xin si wo xin
+召陵	zhao ling	shao ling
+召陵镇	zhao ling zhen	shao ling zhen
+可以调素琴	ke yi diao su qin	ke yi tiao su qin
+可变字长	ke bian zi zhang	ke bian zi chang
+可变长参数	ke bian zhang can shu	ke bian chang can shu
+台湾抱蛤	tai wan bao ha	tai wan bao ge
+台湾螲蟷	tai wan zhi dang	tai wan die dang
+史善长	shi shan zhang	shi shan chang
+叶冰裳	ye bing shang	ye bing chang
+叶樱蛤	ye ying ha	ye ying ge
+叶落归根	ye luo hui gen	ye luo gui gen
+叶长盛	ye zhang sheng	ye chang sheng
+吉卜力	ji bo li	ji bu li
+吉晟别墅	ji cheng bie shu	ji sheng bie shu
+同居长干里	tong ju zhang gan li	tong ju chang gan li
+同是长干人	tong shi zhang gan ren	tong shi chang gan ren
+同行者	tong hang zhe	tong xing zhe
+名都	ming dou	ming du
+名都酒店	ming dou jiu dian	ming du jiu dian
+吕佛庭	lv fu ting	lv fo ting
+吡贝地尔	bi bei de er	bi bei di er
+吱声	zhi sheng	zi sheng
+吴劲松	wu jin song	wu jing song
+吴家堡	wu jia bao	wu jia pu
+吾日三省乎吾身	wu ri san sheng hu wu shen	wu ri san xing hu wu shen
+吾都	wu dou	wu du
+周佛海	zhou fu hai	zhou fo hai
+周家堡	zhou jia bao	zhou jia pu
+周柏豪	zhou bai hao	zhou bo hao
+周焯华	zhou chao hua	zhou zhuo hua
+命令行	ming ling xing	ming ling hang
+命令行参数	ming ling xing can shu	ming ling hang can shu
+命令行工具	ming ling xing gong ju	ming ling hang gong ju
+命令行接口	ming ling xing jie kou	ming ling hang jie kou
+命令行操作	ming ling xing cao zuo	ming ling hang cao zuo
+命令行界面	ming ling xing jie mian	ming ling hang jie mian
+命令行编译	ming ling xing bian yi	ming ling hang bian yi
+命令重试	ming ling zhong shi	ming ling chong shi
+和牌	he pai	hu pai
+咱俩	zan liang	zan lia
+咳宁糖浆	hai ning tang jiang	ke ning tang jiang
+咳宁胶囊	hai ning jiao nang	ke ning jiao nang
+咳必清	hai bi qing	ke bi qing
+咳欣康片	hai xin kang pian	ke xin kang pian
+咳特灵	hai te ling	ke te ling
+咳特灵片	hai te ling pian	ke te ling pian
+咳痰	hai tan	ke tan
+咳舒糖浆	hai shu tang jiang	ke shu tang jiang
+哈佛结构	ha fu jie gou	ha fo jie gou
+哈勒曼	ha lei man	ha le man
+哈咇嘎乡	ha bie ga xiang	ha bi ga xiang
+哈特佛	ha te fu	ha te fo
+哦哦	e e	o o
+哪个虫儿敢作声	nei ge chong er gan zuo sheng	na ge chong er gan zuo sheng
+唐师曾	tang shi ceng	tang shi zeng
+唐都医院	tang dou yi yuan	tang du yi yuan
+唯一标识	wei yi biao zhi	wei yi biao shi
+唯见长江天际流	wei jian zhang jiang tian ji liu	wei jian chang jiang tian ji liu
+啫啫煲	ze ze bao	zhe zhe bao
+喘咳宁片	chuan hai ning pian	chuan ke ning pian
+喜看稻菽千重浪	xi kan dao shu qian zhong lang	xi kan dao shu qian chong lang
+喧然名都会	xuan ran ming dou hui	xuan ran ming du hui
+嗅觉丧失	xiu jue min rui	xiu jue sang shi
+嘉南传	jia nan chuan	jia nan zhuan
+嘎什根乡	ga shen gen xiang	ga shi gen xiang
+四糸乃	si mi nai	si si nai
+四级没过	si ji mo guo	si ji mei guo
+四角蛤	si jiao ha	si jiao ge
+四调	si tiao	si diao
+四长棘鲷	si zhang ji diao	si chang ji diao
+回车换行	hui che huan xing	hui che huan hang
+回鹘	hui gu	hui hu
+团藏	tuan cang	tuan zang
+团队长	tuan dui chang	tuan dui zhang
+固定字长	gu ding zi zhang	gu ding zi chang
+国开行	guo kai hang	guo kai xing
+国机重装	guo ji chong zhuang	guo ji zhong zhuang
+国调网调	guo tiao wang diao	guo diao wang diao
+圆楔樱蛤	yuan xie ying ha	yuan xie ying ge
+土大黄	tu dai huang	tu da huang
+土大黄苷	tu dai huang gan	tu da huang gan
+圣赫勒拿	sheng he lei na	sheng he le na
+在地愿为连理枝	zai de yuan wei lian li zhi	zai di yuan wei lian li zhi
+地三鲜	de san xian	di san xian
+地丛鹟	de cong weng	di cong weng
+地五会	de wu hui	di wu hui
+地兴居	de xing ju	di xing ju
+地动山摇	di dong shen yao	di dong shan yao
+地和	di he	di hu
+地图宝螺	de tu bao luo	di tu bao luo
+地坛	de tan	di tan
+地坛东门	de tan dong men	di tan dong men
+地坛西门	de tan xi men	di tan xi men
+地奥司明	de ao si ming	di ao si ming
+地安门	de an men	di an men
+地尔硫卓	de er liu zhuo	di er liu zhuo
+地屈孕酮	de qu yun tong	di qu yun tong
+地州乡	de zhou xiang	di zhou xiang
+地巫乡	de wu xiang	di wu xiang
+地巴唑	de ba zuo	di ba zuo
+地应无酒泉	de ying wu jiu quan	di ying wu jiu quan
+地必虫	de bi chong	di bi chong
+地昔帕明	de xi pa ming	di xi pa ming
+地枫皮	de feng pi	di feng pi
+地洛乡	de luo xiang	di luo xiang
+地犀鸟	de xi niao	di xi niao
+地犀鸟属	de xi niao shu	di xi niao shu
+地王大厦	de wang da sha	di wang da sha
+地瓜果脯	di gua guo pu	di gua guo fu
+地窝堡	de wo bao	di wo pu
+地红霉素	de hong mei su	di hong mei su
+地纬路	de wei lu	di wei lu
+地统计	de tong ji	di tong ji
+地网	de wang	di wang
+地肤子	de fu zi	di fu zi
+地节	de jie	di jie
+地芬尼多	de fen ni duo	di fen ni duo
+地芬诺酯	de fen nuo zhi	di fen nuo zhi
+地若不爱酒	de ruo bu ai jiu	di ruo bu ai jiu
+地莫乡	de mo xiang	di mo xiang
+地蒽酚	de en fen	di en fen
+地藏庵	de cang an	di zang an
+地蜈蚣	de wu gong	di wu gong
+地蟹科	de xie ke	di xie ke
+地西泮	de xi pan	di xi pan
+地西泮片	de xi pan pian	di xi pan pian
+地说	di shuo	de shuo
+地转凝碧湾	de zhuan ning bi wan	di zhuan ning bi wan
+地邦	de bang	di bang
+地量	de liang	di liang
+地锅草鸡	de guo cao ji	di guo cao ji
+地锦草	de jin cao	di jin cao
+地高辛	de gao xin	di gao xin
+地高辛片	de gao xin pian	di gao xin pian
+地鳖	de bie	di bie
+坐地日行八万里	zuo de ri xing ba wan li	zuo di ri xing ba wan li
+垌冢镇	dong zhong zhen	tong zhong zhen
+埃勒斯	ai lei si	ai le si
+埋怨	mai yuan	man yuan
+埋骨何须桑梓地	mai gu he xu sang zi de	mai gu he xu sang zi di
+堵塞	du sai	du se
+塔什店	ta shen dian	ta shi dian
+塞蒙地犬	sai meng de quan	sai meng di quan
+填塞	tian sai	tian se
+填海造地	tian hai zao de	tian hai zao di
+士的宁	shi de ning	shi di ning
+壳体	qiao ti	ke ti
+备课组长	bei ke zu chang	bei ke zu zhang
+备长炭	bei zhang tan	bei chang tan
+多了	duo liao	duo le
+多情却似总无情	duo qing que shi zong wu qing	duo qing que si zong wu qing
+多普勒	duo pu lei	duo pu le
+多行标签	duo xing biao qian	duo hang biao qian
+多行注释	duo xing zhu shi	duo hang zhu shi
+多重人格	duo zhong ren ge	duo chong ren ge
+多重关系	duo zhong guan xi	duo chong guan xi
+多重处理	duo zhong chu li	duo chong chu li
+多重异常	duo zhong yi chang	duo chong yi chang
+多重签名	duo zhong qian ming	duo chong qian ming
+多重纹理	duo zhong wen li	duo chong wen li
+多重继承	duo zhong ji cheng	duo chong ji cheng
+多重背包	duo zhong bei bao	duo chong bei bao
+多重身份	duo zhong shen fen	duo chong shen fen
+多重集	duo zhong ji	duo chong ji
+夜泊秦淮近酒家	ye po qin huai jin jiu jia	ye bo qin huai jin jiu jia
+大仪加行	da yi jia hang	da yi jia xing
+大夫堂	dai fu tang	da fu tang
+大宛马	da wan ma	da yuan ma
+大巷码头	da hang ma tou	da xiang ma tou
+大换血	da huan xie	da huan xue
+大校场	da xiao chang	da jiao chang
+大椎穴	da chui xue	da zhui xue
+大槌町	da chui ding	da chui ting
+大模大样	da mo da yang	da mu da yang
+大江茫茫去不还	da jiang mang mang qu bu hai	da jiang mang mang qu bu huan
+大溪地蝶	da xi de die	da xi di die
+大王家巷	dai wang jia xiang	da wang jia xiang
+大王岭	dai wang ling	da wang ling
+大王庄	dai wang zhuang	da wang zhuang
+大磏镇	da lian zhen	da qian zhen
+大腿长	da tui zhang	da tui chang
+大行情	da xing qing	da hang qing
+大觉山	da jiao shan	da jue shan
+大道地	da dao de	da dao di
+大长今	da zhang jin	da chang jin
+大长尾鼩	da zhang wei qu	da chang wei qu
+大长腿	da zhang tui	da chang tui
+大陆行	da lu hang	da lu xing
+大露背	da lu bei	da lou bei
+大黄	dai huang	da huang
+大黄山	dai huang shan	da huang shan
+大黄山矿	dai huang shan kuang	da huang shan kuang
+大黄巍乡	dai huang wei xiang	da huang wei xiang
+大黄村	dai huang cun	da huang cun
+大黄素	dai huang su	da huang su
+大黄蜂	dai huang feng	da huang feng
+大黄酚	dai huang fen	da huang fen
+大黄酸	dai huang suan	da huang suan
+天下恶乎定	tian xia e hu ding	tian xia wu hu ding
+天水呱呱	tian shui gu gu	tian shui gua gua
+天都芳庭	tian dou fang ting	tian du fang ting
+天长县	tian zhang xian	tian chang xian
+天长市	tian zhang shi	tian chang shi
+天门一长啸	tian men yi zhang xiao	tian men yi chang xiao
+太子参	tai zi can	tai zi shen
+太长不看	tai zhang bu kan	tai chang bu kan
+夫差	fu cha	fu chai
+夫西地酸	fu xi de suan	fu xi di suan
+夫鹄不日浴而白	fu gu bu ri yu er bai	fu hu bu ri yu er bai
+头孢地嗪	tou bao de qin	tou bao di qin
+头孢地尼	tou bao de ni	tou bao di ni
+奇海菊蛤	qi hai ju ha	qi hai ju ge
+奎勒河镇	kui lei he zhen	kui le he zhen
+奥勒留	ao lei liu	ao le liu
+奥古斯都	ao gu si dou	ao gu si du
+奥地海鲶	ao de hai nian	ao di hai nian
+女大夫	nv da fu	nv dai fu
+女神蛤	nv shen ha	nv shen ge
+好好地	hao hao di	hao hao de
+如懿传	ru yi chuan	ru yi zhuan
+如梦似幻	ru meng shi huan	ru meng si huan
+妖都	yao dou	yao du
+姬重耳	ji zhong er	ji chong er
+子非三闾大夫与	zi fei san lv dai fu yu	zi fei san lv da fu yu
+字长	zi zhang	zi chang
+存储调优	cun chu diao you	cun chu tiao you
+孙氏长鲈	sun shi zhang lu	sun shi chang lu
+学不成名誓不还	xue bu cheng ming shi bu hai	xue bu cheng ming shi bu huan
+宁都	ning dou	ning du
+安全标识符	an quan biao zhi fu	an quan biao shi fu
+安的列斯	an de lie si	an di lie si
+宋之的	song zhi de	song zhi di
+宏碁集团	hong qi ji tuan	hong ji ji tuan
+官运亨通	guan yun heng gong	guan yun heng tong
+定点着陆	ding dian zhao lu	ding dian zhuo lu
+宜都县	yi dou xian	yi du xian
+宜都金泉	yi dou jin quan	yi du jin quan
+宝幢	bao zhuang	bao chuang
+宝都村	bao dou cun	bao du cun
+客从长安来	ke cong zhang an lai	ke cong chang an lai
+室町幕府	shi ting mu fu	shi ding mu fu
+宫本武藏	gong ben wu cang	gong ben wu zang
+家长脚蜂	jia zhang jiao feng	jia chang jiao feng
+宿迁市长	su qian shi chang	su qian shi zhang
+寄书长不达	ji shu zhang bu da	ji shu chang bu da
+密码重置	mi ma zhong zhi	mi ma chong zhi
+富勒	fu lei	fu le
+富商大贾	fu shang da jia	fu shang da gu
+富商巨贾	fu shang ju jia	fu shang ju gu
+富地	fu de	fu di
+富藏乡	fu cang xiang	fu zang xiang
+寒梅著花未	han mei zhu hua wei	han mei zhuo hua wei
+寰椎骨折	huan chui gu zhe	huan zhui gu zhe
+对对和	dui dui he	dui dui hu
+对称	dui cheng	dui chen
+对象标识符	dui xiang biao zhi fu	dui xiang biao shi fu
+寻找着你	xun zhao zhao ni	xun zhao zhe ni
+将登太行雪满山	jiang deng tai xing xue man shan	jiang deng tai hang xue man shan
+小人长戚戚	xiao ren zhang qi qi	xiao ren chang qi qi
+小圆蛤	xiao yuan ha	xiao yuan ge
+小地窝堡	xiao de wo bao	xiao di wo pu
+小地蜂	xiao de feng	xiao di feng
+小地霸鹟	xiao de ba weng	xiao di ba weng
+小山重叠金明灭	xiao shan zhong die jin ming mie	xiao shan chong die jin ming mie
+小拟杓蛤	xiao ni biao ha	xiao ni shao ge
+小松拓也	xiao song ta ye	xiao song tuo ye
+小楔形蛤	xiao xie xing ha	xiao xie xing ge
+小满月蛤	xiao man yue ha	xiao man yue ge
+小白樱蛤	xiao bai ying ha	xiao bai ying ge
+小红参	xiao hong can	xiao hong shen
+小胡桃蛤	xiao hu tao ha	xiao hu tao ge
+小腿长	xiao tui zhang	xiao tui chang
+小西行长	xiao xi xing zhang	xiao xi xing chang
+小长尾鼩	xiao zhang wei qu	xiao chang wei qu
+尖沙咀	jian sha ju	jian sha zui
+尤溪卜鸭	you xi bo ya	you xi bu ya
+就得	jiu de	jiu dei
+就调	jiu tiao	jiu diao
+尺寸之功	chi cu zhi gong	chi cun zhi gong
+尼勒克	ni lei ke	ni le ke
+尼地乡	ni de xiang	ni di xiang
+尼泊尔	ni po er	ni bo er
+尽调	jin tiao	jin diao
+尾椎	wei chui	wei zhui
+屡教不改	lv jian bu gai	lv jiao bu gai
+山咀子镇	shan ju zi zhen	shan zui zi zhen
+山西省长	shan xi sheng chang	shan xi sheng zhang
+山都村	shan dou cun	shan du cun
+山重水复	shan zhong shui fu	shan chong shui fu
+山重水复疑无路	shan zhong shui fu yi wu lu	shan chong shui fu yi wu lu
+岁岁长相见	sui sui zhang xiang jian	sui sui chang xiang jian
+岂能长少年	qi neng zhang shao nian	qi neng chang shao nian
+岑参	cen shen	cen can
+岛崎信长	dao qi xin zhang	dao qi xin chang
+岛田半藏	dao tian ban cang	dao tian ban zang
+崆峒印	kong dong yin	kong tong yin
+崇安地蜥	chong an de xi	chong an di xi
+崔佛	cui fu	cui fo
+川地禾蝇	chuan de he ying	chuan di he ying
+川芎	chuan qiong	chuan xiong
+川芎嗪	chuan qiong qin	chuan xiong qin
+川芎茶	chuan qiong cha	chuan xiong cha
+左大玢	zuo da fen	zuo da bin
+巴东三峡巫峡长	ba dong san xia wu xia zhang	ba dong san xia wu xia chang
+巴什博弈	ba shen bo yi	ba shi bo yi
+巴克什	ba ke shen	ba ke shi
+巴尔的摩	ba er de mo	ba er di mo
+巴山楚水凄凉地	ba shan chu shui qi liang de	ba shan chu shui qi liang di
+巴藏乡	ba cang xiang	ba zang xiang
+巴西勒鲸	ba xi lei jing	ba xi le jing
+布什	bu shen	bu shi
+布勒东	bu lei dong	bu le dong
+布地奈德	bu de nai de	bu di nai de
+布衾多年冷似铁	bu qin duo nian leng shi tie	bu qin duo nian leng si tie
+师团长	shi tuan chang	shi tuan zhang
+希勒	xi lei	xi le
+希特勒	xi te lei	xi te le
+帕弥什	pa mi shen	pa mi shi
+帧内压缩	zheng nei ya suo	zhen nei ya suo
+帧内编码	zheng nei bian ma	zhen nei bian ma
+帧动画	zheng dong hua	zhen dong hua
+帧同步	zheng tong bu	zhen tong bu
+帧定位	zheng ding wei	zhen ding wei
+帧封装	zheng feng zhuang	zhen feng zhuang
+帧差法	zheng cha fa	zhen cha fa
+帧布局	zheng bu ju	zhen bu ju
+帧控制字段	zheng kong zhi zi duan	zhen kong zhi zi duan
+帧格式	zheng ge shi	zhen ge shi
+帧检验序列	zheng jian yan xu lie	zhen jian yan xu lie
+帧率	zheng lv	zhen lv
+帧速率	zheng su lv	zhen su lv
+帧间压缩	zheng jian ya suo	zhen jian ya suo
+帧间编码	zheng jian bian ma	zhen jian bian ma
+帧间预测	zheng jian yu ce	zhen jian yu ce
+帧频	zheng pin	zhen pin
+席勒	xi lei	xi le
+席勒猎犬	xi lei lie quan	xi le lie quan
+干咳	gan hai	gan ke
+干烧辽参	gan shao liao can	gan shao liao shen
+平券	ping quan	ping xuan
+并查集	bing zha ji	bing cha ji
+幽灵船长	you ling chuan zhang	you ling chuan chang
+广东芋参	guang dong yu can	guang dong yu shen
+广佛公路	guang fu gong lu	guang fo gong lu
+广佛路口	guang fu lu kou	guang fo lu kou
+广汽长丰	guang qi zhang feng	guang qi chang feng
+庄长恭	zhuang zhang gong	zhuang chang gong
+庆长	qing zhang	qing chang
+序列帧	xu lie zheng	xu lie zhen
+库什	ku shen	ku shi
+库尔勒县	ku er lei xian	ku er le xian
+库尔勒市	ku er lei shi	ku er le shi
+应似飞鸿踏雪泥	ying shi fei hong ta xue ni	ying si fei hong ta xue ni
+庞家堡	pang jia bao	pang jia pu
+庞家堡区	pang jia bao qu	pang jia pu qu
+康勒乡	kang lei xiang	kang le xiang
+康藏路	kang cang lu	kang zang lu
+廿地乡	nian de xiang	nian di xiang
+开工咯	kai gong ge	kai gong lo
+开普勒	kai pu lei	kai pu le
+异侠传	yi xia chuan	yi xia zhuan
+弃和	qi he	qi hu
+弓长岭	gong zhang ling	gong chang ling
+弗勒尔	fu lei er	fu le er
+张国焘	zhang guo dao	zhang guo tao
+张学曾	zhang xue ceng	zhang xue zeng
+张家堡	zhang jia bao	zhang jia pu
+张宿	zhang su	zhang xiu
+张朝阳	zhang zhao yang	zhang chao yang
+张柏芝	zhang bai zhi	zhang bo zhi
+张重华	zhang zhong hua	zhang chong hua
+弧长	hu zhang	hu chang
+弹一下	dan yi xia	tan yi xia
+弹出对话框	dan chu dui hua kuang	tan chu dui hua kuang
+弹出层	dan chu ceng	tan chu ceng
+弹出式菜单	dan chu shi cai dan	tan chu shi cai dan
+弹出按钮	dan chu an niu	tan chu an niu
+弹出框	dan chu kuang	tan chu kuang
+弹出窗口	dan chu chuang kou	tan chu chuang kou
+弹出菜单	dan chu cai dan	tan chu cai dan
+弹反	dan fan	tan fan
+弹唱	dan chang	tan chang
+弹指一挥间	dan zhi yi hui jian	tan zhi yi hui jian
+弹片	tan pian	dan pian
+弹球	dan qiu	tan qiu
+弹窗	dan chuang	tan chuang
+弹舌	dan she	tan she
+强劲	qiang jin	qiang jing
+强肋杓蛤	qiang le biao ha	qiang lei shao ge
+彩云长在有新天	cai yun zhang zai you xin tian	cai yun chang zai you xin tian
+彼什科夫	bi shen ke fu	bi shi ke fu
+往往似阴铿	wang wang shi yin keng	wang wang si yin keng
+徐家堡	xu jia bao	xu jia pu
+徐长卿	xu zhang qing	xu chang qing
+得了	de liao	de le
+得写作业	de xie zuo ye	dei xie zuo ye
+得吃饺子	de chi jiao zi	dei chi jiao zi
+得多	dei duo	de duo
+得好	dei hao	de hao
+得很	dei hen	de hen
+得快	de kuai	dei kuai
+得意地笑	de yi di xiao	de yi de xiao
+微调技术	wei diao ji shu	wei tiao ji shu
+微调策略	wei diao ce lve	wei tiao ce lve
+微调训练	wei diao xun lian	wei tiao xun lian
+徵羽摩柯	zheng yu mo ke	zhi yu mo ke
+德发长	de fa zhang	de fa chang
+德州扒鸡	de zhou ba ji	de zhou pa ji
+德都	de dou	de du
+德都县	de dou xian	de du xian
+心似双丝网	xin shi shuang si wang	xin si shuang si wang
+心宿	xin su	xin xiu
+心宿二	xin su er	xin xiu er
+心蛤科	xin ha ke	xin ge ke
+志村团藏	zhi cun tuan cang	zhi cun tuan zang
+性能调优	xing neng diao you	xing neng tiao you
+怪模怪样	guai mo guai yang	guai mu guai yang
+怯地刺莺	qie de ci ying	qie di ci ying
+总行	zong xing	zong hang
+恩奇都	en qi dou	en qi du
+悠闲地	you xian di	you xian de
+惟有泪千行	wei you lei qian xing	wei you lei qian hang
+惠勒	hui lei	hui le
+戈什	ge shen	ge shi
+成佛	cheng fu	cheng fo
+成都	cheng dou	cheng du
+成都市长	cheng du shi chang	cheng du shi zhang
+我买咯	wo mai ge	wo mai lo
+我嘞个丢	wo le ge diu	wo lei ge diu
+我嘞个豆	wo le ge dou	wo lei ge dou
+我嘞个钱	wo le ge qian	wo lei ge qian
+我姓曾	wo xing ceng	wo xing zeng
+我得	wo de	wo dei
+我行	wo hang	wo xing
+我言秋日胜春朝	wo yan qiu ri sheng chun chao	wo yan qiu ri sheng chun zhao
+我还阳	wo huan yang	wo hai yang
+我这分	wo zhei fen	wo zhe fen
+战火重燃	zhan huo zhong ran	zhan huo chong ran
+戛纳	jia na	ga na
+戛纳电影	jia na dian ying	ga na dian ying
+戛纳红毯	jia na hong tan	ga na hong tan
+截和	jie he	jie hu
+所所长	suo suo chang	suo suo zhang
+扁平钳蛤	bian ping qian ha	bian ping qian ge
+扁都口	bian dou kou	bian du kou
+才了蚕桑又插田	cai le can sang you cha tian	cai liao can sang you cha tian
+扎纸匠	zha zhi jiang	za zhi jiang
+扎麻什乡	zha ma shen xiang	zha ma shi xiang
+扒三样	ba san yang	pa san yang
+扒三样儿	ba san yang er	pa san yang er
+扒海参	ba hai shen	pa hai shen
+扒海羊	ba hai yang	pa hai yang
+扒燕窝	ba yan wo	pa yan wo
+扒牛肉条	ba niu rou tiao	pa niu rou tiao
+扒肉	ba rou	pa rou
+扒肘条	ba zhou tiao	pa zhou tiao
+扒酿海参	ba niang hai shen	pa niang hai shen
+扒面筋	ba mian jin	pa mian jin
+扒驼掌	ba tuo zhang	pa tuo zhang
+扒鸡块儿	ba ji kuai er	pa ji kuai er
+扒鸡腿儿	ba ji tui er	pa ji tui er
+打囤	da tun	da dun
+托体同山阿	tuo ti tong shan a	tuo ti tong shan e
+托勒密	tuo lei mi	tuo le mi
+扭莺蛤	niu ying ha	niu ying ge
+扶地	fu de	fu di
+拇长展肌	mu zhang zhan ji	mu chang zhan ji
+拉藏乡	la cang xiang	la zang xiang
+拓印	tuo yin	ta yin
+拓尔思	tuo er si	ta er si
+拓日新能	tuo ri xin neng	ta ri xin neng
+拓跋余	ta ba yu	tuo ba yu
+拓跋嗣	ta ba si	tuo ba si
+拓跋弘	ta ba hong	tuo ba hong
+拓跋濬	ta ba jun	tuo ba jun
+拓跋珪	ta ba gui	tuo ba gui
+拔都	ba dou	ba du
+拗九粥	niu jiu zhou	ao jiu zhou
+拗九节	niu jiu jie	ao jiu jie
+拜完咯	bai wan ge	bai wan lo
+拟瓢蛤属	ni piao ha shu	ni piao ge shu
+拳参	quan can	quan shen
+按时还	an shi hai	an shi huan
+换行符	huan xing fu	huan hang fu
+掌上行动	zhang shang hang dong	zhang shang xing dong
+掌长肌	zhang zhang ji	zhang chang ji
+排长龙	pai zhang long	pai chang long
+掘地蜂	jue de feng	jue di feng
+接地系统	jie de xi tong	jie di xi tong
+控制帧	kong zhi zheng	kong zhi zhen
+携手同行	xie shou tong hang	xie shou tong xing
+携手日同行	xie shou ri tong hang	xie shou ri tong xing
+摩根勒菲	mo gen lei fei	mo gen le fei
+撑一支长篙	cheng yi zhi zhang gao	cheng yi zhi chang gao
+操作符重载	cao zuo fu zhong zai	cao zuo fu chong zai
+攒单	cuan dan	zan dan
+故伎重演	gu ji zhong yan	gu ji chong yan
+故大王事獯鬻	gu dai wang shi xun yu	gu da wang shi xun yu
+救火队长	jiu huo dui chang	jiu huo dui zhang
+教资没过	jiao zi mo guo	jiao zi mei guo
+敬业乐群	jing ye yao qun	jing ye le qun
+数据帧	shu ju zheng	shu ju zhen
+数据库调优	shu ju ku diao you	shu ju ku tiao you
+数据库重构	shu ju ku zhong gou	shu ju ku chong gou
+数组长度	shu zu zhang du	shu zu chang du
+文之以礼乐	wen zhi yi li le	wen zhi yi li yue
+文件重定向	wen jian zhong ding xiang	wen jian chong ding xiang
+文本相似度	wen ben xiang shi du	wen ben xiang si du
+斗姥阁	dou lao ge	dou mu ge
+斗战胜佛	dou zhan sheng fu	dou zhan sheng fo
+断臂	duan bei	duan bi
+斯维德勒	si wei de lei	si wei de le
+新华都	xin hua dou	xin hua du
+新发地	xin fa de	xin fa di
+新地	xin de	xin di
+新地山	xin de shan	xin di shan
+新城南都	xin cheng nan dou	xin cheng nan du
+新城长岛	xin cheng zhang dao	xin cheng chang dao
+新斯的明	xin si de ming	xin si di ming
+新标识	xin biao zhi	xin biao shi
+新赛季咯	xin sai ji ge	xin sai ji lo
+新都	xin dou	xin du
+新都东站	xin dou dong zhan	xin du dong zhan
+新都县	xin dou xian	xin du xian
+新都姜糖	xin dou jiang tang	xin du jiang tang
+新都桥	xin dou qiao	xin du qiao
+新都酒店	xin dou jiu dian	xin du jiu dian
+新长沫蝉	xin zhang mo chan	xin chang mo chan
+新长铁路	xin zhang tie lu	xin chang tie lu
+方法重写	fang fa zhong xie	fang fa chong xie
+方法重载	fang fa zhong zai	fang fa chong zai
+无地不相宜	wu de bu xiang yi	wu di bu xiang yi
+无阻塞	wu zu sai	wu zu se
+日光樱蛤	ri guang ying ha	ri guang ying ge
+日月蛤	ri yue ha	ri yue ge
+日长蝴蝶飞	ri zhang hu die fei	ri chang hu die fei
+日长飞絮轻	ri zhang fei xu qing	ri chang fei xu qing
+旧事重提	jiu shi zhong ti	jiu shi chong ti
+时行感冒	shi hang gan mao	shi xing gan mao
+旺藏乡	wang cang xiang	wang zang xiang
+昌都	chang dou	chang du
+明年春色倍还人	ming nian chun se bei hai ren	ming nian chun se bei huan ren
+明月何时照我还	ming yue he shi zhao wo hai	ming yue he shi zhao wo huan
+明月何曾是两乡	ming yue he zeng shi liang xiang	ming yue he ceng shi liang xiang
+明朝	ming zhao	ming chao
+明朝散发弄扁舟	ming chao san fa nong pian zhou	ming zhao san fa nong pian zhou
+明朝有意抱琴来	ming chao you yi bao qin lai	ming zhao you yi bao qin lai
+明朝游上苑	ming chao you shang yuan	ming zhao you shang yuan
+易卜拉欣	yi bo la xin	yi bu la xin
+易卜生	yi bo sheng	yi bu sheng
+星都	xing dou	xing du
+星都家园	xing dou jia yuan	xing du jia yuan
+春哥传	chun ge chuan	chun ge zhuan
+春江花朝秋月夜	chun jiang hua chao qiu yue ye	chun jiang hua zhao qiu yue ye
+春花秋月何时了	chun hua qiu yue he shi le	chun hua qiu yue he shi liao
+春都路	chun dou lu	chun du lu
+春风拂槛露华浓	chun feng fu kan lu hua nong	chun feng fu jian lu hua nong
+昴宿星团	mao su xing tuan	mao xiu xing tuan
+昼短苦夜长	zhou duan ku ye zhang	zhou duan ku ye chang
+显卜夜蛾	xian bo ye e	xian bu ye e
+晏家堡	yan jia bao	yan jia pu
+晏家堡村	yan jia bao cun	yan jia pu cun
+普斯卡什	pu si ka shen	pu si ka shi
+普诺地嗪	pu nuo de qin	pu nuo di qin
+暖和和	nuan huo he	nuan huo huo
+暗色刺参	an se ci can	an se ci shen
+暮云收尽溢清寒	mu yun shou jin yi xiao han	mu yun shou jin yi qing han
+暴力解法	bao li xie fa	bao li jie fa
+曝光	pu guang	bao guang
+曱甴	yue zha	yue you
+曲里拐弯	qu li guan wan	qu li guai wan
+更好地	geng hao di	geng hao de
+曹家堡	cao jia bao	cao jia pu
+曹行镇	cao xing zhen	cao hang zhen
+曾万钟	ceng wan zhong	zeng wan zhong
+曾不事农桑	ceng bu shi nong sang	zeng bu shi nong sang
+曾不知老之将至	ceng bu zhi lao zhi jiang zhi	zeng bu zhi lao zhi jiang zhi
+曾世荣	ceng shi rong	zeng shi rong
+曾业辉	ceng ye hui	zeng ye hui
+曾之乔	ceng zhi qiao	zeng zhi qiao
+曾乔	ceng qiao	zeng qiao
+曾习经	ceng xi jing	zeng xi jing
+曾亮	ceng liang	zeng liang
+曾会明	ceng hui ming	zeng hui ming
+曾兰芳	ceng lan fang	zeng lan fang
+曾其毅	ceng qi yi	zeng qi yi
+曾凡容	ceng fan rong	zeng fan rong
+曾凡强	ceng fan qiang	zeng fan qiang
+曾凤仪	ceng feng yi	zeng feng yi
+曾医生	ceng yi sheng	zeng yi sheng
+曾厝村	ceng cuo cun	zeng cuo cun
+曾参岂是杀人者	ceng can qi shi sha ren zhe	zeng shen qi shi sha ren zhe
+曾国荃	ceng guo quan	zeng guo quan
+曾国藩	ceng guo fan	zeng guo fan
+曾士峨	ceng shi e	zeng shi e
+曾姑娘	ceng gu niang	zeng gu niang
+曾子	ceng zi	zeng zi
+曾子航	ceng zi hang	zeng zi hang
+曾孝谷	ceng xiao gu	zeng xiao gu
+曾宝仪	ceng bao yi	zeng bao yi
+曾宝荪	ceng bao sun	zeng bao sun
+曾宣	ceng xuan	zeng xuan
+曾宪一	ceng xian yi	zeng xian yi
+曾宪锋	ceng xian feng	zeng xian feng
+曾家山	ceng jia shan	zeng jia shan
+曾家湾	ceng jia wan	zeng jia wan
+曾家祠	ceng jia ci	zeng jia ci
+曾家院子	ceng jia yuan zi	zeng jia yuan zi
+曾小孩	ceng xiao hai	zeng xiao hai
+曾少宗	ceng shao zong	zeng shao zong
+曾巩	ceng gong	zeng gong
+曾平	ceng ping	zeng ping
+曾庄	ceng zhuang	zeng zhuang
+曾建徽	ceng jian hui	zeng jian hui
+曾建成	ceng jian cheng	zeng jian cheng
+曾志伟	ceng zhi wei	zeng zhi wei
+曾懿	ceng yi	zeng yi
+曾敬骅	ceng jing hua	zeng jing hua
+曾文溪	ceng wen xi	zeng wen xi
+曾春华	ceng chun hua	zeng chun hua
+曾昭抡	ceng zhao lun	zeng zhao lun
+曾是以为孝乎	ceng shi yi wei xiao hu	zeng shi yi wei xiao hu
+曾桥村	ceng qiao cun	zeng qiao cun
+曾梦雪	ceng meng xue	zeng meng xue
+曾毓群	ceng yu qun	zeng yu qun
+曾比特	ceng bi te	zeng bi te
+曾泽生	ceng ze sheng	zeng ze sheng
+曾涵	ceng han	zeng han
+曾灿灯	ceng can deng	zeng can deng
+曾炜	ceng wei	zeng wei
+曾炳权	ceng bing quan	zeng bing quan
+曾琦	ceng qi	zeng qi
+曾瑞	ceng rui	zeng rui
+曾益其所不能	ceng yi qi suo bu neng	zeng yi qi suo bu neng
+曾祥金	ceng xiang jin	zeng xiang jin
+曾秋坤	ceng qiu kun	zeng qiu kun
+曾科	ceng ke	zeng ke
+曾约农	ceng yue nong	zeng yue nong
+曾纪泽	ceng ji ze	zeng ji ze
+曾联松	ceng lian song	zeng lian song
+曾舜晞	ceng shun xi	zeng shun xi
+曾艳芬	ceng yan fen	zeng yan fen
+曾荫权	ceng yin quan	zeng yin quan
+曾蓓勋	ceng bei xun	zeng bei xun
+曾衍东	ceng yan dong	zeng yan dong
+曾辉	ceng hui	zeng hui
+曾达乡	ceng da xiang	zeng da xiang
+曾钊	ceng zhao	zeng zhao
+曾铣	ceng xi	zeng xi
+曾铸	ceng zhu	zeng zhu
+曾黎	ceng li	zeng li
+最大似然	zui da shi ran	zui da si ran
+最长反链	zui zhang fan lian	zui chang fan lian
+最长回文	zui zhang hui wen	zui chang hui wen
+最长回文串	zui zhang hui wen chuan	zui chang hui wen chuan
+最长子串	zui zhang zi chuan	zui chang zi chuan
+最长子序列	zui zhang zi xu lie	zui chang zi xu lie
+最长路	zui zhang lu	zui chang lu
+最长链	zui zhang lian	zui chang lian
+月光长照金樽里	yue guang zhang zhao jin zun li	yue guang chang zhao jin zun li
+月岛雫	yue dao na	yue dao xia
+月照花林皆似霰	yue zhao hua lin jie shi san	yue zhao hua lin jie si xian
+有物先天地	you wu xian tian de	you wu xian tian di
+有病得治	you bing de zhi	you bing dei zhi
+朗缪尔	lang mou er	lang miu er
+望都	wang dou	wang du
+望都家园	wang dou jia yuan	wang du jia yuan
+朝井彩加	chao jing cai jia	zhao jing cai jia
+朝仓音梦	chao cang yin meng	zhao cang yin meng
+朝如青丝暮成雪	chao ru qing si mu cheng xue	zhao ru qing si mu cheng xue
+朝歌	chao ge	zhao ge
+朝比奈	chao bi nai	zhao bi nai
+朝田诗乃	chao tian shi nai	zhao tian shi nai
+朝花夕拾	chao hua xi shi	zhao hua xi shi
+朝菌不知晦朔	chao jun bu zhi hui shuo	zhao jun bu zhi hui shuo
+朝辞白帝彩云间	chao ci bai di cai yun jian	zhao ci bai di cai yun jian
+朝闻道	chao wen dao	zhao wen dao
+朝阳中学	zhao yang zhong xue	chao yang zhong xue
+朝阳公园	zhao yang gong yuan	chao yang gong yuan
+朝阳农场	zhao yang nong chang	chao yang nong chang
+朝阳分局	zhao yang fen ju	chao yang fen ju
+朝阳分社	zhao yang fen she	chao yang fen she
+朝阳医院	zhao yang yi yuan	chao yang yi yuan
+朝阳厂	zhao yang chang	chao yang chang
+朝阳大街	zhao yang da jie	chao yang da jie
+朝阳寺	zhao yang si	chao yang si
+朝阳寺镇	zhao yang si zhen	chao yang si zhen
+朝阳小学	zhao yang xiao xue	chao yang xiao xue
+朝阳巷	zhao yang xiang	chao yang xiang
+朝阳市	zhao yang shi	chao yang shi
+朝阳市场	zhao yang shi chang	chao yang shi chang
+朝阳新城	zhao yang xin cheng	chao yang xin cheng
+朝阳新村	zhao yang xin cun	chao yang xin cun
+朝阳楼	zhao yang lou	chao yang lou
+朝阳沟	zhao yang gou	chao yang gou
+朝阳港	zhao yang gang	chao yang gang
+朝阳社区	zhao yang she qu	chao yang she qu
+朝阳站	zhao yang zhan	chao yang zhan
+朝阳群众	zhao yang qun zhong	chao yang qun zhong
+朝阳胡同	zhao yang hu tong	chao yang hu tong
+朝阳街	zhao yang jie	chao yang jie
+朝阳警方	zhao yang jing fang	chao yang jing fang
+朝阳路	zhao yang lu	chao yang lu
+朝阳路口	zhao yang lu kou	chao yang lu kou
+朝阳门	zhao yang men	chao yang men
+朝阳门内	zhao yang men nei	chao yang men nei
+朝阳门北	zhao yang men bei	chao yang men bei
+朝阳门南	zhao yang men nan	chao yang men nan
+朝阳门外	zhao yang men wai	chao yang men wai
+木村拓哉	mu cun ta zai	mu cun tuo zai
+木樨地	mu xi de	mu xi di
+本都	ben dou	ben du
+术赤	shu chi	zhu chi
+朱地村	zhu de cun	zhu di cun
+朱朝阳	zhu zhao yang	zhu chao yang
+朱由校	zhu you xiao	zhu you jiao
+朱祐樘	zhu you tang	zhu you cheng
+朱芾	zhu fei	zhu fu
+朱芾煌	zhu fei huang	zhu fu huang
+朴乾旭	pu qian xu	piao qian xu
+朴俊奎	pu jun kui	piao jun kui
+朴勇宇	pu yong yu	piao yong yu
+朴基泰	pu ji tai	piao ji tai
+朴娜莱	pu na lai	piao na lai
+朴宝剑	pu bao jian	piao bao jian
+朴宰灿	pu zai can	piao zai can
+朴山多拉	pu shan duo la	piao shan duo la
+朴廷桓	pu ting huan	piao ting huan
+朴彩英	pu cai ying	piao cai ying
+朴心	pu xin	piao xin
+朴志效	pu zhi xiao	piao zhi xiao
+朴志训	pu zhi xun	piao zhi xun
+朴智旻	pu zhi min	piao zhi min
+朴槿惠	pu jin hui	piao jin hui
+朴永训	pu yong xun	piao yong xun
+朴海日	pu hai ri	piao hai ri
+朴灿烈	pu can lie	piao can lie
+朴璐美	pu lu mei	piao lu mei
+朴相勉	pu xiang mian	piao xiang mian
+朴真熙	pu zhen xi	piao zhen xi
+朴秀	pu xiu	piao xiu
+朴综星	pu zong xing	piao zong xing
+朴美丽	pu mei li	piao mei li
+朴趾源	pu zhi yuan	piao zhi yuan
+机房重构	ji fang zhong gou	ji fang chong gou
+李光地	li guang de	li guang di
+李善长	li shan zhang	li shan chang
+李时行	li shi hang	li shi xing
+李昌镐	li chang hao	li chang gao
+李玟真	li wen zhen	li min zhen
+李石曾	li shi ceng	li shi zeng
+李适	li shi	li kuo
+李都镇	li dou zhen	li du zhen
+李重华	li zhong hua	li chong hua
+李长之	li zhang zhi	li chang zhi
+李长歌	li zhang ge	li chang ge
+李长熙	li zhang xi	li chang xi
+杏脯	xing pu	xing fu
+杓状软骨	biao zhuang ruan gu	shao zhuang ruan gu
+杓蛤	biao ha	shao ge
+杓鹬	biao yu	shao yu
+杜家堡	du jia bao	du jia pu
+杜王町	du wang ting	du wang ding
+杭长桥	hang zhang qiao	hang chang qiao
+松子茄鱼	song zi jia yu	song zi qie yu
+极大似然	ji da shi ran	ji da si ran
+枇杷十藏	pi pa shi cang	pi pa shi zang
+林和地	lin he de	lin he di
+林柏宏	lin bai hong	lin bo hong
+林花谢了春红	lin hua xie le chun hong	lin hua xie liao chun hong
+枚乘	mei cheng	mei sheng
+枫桥夜泊	feng qiao ye po	feng qiao ye bo
+枯叶樱蛤	ku ye ying ha	ku ye ying ge
+枸桔弄	gou ju nong	gou ju long
+柁嘉熹	duo jia xi	tuo jia xi
+柏原崇	bo yuan chong	bai yuan chong
+柏林胡同	bo lin hu tong	bai lin hu tong
+柏柏尔	bai bai er	bo bo er
+柏柏尔龙	bai bai er long	bo bo er long
+柔佛巴鲁	rou fu ba lu	rou fo ba lu
+查升	cha sheng	zha sheng
+查良镛	cha liang yong	zha liang yong
+柳宿	liu su	liu xiu
+柴窝堡	chai wo bao	chai wo pu
+栅格	zha ge	shan ge
+栅格数据	zha ge shu ju	shan ge shu ju
+栅格系统	zha ge xi tong	shan ge xi tong
+标识符	biao zhi fu	biao shi fu
+树上最长链	shu shang zui zhang lian	shu shang zui chang lian
+校务行	xiao wu xing	xiao wu hang
+校场街	xiao chang jie	jiao chang jie
+校本课程	jiao ben ke cheng	xiao ben ke cheng
+格拉利什	ge la li shen	ge la li shi
+格栅	ge shan	ge zha
+格里利什	ge li li shen	ge li li shi
+桑地诺	sang de nuo	sang di nuo
+桑螵蛸	sang piao shao	sang piao xiao
+桑螵蛸散	sang piao shao san	sang piao xiao san
+梁发芾	liang fa fei	liang fa fu
+梅西传	mei xi chuan	mei xi zhuan
+梦游天姥吟留别	meng you tian lao yin liu bie	meng you tian mu yin liu bie
+梨脯	li pu	li fu
+梨花满地不开门	li hua man de bu kai men	li hua man di bu kai men
+棋差一着	qi cha yi zhe	qi cha yi zhao
+棕地雀鹀	zong de que wu	zong di que wu
+棕长脚蜂	zong zhang jiao feng	zong chang jiao feng
+椎体	chui ti	zhui ti
+椎前间隙	chui qian jian xi	zhui qian jian xi
+椎动脉	chui dong mai	zhui dong mai
+椎名	chui ming	zhui ming
+椎名桔平	chui ming ju ping	zhui ming jie ping
+椎孔	chui kong	zhui kong
+椎板	chui ban	zhui ban
+椎管	chui guan	zhui guan
+椎管狭窄	chui guan xia zhai	zhui guan xia zhai
+椎管造影	chui guan zao ying	zhui guan zao ying
+椎间孔	chui jian kong	zhui jian kong
+椎间盘	chui jian pan	zhui jian pan
+椎骨	chui gu	zhui gu
+楔形斧蛤	xie xing fu ha	xie xing fu ge
+楚乔传	chu qiao chuan	chu qiao zhuan
+楚山横地出	chu shan heng de chu	chu shan heng di chu
+槛外长江空自流	kan wai zhang jiang kong zi liu	jian wai chang jiang kong zi liu
+槛菊愁烟兰泣露	kan ju chou yan lan qi lu	jian ju chou yan lan qi lu
+槽刨	cao pao	cao bao
+模具	mo ju	mu ju
+模塑科技	mo su ke ji	mu su ke ji
+模样	mo yang	mu yang
+欠钱不还	qian qian bu hai	qian qian bu huan
+欧泊	ou bo	ou po
+欲渡黄河冰塞川	yu du huang he bing sai chuan	yu du huang he bing se chuan
+止咳宝片	zhi hai bao pian	zhi ke bao pian
+止咳片	zhi hai pian	zhi ke pian
+止咳胶囊	zhi hai jiao nang	zhi ke jiao nang
+此生此夜不长好	ci sheng ci ye bu zhang hao	ci sheng ci ye bu chang hao
+步涌村	bu yong cun	bu chong cun
+武藏	wu cang	wu zang
+武藏野	wu cang ye	wu zang ye
+武都	wu dou	wu du
+武都县	wu dou xian	wu du xian
+武都郡	wu dou jun	wu du jun
+死者长已矣	si zhe zhang yi yi	si zhe chang yi yi
+殷家堡	yin jia bao	yin jia pu
+母女丼	mu nv jing	mu nv dan
+毛藏乡	mao cang xiang	mao zang xiang
+民乐园	min yue yuan	min le yuan
+民乐新村	min yue xin cun	min le xin cun
+民乐村	min yue cun	min le cun
+氯地孕酮	lv de yun tong	lv di yun tong
+永远地	yong yuan di	yong yuan de
+汉溪长隆	han xi zhang long	han xi chang long
+江南佳丽地	jiang nan jia li de	jiang nan jia li di
+江流天地外	jiang liu tian de wai	jiang liu tian di wai
+江流曲似九回肠	jiang liu qu shi jiu hui chang	jiang liu qu si jiu hui chang
+江竹筠	jiang zhu jun	jiang zhu yun
+污卜夜蛾	wu bo ye e	wu bu ye e
+汤汤	tang tang	shang shang
+汪曾祺	wang ceng qi	wang zeng qi
+沃勒尔	wo lei er	wo le er
+沌口街道	dun kou jie dao	zhuan kou jie dao
+沌阳大街	dun yang da jie	zhuan yang da jie
+沌阳街道	dun yang jie dao	zhuan yang jie dao
+沟智兔蛤	gou zhi tu ha	gou zhi tu ge
+没喝着	mei he zhe	mei he zhao
+没长毛	mei chang mao	mei zhang mao
+没食子酸	mei shi zi suan	mo shi zi suan
+河地乡	he de xiang	he di xiang
+河谷藏鸡	he gu cang ji	he gu zang ji
+沽酒市脯不食	gu jiu shi pu bu shi	gu jiu shi fu bu shi
+泊头市	po tou shi	bo tou shi
+泊明日菜	po ming ri cai	bo ming ri cai
+法舒地尔	fa shu de er	fa shu di er
+法藏	fa cang	fa zang
+泰勒	tai lei	tai le
+洛克菲勒	luo ke fei lei	luo ke fei le
+洪地	hong de	hong di
+洪洞	hong dong	hong tong
+洪洞醪糟	hong dong lao zao	hong tong lao zao
+洪都拉斯	hong dou la si	hong du la si
+洪都航空	hong dou hang kong	hong du hang kong
+洪都街道	hong dou jie dao	hong du jie dao
+洪都鸡	hong dou ji	hong du ji
+活侠传	huo xia chuan	huo xia zhuan
+活血调经	huo xue diao jing	huo xie tiao jing
+浅草才能没马蹄	qian cao cai neng mei ma ti	qian cao cai neng mo ma ti
+浑邪王	hun xie wang	hun ye wang
+浪卡子	lang qia zi	lang ka zi
+浮生长恨欢娱少	fu sheng zhang hen huan yu shao	fu sheng chang hen huan yu shao
+浴鹄湾	yu gu wan	yu hu wan
+海刺参	hai ci can	hai ci shen
+海南似鱎	hai nan shi jiao	hai nan si jiao
+海参崴	hai shen wei	hai shen wai
+海菊蛤	hai ju ha	hai ju ge
+海菊蛤科	hai ju ha ke	hai ju ge ke
+海螵蛸	hai piao shao	hai piao xiao
+海鸥蛤	hai ou ha	hai ou ge
+海龟壳	hai gui qiao	hai gui ke
+涂长望	tu zhang wang	tu chang wang
+消咳宁片	xiao hai ning pian	xiao ke ning pian
+涡阳	wo yang	guo yang
+涡阳路	wo yang lu	guo yang lu
+润肺止咳	run fei zhi hai	run fei zhi ke
+涴市镇	wo shi zhen	yuan shi zhen
+深巷明朝卖杏花	shen xiang ming chao mai xing hua	shen xiang ming zhao mai xing hua
+深知身在情长在	shen zhi shen zai qing zhang zai	shen zhi shen zai qing chang zai
+添砖加瓦	tian zhuan jie wa	tian zhuan jia wa
+添酒回灯重开宴	tian jiu hui deng zhong kai yan	tian jiu hui deng chong kai yan
+清平乐	qing ping le	qing ping yue
+清明粿	qing ming hua	qing ming guo
+清田信长	qing tian xin zhang	qing tian xin chang
+渔阳鼙鼓动地来	yu yang pi gu dong de lai	yu yang pi gu dong di lai
+温暖同行	wen nuan tong hang	wen nuan tong xing
+温都尔汗	wen dou er han	wen du er han
+渭城朝雨浥轻尘	wei cheng chao yu yi qing chen	wei cheng zhao yu yi qing chen
+游离龈	you li ken	you li yin
+湖地	hu de	hu di
+滇藏	dian cang	dian zang
+满地红	man de hong	man di hong
+满座衣冠似雪	man zuo yi guan shi xue	man zuo yi guan si xue
+漂亮地	piao liang di	piao liang de
+漠地林莺	mo de lin ying	mo di lin ying
+漯河市	ta he shi	luo he shi
+潘玮柏	pan wei bai	pan wei bo
+潮乐	chao le	chao yue
+灯白樱蛤	deng bai ying ha	deng bai ying ge
+灰刺参	hui ci can	hui ci shen
+灰地	hui de	hui di
+灰地种蝇	hui de zhong ying	hui di zhong ying
+灰地霸鹟	hui de ba weng	hui di ba weng
+灰算盘蛤	hui suan pan ha	hui suan pan ge
+灰蛇锚参	hui she mao can	hui she mao shen
+灵猫传	ling mao chuan	ling mao zhuan
+炉地村	lu de cun	lu di cun
+炒茄丝	chao jia si	chao qie si
+炒鸡什件	chao ji shen jian	chao ji shi jian
+炒鸡内金	chao ji na jin	chao ji nei jin
+炔螨特	gui man te	que man te
+炔诺酮	gui nuo tong	que nuo tong
+炔雌醇	gui ci chun	que ci chun
+炔雌醇片	gui ci chun pian	que ci chun pian
+炔雌醚	gui ci mi	que ci mi
+炝青蛤	qiang qing ha	qiang qing ge
+炸扒鱼片	zha ba yu pian	zha pa yu pian
+炸茄盒	zha jia he	zha qie he
+炸茄饼	zha jia bing	zha qie bing
+点着	dian zhe	dian zhao
+烂角咀	lan jiao ju	lan jiao zui
+烦的嘞	fan de le	fan de lei
+热的嘞	re de le	re de lei
+煎茄片	jian jia pian	jian qie pian
+煲仔鱼丸	bao zi yu wan	bao zai yu wan
+熊佛西	xiong fu xi	xiong fo xi
+燕山月似钩	yan shan yue shi gou	yan shan yue si gou
+燕然未勒归无计	yan ran wei lei gui wu ji	yan ran wei le gui wu ji
+燕都	yan dou	yan du
+燕长风	yan zhang feng	yan chang feng
+爆炒地猴	bao chao de hou	bao chao di hou
+爱乐达	ai yue da	ai le da
+爱地大厦	ai de da sha	ai di da sha
+爱缪	ai mou	ai miu
+爱缪莎	ai mou sha	ai miu sha
+爱都爱了	ai du ai le	ai dou ai le
+牙什尕镇	ya shen ga zhen	ya shi ga zhen
+牛佛烘肘	niu fu hong zhou	niu fo hong zhou
+牛手参	niu shou can	niu shou shen
+牛扒	niu ba	niu pa
+牛的嘞	niu de le	niu de lei
+牛轧糖	niu ya tang	niu ga tang
+物竞天择	wu jin tian ze	wu jing tian ze
+特勒骠	te lei biao	te le biao
+狗仔	gou zi	gou zai
+独参汤	du can tang	du shen tang
+独自弹奏	du zi dan zou	du zi tan zou
+猪婆参	zhu po can	zhu po shen
+猪肉脯	zhu rou pu	zhu rou fu
+猫羽雫	mao yu na	mao yu xia
+猫舌樱蛤	mao she ying ha	mao she ying ge
+猿头蛤	yuan tou ha	yuan tou ge
+猿鸣三声泪沾裳	yuan ming san sheng lei zhan shang	yuan ming san sheng lei zhan chang
+玄参	xuan can	xuan shen
+率土之滨	lv tu zhi bin	shuai tu zhi bin
+玉碗盛来琥珀光	yu wan sheng lai hu po guang	yu wan cheng lai hu po guang
+王什乡	wang shen xiang	wang shi xiang
+王劲松	wang jin song	wang jing song
+王家堡	wang jia bao	wang jia pu
+王栎鑫	wang yue xin	wang li xin
+王焯冉	wang chao ran	wang zhuo ran
+王都庄村	wang dou zhuang cun	wang du zhuang cun
+王长喜	wang zhang xi	wang chang xi
+玫瑰茄红	mei gui jia hong	mei gui qie hong
+珍地村	zhen de cun	zhen di cun
+珍妮佛	zhen ni fu	zhen ni fo
+珠子参	zhu zi can	zhu zi shen
+珩山	hang shan	heng shan
+珲乌高速	hui wu gao su	hun wu gao su
+珲春县	hui chun xian	hun chun xian
+珲春市	hui chun shi	hun chun shi
+琅邪	lang xie	lang ya
+理抹	li mo	li ma
+琢初桥	zuo chu qiao	zhuo chu qiao
+琴行	qin xing	qin hang
+瓜什则乡	gua shen ze xiang	gua shi ze xiang
+甄嬛传	zhen huan chuan	zhen huan zhuan
+甘地	gan de	gan di
+生大黄	sheng dai huang	sheng da huang
+生晒参	sheng shai can	sheng shai shen
+用户标识	yong hu biao zhi	yong hu biao shi
+用箭当用长	yong jian dang yong zhang	yong jian dang yong chang
+田长霖	tian zhang lin	tian chang lin
+甲地孕酮	jia de yun tong	jia di yun tong
+申藏乡	shen cang xiang	shen zang xiang
+电子乐	dian zi le	dian zi yue
+男大夫	nan da fu	nan dai fu
+画图省识春风面	hua tu sheng shi chun feng mian	hua tu xing shi chun feng mian
+界都乡	jie dou xiang	jie du xiang
+畜禽	xu qin	chu qin
+畹町市	wan ting shi	wan ding shi
+疾风传	ji feng chuan	ji feng zhuan
+痰咳净	tan hai jing	tan ke jing
+痰咳净片	tan hai jing pian	tan ke jing pian
+白参	bai can	bai shen
+白家堡	bai jia bao	bai jia pu
+白扒广肚	bai ba guang du	bai pa guang du
+白扒鱼唇	bai ba yu chun	bai pa yu chun
+白扒鱼翅	bai ba yu chi	bai pa yu chi
+白扒鲍鱼	bai ba bao yu	bai pa bao yu
+白海菊蛤	bai hai ju ha	bai hai ju ge
+白藏主	bai cang zhu	bai zang zhu
+白顶地鸽	bai ding de ge	bai ding di ge
+百日咳	bai ri hai	bai ri ke
+百鸟还巢	bai niao hai chao	bai niao huan chao
+的卢	de lu	di lu
+的黎波里	de li bo li	di li bo li
+皇甫朝云	huang fu chao yun	huang fu zhao yun
+益都	yi dou	yi du
+益都县	yi dou xian	yi du xian
+盐步秋茄	yan bu qiu jia	yan bu qiu qie
+盐都	yan dou	yan du
+盐都县	yan dou xian	yan du xian
+盐都龙属	yan dou long shu	yan du long shu
+监督微调	jian du wei diao	jian du wei tiao
+盖聂	gai nie	ge nie
+目标识别	mu biao zhi bie	mu biao shi bie
+相称	xiang cheng	xiang chen
+省身	sheng shen	xing shen
+眉纹地莺	mei wen de ying	mei wen di ying
+看似寻常最奇崛	kan shi xun chang zui qi jue	kan si xun chang zui qi jue
+真得	zhen de	zhen dei
+眼角眉梢都似恨	yan jiao mei shao dou shi hen	yan jiao mei shao dou si hen
+着丝粒	zhe si li	zhuo si li
+着想	zhao xiang	zhuo xiang
+着落	zhao luo	zhuo luo
+睡不着	shui bu zhe	shui bu zhao
+矛角樱蛤	mao jiao ying ha	mao jiao ying ge
+矮地茶	ai de cha	ai di cha
+石佛	shi fu	shi fo
+石佛庵	shi fu an	shi fo an
+石勒	shi lei	shi le
+石厦南	shi sha nan	shi xia nan
+石厦村	shi sha cun	shi xia cun
+石咀驿镇	shi ju yi zhen	shi zui yi zhen
+硬壳蛤	ying ke ha	ying ke ge
+硬膜石蛤	ying mo shi ha	ying mo shi ge
+磷酸咯啶	lin suan ge ding	lin suan luo ding
+神荼	shen tu	shen shu
+祥地	xiang de	xiang di
+福厦路	fu sha lu	fu xia lu
+福厦高铁	fu sha gao tie	fu xia gao tie
+禹城扒鸡	yu cheng ba ji	yu cheng pa ji
+种师道	zhong shi dao	chong shi dao
+科一没过	ke yi mo guo	ke yi mei guo
+秦桧	qin gui	qin hui
+秦都	qin dou	qin du
+秦都中学	qin dou zhong xue	qin du zhong xue
+秦都桥	qin dou qiao	qin du qiao
+程序重定位	cheng xu zhong ding wei	cheng xu chong ding wei
+穆勒	mu lei	mu le
+穆棱县	mu leng xian	mu ling xian
+穆棱市	mu leng shi	mu ling shi
+空调大王	kong tiao dai wang	kong tiao da wang
+章都乡	zhang dou xiang	zhang du xiang
+童参	tong can	tong shen
+竹节参	zhu jie can	zhu jie shen
+笨拙地	ben zhuo di	ben zhuo de
+第什营乡	di shen ying xiang	di shi ying xiang
+等边浅蛤	deng bian qian ha	deng bian qian ge
+等长收缩	deng zhang shou suo	deng chang shou suo
+等闲平地起波澜	deng xian ping de qi bo lan	deng xian ping di qi bo lan
+筠连	yun lian	jun lian
+筠连警方	jun lian jing fang	yun lian jing fang
+筠连隧道	jun lian sui dao	yun lian sui dao
+算盘蛤	suan pan ha	suan pan ge
+米勒	mi lei	mi le
+米勒德	mi lei de	mi le de
+米家堡	mi jia bao	mi jia pu
+米家堡村	mi jia bao cun	mi jia pu cun
+米芾	mi fei	mi fu
+米诺地尔	mi nuo de er	mi nuo di er
+米迦勒	mi jia lei	mi jia le
+粘着位	zhan zhe wei	zhan zhuo wei
+粘细锚参	zhan xi mao can	zhan xi mao shen
+粢饭	zi fan	ci fan
+精感石没羽	jing gan shi mei yu	jing gan shi mo yu
+糖色	tang se	tang shai
+糸守镇	mi shou zhen	si shou zhen
+系统调优	xi tong diao you	xi tong tiao you
+系统重装	xi tong zhong zhuang	xi tong chong zhuang
+素还真	su huan zhen	su hai zhen
+紧紧地	jin jin di	jin jin de
+紫壳菜蛤	zi ke cai ha	zi ke cai ge
+紫轮参	zi lun can	zi lun shen
+紫都	zi dou	zi du
+繁峙	fan zhi	fan shi
+繁峙疤饼	fan zhi ba bing	fan shi ba bing
+红参	hong can	hong shen
+红参片	hong can pian	hong shen pian
+红土地	hong tu de	hong tu di
+红扒排翅	hong ba pai chi	hong pa pai chi
+红扒鱼唇	hong ba yu chun	hong pa yu chun
+红扒鱼翅	hong ba yu chi	hong pa yu chi
+红扒鱼肚	hong ba yu du	hong pa yu du
+红花地	hong hua de	hong hua di
+红足地蜂	hong zu de feng	hong zu di feng
+红鹿参片	hong lu can pian	hong lu shen pian
+纤纤	qian qian	xian xian
+纬什街	wei shen jie	wei shi jie
+纳什	na shen	na shi
+纳什均衡	na shen jun heng	na shi jun heng
+纸扎	zhi zha	zhi za
+细看不似人间有	xi kan bu shi ren jian you	xi kan bu si ren jian you
+织田信长	zhi tian xin zhang	zhi tian xin chang
+结扎	jie zha	jie za
+给付	gei fu	ji fu
+绝胜烟柳满皇都	jue sheng yan liu man huang dou	jue sheng yan liu man huang du
+统调	tong tiao	tong diao
+绥棱	sui leng	sui ling
+综评	zeng ping	zong ping
+综评网	zeng ping wang	zong ping wang
+绿地医院	lv de yi yuan	lv di yi yuan
+绿都花园	lv dou hua yuan	lv du hua yuan
+缘愁似个长	yuan chou shi ge zhang	yuan chou si ge chang
+缘角樱蛤	yuan jiao ying ha	yuan jiao ying ge
+缪勒	mou lei	miu le
+缪尔赛思	mou er sai si	miu er sai si
+缪希雍	mou xi yong	miao xi yong
+缪建民	miu jian min	miao jian min
+缪斯	mou si	miu si
+缪斯计划	mou si ji hua	miu si ji hua
+缪昌期	mou chang qi	miao chang qi
+缪荃孙	mou quan sun	miao quan sun
+网格长	wang ge chang	wang ge zhang
+羌管悠悠霜满地	qiang guan you you shuang man de	qiang guan you you shuang man di
+美心蛤属	mei xin ha shu	mei xin ge shu
+美的启蒙	mei di qi meng	mei de qi meng
+美的集团	mei di ji tuan	mei de ji tuan
+美都广场	mei dou guang chang	mei du guang chang
+美都新村	mei dou xin cun	mei du xin cun
+羟脯氨酸	qiang pu an suan	qiang fu an suan
+翘鳞蛤	qiao lin ha	qiao lin ge
+翟丹丹	di dan dan	zhai dan dan
+翟家庄	di jia zhuang	zhai jia zhuang
+翟家沟村	di jia gou cun	zhai jia gou cun
+翟山市场	di shan shi chang	zhai shan shi chang
+翟特骨螺	di te gu luo	zhai te gu luo
+翟里村	di li cun	zhai li cun
+老所长	lao suo chang	lao suo zhang
+老火靓汤	lao huo jing tang	lao huo liang tang
+老调重弹	lao diao zhong dan	lao diao chong tan
+聂呷乡	nie ga xiang	nie xia xiang
+聒噪鸟	gua zao niao	guo zao niao
+聒碎乡心梦不成	gua sui xiang xin meng bu cheng	guo sui xiang xin meng bu cheng
+联调	lian diao	lian tiao
+联调环境	lian diao huan jing	lian tiao huan jing
+肉末烧茄	rou mo shao jia	rou mo shao qie
+肋巴骨	le ba gu	lei ba gu
+肋排	le pai	lei pai
+肋椎关节	le chui guan jie	lei zhui guan jie
+肋沟	le gou	lei gou
+肋膈角	le ge jiao	lei ge jiao
+肋软骨	le ruan gu	lei ruan gu
+肋软骨炎	le ruan gu yan	lei ruan gu yan
+肋间外肌	le jian wai ji	lei jian wai ji
+肋间肌	le jian ji	lei jian ji
+肋间隙	le jian xi	lei jian xi
+股骨长	gu gu zhang	gu gu chang
+肺咳	fei hai	fei ke
+背调	bei tiao	bei diao
+胖樱蛤	pang ying ha	pang ying ge
+胡佛	hu fu	hu fo
+胡尔勒镇	hu er lei zhen	hu er le zhen
+胡所长	hu suo chang	hu suo zhang
+胡桃蛤科	hu tao ha ke	hu tao ge ke
+胡马大宛名	hu ma da wan ming	hu ma da yuan ming
+胸肋关节	xiong le guan jie	xiong lei guan jie
+脖颈	bo jing	bo geng
+脯氨酸	pu an suan	fu an suan
+臂非加长也	bi fei jia zhang ye	bi fei jia chang ye
+自动换行	zi dong huan xing	zi dong huan hang
+自动重连	zi dong zhong lian	zi dong chong lian
+自在飞花轻似梦	zi zai fei hua qing shi meng	zi zai fei hua qing si meng
+自曝	zi pu	zi bao
+臭味相投	xiu wei xiang tou	chou wei xiang tou
+舌系带	she ji dai	she xi dai
+舞乐	wu le	wu yue
+航天长峰	hang tian zhang feng	hang tian chang feng
+般若	ban ruo	bo re
+色地乡	se de xiang	se di xiang
+艾什	ai shen	ai shi
+艾什莉	ai shen li	ai shi li
+芈月传	mi yue chuan	mi yue zhuan
+芋参目	yu can mu	yu shen mu
+芦台鲂鲌	lu tai fang ba	lu tai fang bo
+芪参胶囊	qi can jiao nang	qi shen jiao nang
+芫爆仔鸽	yan bao zai ge	yan bao zi ge
+芬必得	fen bi dei	fen bi de
+花地湾	hua de wan	hua di wan
+花地街道	hua de jie dao	hua di jie dao
+花家地	hua jia de	hua jia di
+花都站	hua dou zhan	hua du zhan
+芸汐传	yun xi chuan	yun xi zhuan
+苏泊尔	su po er	su bo er
+苕溪大桥	shao xi da qiao	tiao xi da qiao
+苕溪西路	shao xi xi lu	tiao xi xi lu
+苕溪路	shao xi lu	tiao xi lu
+若待上林花似锦	ruo dai shang lin hua shi jin	ruo dai shang lin hua si jin
+若陀龙王	ruo tuo long wang	re tuo long wang
+苦玄参	ku xuan can	ku xuan shen
+英雄传说	ying xiong zhuan shuo	ying xiong chuan shuo
+苹果脯	ping guo pu	ping guo fu
+茄团	jia tuan	qie tuan
+茄汁明虾	jia zhi ming xia	qie zhi ming xia
+茄汁牛扒	jia zhi niu ba	qie zhi niu pa
+茄汁猪排	jia zhi zhu pai	qie zhi zhu pai
+茄汁菜包	jia zhi cai bao	qie zhi cai bao
+茄汁薯枣	jia zhi shu zao	qie zhi shu zao
+茄汁鱼卷	jia zhi yu juan	qie zhi yu juan
+茄汁鳕鱼	jia zhi xue yu	qie zhi xue yu
+茄汁鸡肉	jia zhi ji rou	qie zhi ji rou
+茚地那韦	yin de na wei	yin di na wei
+茜草	xi cao	qian cao
+茜草双酯	xi cao shuang zhi	qian cao shuang zhi
+茜草街道	xi cao jie dao	qian cao jie dao
+茶都	cha dou	cha du
+茶长白蚧	cha zhang bai jie	cha chang bai jie
+草场地	cao chang de	cao chang di
+草莓新地	cao mei xin de	cao mei xin di
+荒贺长鲈	huang he zhang lu	huang he chang lu
+荚蛤	jia ha	jia ge
+荞地乡	qiao de xiang	qiao di xiang
+荣和	rong he	rong hu
+荥经	xing jing	ying jing
+莘东路	shen dong lu	xin dong lu
+莘凌路	shen ling lu	xin ling lu
+莘城苑	shen cheng yuan	xin cheng yuan
+莘建东路	shen jian dong lu	xin jian dong lu
+莘西路	shen xi lu	xin xi lu
+莪术	e shu	e zhu
+莪术油	e shu you	e zhu you
+莪术醇	e shu chun	e zhu chun
+莫泊桑	mo po sang	mo bo sang
+莫见长安行乐处	mo jian zhang an xing le chu	mo jian chang an xing le chu
+莫邪	mo xie	mo ye
+莲花地	lian hua de	lian hua di
+莽莽万重山	mang mang wan zhong shan	mang mang wan chong shan
+菊地凛子	ju de lin zi	ju di lin zi
+菜地	cai de	cai di
+菲勒灯鳉	fei lei deng jiang	fei le deng jiang
+萌芽杓蛤	meng ya biao ha	meng ya shao ge
+萘哌地尔	nai pai de er	nai pai di er
+营什	ying shen	ying shi
+萧长华	xiao zhang hua	xiao chang hua
+萨勒芬妮	sa lei fen ni	sa le fen ni
+落花犹似坠楼人	luo hua you shi zhui lou ren	luo hua you si zhui lou ren
+落魄江湖载酒行	luo po jing hu zai jiu xing	luo po jiang hu zai jiu xing
+葛之覃兮	ge zhi qin xi	ge zhi tan xi
+葱包桧	cong bao gui	cong bao hui
+葱包桧儿	cong bao gui er	cong bao hui er
+葱地种蝇	cong de zhong ying	cong di zhong ying
+蒌蒿满地芦芽短	lou hao man de lu ya duan	lou hao man di lu ya duan
+蒙藏院	meng cang yuan	meng zang yuan
+蓬莱宫中日月长	peng lai gong zhong ri yue zhang	peng lai gong zhong ri yue chang
+蓼参胶囊	liao can jiao nang	liao shen jiao nang
+蔚山	wei shan	yu shan
+蔚山工厂	wei shan gong chang	yu shan gong chang
+蔚山现代	wei shan xian dai	yu shan xian dai
+蔚蓝之都	wei lan zhi dou	wei lan zhi du
+蔡长沄	cai zhang yun	cai chang yun
+蕾缪安	lei mou an	lei miu an
+薄云	bao yun	bo yun
+薄伽丘	bao ga qiu	bo jia qiu
+藏传	cang chuan	zang chuan
+藏医	cang yi	zang yi
+藏坝乡	cang ba xiang	zang ba xiang
+藏巴哇乡	cang ba wa xiang	zang ba wa xiang
+藏式面条	cang shi mian tiao	zang shi mian tiao
+藏桂乡	cang gui xiang	zang gui xiang
+藏海花	cang hai hua	zang hai hua
+藏狐	cang hu	zang hu
+藏獚	cang huang	zang huang
+藏王	cang wang	zang wang
+藏经	zang jing	cang jing
+藏花素	cang hua su	zang hua su
+藏菖蒲	cang chang pu	zang chang pu
+藏酋猴	cang qiu hou	zang qiu hou
+藏鰋	cang yan	zang yan
+藐姑射之山	miao gu she zhi shan	miao gu ye zhi shan
+藤原道长	teng yuan dao zhang	teng yuan dao chang
+藤林秀麿	teng lin xiu mi	teng lin xiu mo
+蘸仔鸭	zhan zai ya	zhan zi ya
+虎地	hu de	hu di
+虚晃一枪	xiu huang yi qiang	xu huang yi qiang
+虹彩樱蛤	hong cai ying ha	hong cai ying ge
+虹莘路	hong shen lu	hong xin lu
+虹裳霞帔步摇冠	hong shang xia pei bu yao guan	hong chang xia pei bu yao guan
+虽然没过	sui ran mo guo	sui ran mei guo
+虾子茄段	xia zi jia duan	xia zi qie duan
+蛡螉	yi weng	xu weng
+蛤什蟆汤	ha shen ma tang	ha shi ma tang
+蛤仔壳	ha zai ke	ge zai ke
+蛤蛄围	ha gu wei	ge gu wei
+螲蟷科	zhi dang ke	die dang ke
+血玉韘	xue yu xie	xue yu she
+行地址	xing di zhi	hang di zhi
+行地址选通	xing di zhi xuan tong	hang di zhi xuan tong
+行式存储	xing shi cun chu	hang shi cun chu
+行编辑	xing bian ji	hang bian ji
+行锁	xing suo	hang suo
+行长	xing zhang	hang zhang
+行高	xing gao	hang gao
+衣冠简朴古风存	yi guan jian piao gu feng cun	yi guan jian pu gu feng cun
+衣角樱蛤	yi jiao ying ha	yi jiao ying ge
+补给	bu gei	bu ji
+补给包	bu gei bao	bu ji bao
+袒胸露乳	tan xiong lu ru	tan xiong lou ru
+袒胸露背	tan xiong lu bei	tan xiong lou bei
+袖手无言味最长	xiu shou wu yan wei zui zhang	xiu shou wu yan wei zui chang
+褐长脚蜂	he zhang jiao feng	he chang jiao feng
+褪色者	tui shai zhe	tui se zhe
+褶锚参	zhe mao can	zhe mao shen
+襄都区	xiang dou qu	xiang du qu
+襞蛤科	bi ha ke	bi ge ke
+西北勒乡	xi bei lei xiang	xi bei le xiang
+西北地	xi bei de	xi bei di
+西后地	xi hou de	xi hou di
+西地兰	xi de lan	xi di lan
+西地碘	xi de dian	xi di dian
+西地碘片	xi de dian pian	xi di dian pian
+西栅老街	xi shan lao jie	xi zha lao jie
+西长峪村	xi zhang yu cun	xi chang yu cun
+西长沟村	xi zhang gou cun	xi chang gou cun
+要似昆仑崩绝壁	yao shi kun lun beng jue bi	yao si kun lun beng jue bi
+见着	jian zhe	jian zhao
+见长空万里	jian zhang kong wan li	jian chang kong wan li
+角宿一	jiao su yi	jiao xiu yi
+角斗士	jiao dou shi	jue dou shi
+角蛤属	jiao ha shu	jiao ge shu
+角镜蛤	jiao jing ha	jiao jing ge
+解家堡乡	jie jia bao xiang	jie jia pu xiang
+解封咯	jie feng ge	jie feng lo
+解州	jie zhou	hai zhou
+解州镇	jie zhou zhen	hai zhou zhen
+解放咯	jie fang ge	jie fang lo
+解维俊	jie wei jun	xie wei jun
+解雨臣	jie yu chen	xie yu chen
+触处似花开	chu chu shi hua kai	chu chu si hua kai
+计都	ji dou	ji du
+许地山	xu de shan	xu di shan
+许寿裳	xu shou shang	xu shou chang
+许德珩	xu de hang	xu de heng
+说服	shui fu	shuo fu
+诸大夫皆曰可杀	zhu dai fu jie yue ke sha	zhu da fu jie yue ke sha
+诺亚魁蛤	nuo ya kui ha	nuo ya kui ge
+诺提勒斯	nuo ti lei si	nuo ti le si
+读入一行	du ru yi xing	du ru yi hang
+调优	diao you	tiao you
+调校	diao xiao	tiao jiao
+调经	diao jing	tiao jing
+调酒师	diao jiu shi	tiao jiu shi
+调香	diao xiang	tiao xiang
+调香师	diao xiang shi	tiao xiang shi
+调高音量	diao gao yin liang	tiao gao yin liang
+谢子长	xie zi zhang	xie zi chang
+谢家堡乡	xie jia bao xiang	xie jia pu xiang
+谢长廷	xie zhang ting	xie chang ting
+豆角地	dou jiao de	dou jiao di
+豉汁鱼云	shi zhi yu yun	chi zhi yu yun
+贝纳勒斯	bei na lei si	bei na le si
+财不露白	cai bu lu bai	cai bu lou bai
+贩夫走卒	fan fu zou fu	fan fu zou zu
+费德勒	fei de lei	fei de le
+贺长龄	he zhang ling	he chang ling
+贾什字	jia shen zi	jia shi zi
+贾似道	jia shi dao	jia si dao
+贾平凹	jia ping ao	jia ping wa
+赚钱	zuan qian	zhuan qian
+赛什斯镇	sai shen si zhen	sai shi si zhen
+赛勒斯	sai lei si	sai le si
+赢咯	ying ge	ying lo
+超参数调优	chao can shu diao you	chao can shu tiao you
+超长指令字	chao zhang zhi ling zi	chao chang zhi ling zi
+超长文本	chao zhang wen ben	chao chang wen ben
+越黄佛蝗	yue huang fu huang	yue huang fo huang
+足球队长	zu qiu dui chang	zu qiu dui zhang
+趵突泉	bo tu quan	bao tu quan
+跨年咯	kua nian ge	kua nian lo
+跨行	kua xing	kua hang
+跨行合并	kua xing he bing	kua hang he bing
+跨调	kua tiao	kua diao
+躁都镇	zao dou zhen	zao du zhen
+身上衣裳口中食	shen shang yi shang kou zhong shi	shen shang yi chang kou zhong shi
+躯壳	qu qiao	qu ke
+车家堡	che jia bao	che jia pu
+车长	che zhang	che chang
+转蓬行地远	zhuan peng xing de yuan	zhuan peng xing di yuan
+轻快地	qing kuai di	qing kuai de
+轻糖杏脯	qing tang xing pu	qing tang xing fu
+轻红擘荔枝	qing hong bai li zhi	qing hong bo li zhi
+轻舟已过万重山	qing zhou yi guo wan zhong shan	qing zhou yi guo wan chong shan
+轻轻地	qing qing di	qing qing de
+输出重定向	shu chu zhong ding xiang	shu chu chong ding xiang
+辛地红牛	xin de hong niu	xin di hong niu
+辛家地	xin jia de	xin jia di
+辛德勒	xin de lei	xin de le
+辣汁茄丝	la zhi jia si	la zhi qie si
+达曾	da ceng	da zeng
+达格利什	da ge li shen	da ge li shi
+达浒	da hu	da xu
+运卜屯村	yun bo tun cun	yun bu tun cun
+运算符重载	yun suan fu zhong zai	yun suan fu chong zai
+还下得了	hai xia de le	hai xia de liao
+还不了手	hai bu liao shou	huan bu liao shou
+还有	huan you	hai you
+还款期	hai kuan qi	huan kuan qi
+还款计划	hai kuan ji hua	huan kuan ji hua
+这周复刻	zhei zhou fu ke	zhe zhou fu ke
+连天浪静长鲸息	lian tian lang jing zhang jing xi	lian tian lang jing chang jing xi
+迦勒底	jia lei di	jia le di
+迦勒底人	jia lei di ren	jia le di ren
+退牧还草	tui mu hai cao	tui mu huan cao
+逐卜乡	zhu bo xiang	zhu bu xiang
+逐帧动画	zhu zheng dong hua	zhu zhen dong hua
+逐行扫描	zhu xing sao miao	zhu hang sao miao
+逸都路东	yi dou lu dong	yi du lu dong
+道路阻且长	dao lu zu qie zhang	dao lu zu qie chang
+邓拓	deng ta	deng tuo
+那伽毒蛇	na ga du she	na jia du she
+那位	nei wei	na wei
+那勒寺镇	na lei si zhen	na le si zhen
+那台	nei tai	na tai
+那家	nei jia	na jia
+那得	na de	na dei
+邪马台	xie ma tai	ye ma tai
+邸裳夜蛾	di shang ye e	di chang ye e
+郁垒	yu lei	yu lv
+郑地乡	zheng de xiang	zheng di xiang
+郝劲松	hao jin song	hao jing song
+郫都区	pi dou qu	pi du qu
+郭长顺	guo zhang shun	guo chang shun
+都匀县	dou yun xian	du yun xian
+都匀市	dou yun shi	du yun shi
+都匀毛尖	dou yun mao jian	du yun mao jian
+都安乡	dou an xiang	du an xiang
+都安县	dou an xian	du an xian
+都得	dou de	dou dei
+都德	dou de	du de
+都教授	dou jiao shou	du jiao shou
+都春	dou chun	du chun
+都是	du shi	dou shi
+都有	du you	dou you
+都柏林	dou bo lin	du bo lin
+都气丸	dou qi wan	du qi wan
+都溪	dou xi	du xi
+都溪村	dou xi cun	du xi cun
+都溪林场	dou xi lin chang	du xi lin chang
+都美竹	dou mei zhu	du mei zhu
+都要	du yao	dou yao
+都门帐饮无绪	dou men zhang yin wu xu	du men zhang yin wu xu
+酥炸茄盒	su zha jia he	su zha qie he
+酱烧茄	jiang shao jia	jiang shao qie
+酱腌紫茄	jiang yan zi jia	jiang yan zi qie
+释迦牟尼	shi jia mu ni	shi jia mou ni
+重上井冈山	zhong shang jing gang shan	chong shang jing gang shan
+重上君子堂	zhong shang jun zi tang	chong shang jun zi tang
+重传	zhong chuan	chong chuan
+重估	zhong gu	chong gu
+重做	zhong zuo	chong zuo
+重做日志	zhong zuo ri zhi	chong zuo ri zhi
+重写规则	zhong xie gui ze	chong xie gui ze
+重制	zhong zhi	chong zhi
+重制版	zhong zhi ban	chong zhi ban
+重发	zhong fa	chong fa
+重名	zhong ming	chong ming
+重启重试	chong qi zhong shi	chong qi chong shi
+重吸收	zhong xi shou	chong xi shou
+重命名	zhong ming ming	chong ming ming
+重定义	zhong ding yi	chong ding yi
+重定义数组	zhong ding yi shu zu	chong ding yi shu zu
+重定价	zhong ding jia	chong ding jia
+重定价日	zhong ding jia ri	chong ding jia ri
+重定位	zhong ding wei	chong ding wei
+重定向	zhong ding xiang	chong ding xiang
+重定向符号	zhong ding xiang fu hao	chong ding xiang fu hao
+重排	zhong pai	chong pai
+重排序	zhong pai xu	chong pai xu
+重构二叉树	zhong gou er cha shu	chong gou er cha shu
+重楼	zhong lou	chong lou
+重氮化	zhong dan hua	chong dan hua
+重泉	zhong quan	chong quan
+重瓣胃	zhong ban wei	chong ban wei
+重用机制	zhong yong ji zhi	chong yong ji zhi
+重睑	zhong jian	chong jian
+重睑术	zhong jian shu	chong jian shu
+重瞳	zhong tong	chong tong
+重码	zhong ma	chong ma
+重结晶	zhong jie jing	chong jie jing
+重绘	zhong hui	chong hui
+重罚	chong fa	zhong fa
+重置	zhong zhi	chong zhi
+重置密码	zhong zhi mi ma	chong zhi mi ma
+重置文件	zhong zhi wen jian	chong zhi wen jian
+重耳	zhong er	chong er
+重装系统	zhong zhuang xi tong	chong zhuang xi tong
+重言式	zhong yan shi	chong yan shi
+重试	zhong shi	chong shi
+重载函数	zhong zai han shu	chong zai han shu
+重载运算符	zhong zai yun suan fu	chong zai yun suan fu
+重迁	zhong qian	chong qian
+重野秀一	zhong ye xiu yi	chong ye xiu yi
+重鉴	zhong jian	chong jian
+重铬酸盐	zhong ge suan yan	chong ge suan yan
+重马	zhong ma	chong ma
+野颠茄	ye dian jia	ye dian qie
+金匮	jin kui	jin gui
+金匮公园	jin kui gong yuan	jin gui gong yuan
+金匮要略	jin kui yao lve	jin gui yao lve
+金地商都	jin de shang dou	jin di shang dou
+金地花园	jin de hua yuan	jin di hua yuan
+金地酒店	jin de jiu dian	jin di jiu dian
+金地集团	jin de ji tuan	jin di ji tuan
+金昇玟	jin sheng wen	jin sheng min
+金猴降妖	jin hou jiang yao	jin hou xiang yao
+金玟哉	jin wen zai	jin min zai
+金玟庭	jin wen ting	jin min ting
+金都	jin dou	jin du
+金都华府	jin dou hua fu	jin du hua fu
+金都华庭	jin dou hua ting	jin du hua ting
+金都名苑	jin dou ming yuan	jin du ming yuan
+金都大厦	jin dou da sha	jin du da sha
+金都新城	jin dou xin cheng	jin du xin cheng
+金都景苑	jin dou jing yuan	jin du jing yuan
+金都花园	jin dou hua yuan	jin du hua yuan
+金都菜市	jin dou cai shi	jin du cai shi
+金都雅苑	jin dou ya yuan	jin du ya yuan
+金长勋	jin zhang xun	jin chang xun
+鎹鸦	ka ya	song ya
+钟山只隔数重山	zhong shan zhi ge shu zhong shan	zhong shan zhi ge shu chong shan
+钢筋铁骨	gang jing tie gu	gang jin tie gu
+钢都花园	gang dou hua yuan	gang du hua yuan
+钩椎关节	gou chui guan jie	gou zhui guan jie
+钱伟长	qian wei zhang	qian wei chang
+铁佛东街	tie fu dong jie	tie fo dong jie
+铁扒仔鸡	tie ba zi ji	tie pa zi ji
+铃屋什造	ling wu shen zao	ling wu shi zao
+银地大厦	yin de da sha	yin di da sha
+银地家园	yin de jia yuan	yin di jia yuan
+银色子弹	yin shai zi dan	yin se zi dan
+银行行长	yin xing xing zhang	yin hang hang zhang
+银都	yin dou	yin du
+银都新村	yin dou xin cun	yin du xin cun
+银都花园	yin dou hua yuan	yin du hua yuan
+银都路	yin dou lu	yin du lu
+锚参科	mao can ke	mao shen ke
+键盘弹出	jian pan dan chu	jian pan tan chu
+锻造模板	duan zao mu ban	duan zao mo ban
+镇咳糖浆	zhen hai tang jiang	zhen ke tang jiang
+镇咳药	zhen hai yao	zhen ke yao
+镖行天下	biao xing tian xia	biao hang tian xia
+镜泊湖	jing bo hu	jing po hu
+镜泊湖船	jing bo hu chuan	jing po hu chuan
+长东街道	zhang dong jie dao	chang dong jie dao
+长丰新村	zhang feng xin cun	chang feng xin cun
+长丰村	zhang feng cun	chang feng cun
+长丰路	zhang feng lu	chang feng lu
+长临路	zhang lin lu	chang lin lu
+长二村	zhang er cun	chang er cun
+长人馄饨	zhang ren hun tun	chang ren hun tun
+长伊公路	zhang yi gong lu	chang yi gong lu
+长使英雄泪满襟	zhang shi ying xiong lei man jin	chang shi ying xiong lei man jin
+长信	zhang xin	chang xin
+长元村	zhang yuan cun	chang yuan cun
+长光	zhang guang	chang guang
+长冠城	zhang guan cheng	chang guan cheng
+长冲	zhang chong	chang chong
+长冲村	zhang chong cun	chang chong cun
+长刘海	zhang liu hai	chang liu hai
+长华路	zhang hua lu	chang hua lu
+长台乡	zhang tai xiang	chang tai xiang
+长吉	zhang ji	chang ji
+长吉铁路	zhang ji tie lu	chang ji tie lu
+长吻袋貂	zhang wen dai diao	chang wen dai diao
+长吻锯鲨	zhang wen ju sha	chang wen ju sha
+长哨营	zhang shao ying	chang shao ying
+长哨营村	zhang shao ying cun	chang shao ying cun
+长善路	zhang shan lu	chang shan lu
+长圳	zhang zhen	chang zhen
+长坑村	zhang keng cun	chang keng cun
+长坑水	zhang keng shui	chang keng shui
+长坝	zhang ba	chang ba
+长坡	zhang po	chang po
+长坡村	zhang po cun	chang po cun
+长坪村	zhang ping cun	chang ping cun
+长埔村	zhang pu cun	chang pu cun
+长基村	zhang ji cun	chang ji cun
+长堎乡	zhang leng xiang	chang leng xiang
+长堤	zhang di	chang di
+长堤村	zhang di cun	chang di cun
+长塘乡	zhang tang xiang	chang tang xiang
+长塘里	zhang tang li	chang tang li
+长太息以掩涕兮	zhang tai xi yi yan ti xi	chang tai xi yi yan ti xi
+长妻树里	zhang qi shu li	chang qi shu li
+长姐如母	chang jie ru mu	zhang jie ru mu
+长孙晟	zhang sun cheng	zhang sun sheng
+长宁路	zhang ning lu	chang ning lu
+长宁道	zhang ning dao	chang ning dao
+长富山	zhang fu shan	chang fu shan
+长富村	zhang fu cun	chang fu cun
+长尾娇鹟	zhang wei jiao weng	chang wei jiao weng
+长尾景虎	zhang wei jing hu	chang wei jing hu
+长尾林鸮	zhang wei lin xiao	chang wei lin xiao
+长尾棕蝠	zhang wei zong fu	chang wei zong fu
+长尾火狐	zhang wei huo hu	chang wei huo hu
+长尾耀鲶	zhang wei yao nian	chang wei yao nian
+长尾雀	zhang wei que	chang wei que
+长尾鞭蝎	zhang wei bian xie	chang wei bian xie
+长尾鸮	zhang wei xiao	chang wei xiao
+长尾鹮	zhang wei huan	chang wei huan
+长尾黄蟌	zhang wei huang cong	chang wei huang cong
+长尾龙猫	zhang wei long mao	chang wei long mao
+长居	zhang ju	chang ju
+长山	zhang shan	chang shan
+长山尾	zhang shan wei	chang shan wei
+长山峪镇	zhang shan yu zhen	chang shan yu zhen
+长山村	zhang shan cun	chang shan cun
+长岗山	zhang gang shan	chang gang shan
+长岗村	zhang gang cun	chang gang cun
+长岛	zhang dao	chang dao
+长岛一茂	zhang dao yi mao	chang dao yi mao
+长岛人歌动地诗	zhang dao ren ge dong de shi	chang dao ren ge dong di shi
+长岛冰茶	zhang dao bing cha	chang dao bing cha
+长岛区	zhang dao qu	chang dao qu
+长岛绿园	zhang dao lv yuan	chang dao lv yuan
+长岛路	zhang dao lu	chang dao lu
+长岛雄一	zhang dao xiong yi	chang dao xiong yi
+长岭	zhang ling	chang ling
+长岭岗	zhang ling gang	chang ling gang
+长岭路	zhang ling lu	chang ling lu
+长岸	zhang an	chang an
+长岸路	zhang an lu	chang an lu
+长嶝高士	zhang deng gao shi	chang deng gao shi
+长巷	zhang xiang	chang xiang
+长布	zhang bu	chang bu
+长干行	zhang gan xing	chang gan xing
+长干里	zhang gan li	chang gan li
+长平	zhang ping	chang ping
+长平村	zhang ping cun	chang ping cun
+长广王	zhang guang wang	chang guang wang
+长广路	zhang guang lu	chang guang lu
+长庄	zhang zhuang	chang zhuang
+长庆宾馆	zhang qing bin guan	chang qing bin guan
+长庆小区	zhang qing xiao qu	chang qing xiao qu
+长庆胡同	zhang qing hu tong	chang qing hu tong
+长庆街	zhang qing jie	chang qing jie
+长店	zhang dian	chang dian
+长康路	zhang kang lu	chang kang lu
+长康镇	zhang kang zhen	chang kang zhen
+长弓	zhang gong	chang gong
+长强	zhang qiang	chang qiang
+长强穴	zhang qiang xue	chang qiang xue
+长影	zhang ying	chang ying
+长德公寓	zhang de gong yu	chang de gong yu
+长怀贾傅井依然	zhang huai jia fu jing yi ran	chang huai jia fu jing yi ran
+长恨	zhang hen	chang hen
+长恨人心不如水	zhang hen ren xin bu ru shui	chang hen ren xin bu ru shui
+长恨春归无觅处	zhang hen chun gui wu mi chu	chang hen chun gui wu mi chu
+长恨此身非我有	zhang hen ci shen fei wo you	chang hen ci shen fei wo you
+长情	zhang qing	chang qing
+长戟	zhang ji	chang ji
+长手套	zhang shou tao	chang shou tao
+长指甲	zhang zhi jia	chang zhi jia
+长按	zhang an	chang an
+长按事件	zhang an shi jian	chang an shi jian
+长按手势	zhang an shou shi	chang an shou shi
+长排	zhang pai	chang pai
+长操	zhang cao	chang cao
+长整数	zhang zheng shu	chang zheng shu
+长文	zhang wen	chang wen
+长新村	zhang xin cun	chang xin cun
+长时记忆	zhang shi ji yi	chang shi ji yi
+长明	zhang ming	chang ming
+长木新村	zhang mu xin cun	chang mu xin cun
+长木桥	zhang mu qiao	chang mu qiao
+长松寺	zhang song si	chang song si
+长板坡	zhang ban po	chang ban po
+长板巷	zhang ban xiang	chang ban xiang
+长林	zhang lin	chang lin
+长林村	zhang lin cun	chang lin cun
+长林路	zhang lin lu	chang lin lu
+长柏乡	zhang bai xiang	chang bai xiang
+长标题	zhang biao ti	chang biao ti
+长桂乡	zhang gui xiang	chang gui xiang
+长桥	zhang qiao	chang qiao
+长桥新村	zhang qiao xin cun	chang qiao xin cun
+长桥村	zhang qiao cun	chang qiao cun
+长桥水厂	zhang qiao shui chang	chang qiao shui chang
+长桥路	zhang qiao lu	chang qiao lu
+长梯隘	zhang ti ai	chang ti ai
+长棍面包	zhang gun mian bao	chang gun mian bao
+长椅	zhang yi	chang yi
+长椿街	zhang chun jie	chang chun jie
+长歌行	zhang ge xing	chang ge xing
+长歌门	zhang ge men	chang ge men
+长武锅盔	zhang wu guo kui	chang wu guo kui
+长水峪村	zhang shui yu cun	chang shui yu cun
+长沟	zhang gou	chang gou
+长沟峪	zhang gou yu	chang gou yu
+长治	zhang zhi	chang zhi
+长治市	zhang zhi shi	chang zhi shi
+长治路	zhang zhi lu	chang zhi lu
+长泽美树	zhang ze mei shu	chang ze mei shu
+长泽雅美	zhang ze ya mei	chang ze ya mei
+长洛乡	zhang luo xiang	chang luo xiang
+长洲	zhang zhou	chang zhou
+长洲湾	zhang zhou wan	chang zhou wan
+长洲街	zhang zhou jie	chang zhou jie
+长浜路	zhang bang lu	chang bang lu
+长海医院	zhang hai yi yuan	chang hai yi yuan
+长海路	zhang hai lu	chang hai lu
+长清县	zhang qing xian	chang qing xian
+长清镇	zhang qing zhen	chang qing zhen
+长港镇	zhang gang zhen	chang gang zhen
+长湖围	zhang hu wei	chang hu wei
+长湖村	zhang hu cun	chang hu cun
+长湖路	zhang hu lu	chang hu lu
+长湘公路	zhang xiang gong lu	chang xiang gong lu
+长湾村	zhang wan cun	chang wan cun
+长源村	zhang yuan cun	chang yuan cun
+长源甘平	zhang yuan gan ping	chang yuan gan ping
+长溪乡	zhang xi xiang	chang xi xiang
+长溪村	zhang xi cun	chang xi cun
+长潭坪乡	zhang tan ping xiang	chang tan ping xiang
+长潭村	zhang tan cun	chang tan cun
+长濑智也	zhang lai zhi ye	chang lai zhi ye
+长濑都子	zhang lai du zi	chang lai du zi
+长烟落日孤城闭	zhang yan luo ri gu cheng bi	chang yan luo ri gu cheng bi
+长田村	zhang tian cun	chang tian cun
+长田湾乡	zhang tian wan xiang	chang tian wan xiang
+长田镇	zhang tian zhen	chang tian zhen
+长电	zhang dian	chang dian
+长甸街道	zhang dian jie dao	chang dian jie dao
+长畛乡	zhang zhen xiang	chang zhen xiang
+长白路	zhang bai lu	chang bai lu
+长百集团	zhang bai ji tuan	chang bai ji tuan
+长益路	zhang yi lu	chang yi lu
+长盛中证	zhang sheng zhong zheng	chang sheng zhong zheng
+长盛同德	zhang sheng tong de	chang sheng tong de
+长盛同智	zhang sheng tong zhi	chang sheng tong zhi
+长盛同瑞	zhang sheng tong rui	chang sheng tong rui
+长盛同禧	zhang sheng tong xi	chang sheng tong xi
+长盛基金	zhang sheng ji jin	chang sheng ji jin
+长盛环球	zhang sheng huan qiu	chang sheng huan qiu
+长盛路	zhang sheng lu	chang sheng lu
+长直发	zhang zhi fa	chang zhi fa
+长着	chang zhe	zhang zhe
+长睦村	zhang mu cun	chang mu cun
+长睫毛	zhang jie mao	chang jie mao
+长福村	zhang fu cun	chang fu cun
+长福社区	zhang fu she qu	chang fu she qu
+长福路	zhang fu lu	chang fu lu
+长离	zhang li	chang li
+长筒袜	zhang tong wa	chang tong wa
+长筒靴	zhang tong xue	chang tong xue
+长绒棉	zhang rong mian	chang rong mian
+长绝	zhang jue	chang jue
+长肌	zhang ji	chang ji
+长胜街	zhang sheng jie	chang sheng jie
+长脚	zhang jiao	chang jiao
+长脚爷叔	zhang jiao ye shu	chang jiao ye shu
+长脚赤蛙	zhang jiao chi wa	chang jiao chi wa
+长腿	zhang tui	chang tui
+长腿草莺	zhang tui cao ying	chang tui cao ying
+长航凤凰	zhang hang feng huang	chang hang feng huang
+长航新村	zhang hang xin cun	chang hang xin cun
+长良	zhang liang	chang liang
+长荣新城	zhang rong xin cheng	chang rong xin cheng
+长荣航空	zhang rong hang kong	chang rong hang kong
+长葛县	zhang ge xian	chang ge xian
+长葛市	zhang ge shi	chang ge shi
+长融街	zhang rong jie	chang rong jie
+长蟱蛛	zhang wu zhu	chang wu zhu
+长西村	zhang xi cun	chang xi cun
+长角坝乡	zhang jiao ba xiang	chang jiao ba xiang
+长角鸡虱	zhang jiao ji shi	chang jiao ji shi
+长谷川	zhang gu chuan	chang gu chuan
+长谷川润	zhang gu chuan run	chang gu chuan run
+长豆	zhang dou	chang dou
+长路	zhang lu	chang lu
+长身	zhang shen	chang shen
+长身谐鱼	zhang shen xie yu	chang shen xie yu
+长轮询	zhang lun xun	chang lun xun
+长辛店	zhang xin dian	chang xin dian
+长辛店村	zhang xin dian cun	chang xin dian cun
+长运	zhang yun	chang yun
+长连接	zhang lian jie	chang lian jie
+长通街道	zhang tong jie dao	chang tong jie dao
+长逸路	zhang yi lu	chang yi lu
+长野	zhang ye	chang ye
+长野县	zhang ye xian	chang ye xian
+长钱长投	zhang qian chang tou	chang qian chang tou
+长链接	zhang lian jie	chang lian jie
+长阳	zhang yang	chang yang
+长阳二村	zhang yang er cun	chang yang er cun
+长阳花园	zhang yang hua yuan	chang yang hua yuan
+长阳路	zhang yang lu	chang yang lu
+长阳路口	zhang yang lu kou	chang yang lu kou
+长阳车站	zhang yang che zhan	chang yang che zhan
+长陵	zhang ling	chang ling
+长陵园	zhang ling yuan	chang ling yuan
+长隆村	zhang long cun	chang long cun
+长面包	zhang mian bao	chang mian bao
+长靴	zhang xue	chang xue
+长顺	zhang shun	chang shun
+长顺路	zhang shun lu	chang shun lu
+长须小鸮	zhang xu xiao xiao	chang xu xiao xiao
+长须贡马	zhang xu gong ma	chang xu gong ma
+长须鰋	zhang xu yan	chang xu yan
+长风	zhang feng	chang feng
+长风万里送秋雁	zhang feng wan li song qiu yan	chang feng wan li song qiu yan
+长风二村	zhang feng er cun	chang feng er cun
+长风公园	zhang feng gong yuan	chang feng gong yuan
+长风几万里	zhang feng ji wan li	chang feng ji wan li
+长风桥东	zhang feng qiao dong	chang feng qiao dong
+长风桥西	zhang feng qiao xi	chang feng qiao xi
+长马	zhang ma	chang ma
+长骨	zhang gu	chang gu
+长鲸	zhang jing	chang jing
+长鸿	zhang hong	chang hong
+长鼻	zhang bi	chang bi
+长鼻子	zhang bi zi	chang bi zi
+长齿列当	zhang chi lie dang	chang chi lie dang
+门泊东吴万里船	men po dong wu wan li chuan	men bo dong wu wan li chuan
+闪光桔蛤	shan guang ju ha	shan guang ju ge
+闭户螲蟷	bi hu zhi dang	bi hu die dang
+闲角	xian jiao	xian jue
+间隔帧	jian ge zheng	jian ge zhen
+闵行	min xing	min hang
+闵行路	min xing lu	min hang lu
+阚维雍	han wei yong	kan wei yong
+阮长耿	ruan zhang geng	ruan chang geng
+阳翟	yang di	yang zhai
+阳高杏脯	yang gao xing pu	yang gao xing fu
+阴地蕨	yin de jue	yin di jue
+阻塞	zu sai	zu se
+阿什拉夫	a shen la fu	a shi la fu
+阿勒泰县	a lei tai xian	a le tai xian
+阿勒泰市	a lei tai shi	a le tai shi
+阿勒泰路	a lei tai lu	a le tai lu
+阿勒泰鱥	a lei tai gui	a le tai gui
+阿卜杜尔	a bo du er	a bu du er
+阿图什市	a tu shen shi	a tu shi shi
+阿坝藏猪	a ba cang zhu	a ba zang zhu
+阿嬷	a mo	a ma
+阿嬷手作	a mo shou zuo	a ma shou zuo
+阿庄镇	a zhuang zhen	e zhuang zhen
+阿拉什	a la shen	a la shi
+阿撒兹勒	a sa zi lei	a sa zi le
+阿热勒镇	a re lei zhen	a re le zhen
+陈云裳	chen yun shang	chen yun chang
+陈劲松	chen jin song	chen jing song
+陈君长	chen jun zhang	chen jun chang
+陈师曾	chen shi ceng	chen shi zeng
+陈柏霖	chen bo lin	chen bai lin
+陈省身	chen sheng shen	chen xing shen
+陈行甲	chen hang jia	chen xing jia
+降妖师	jiang yao shi	xiang yao shi
+降得快	jiang de kuai	jiang dei kuai
+降臣	jiang chen	xiang chen
+降魔	jiang mo	xiang mo
+降魔勇士	jiang mo yong shi	xiang mo yong shi
+隆家堡乡	long jia bao xiang	long jia pu xiang
+随风满地石乱走	sui feng man de shi luan zou	sui feng man di shi luan zou
+雁点青天字一行	yan dian qing tian zi yi xing	yan dian qing tian zi yi hang
+雅长乡	ya zhang xiang	ya chang xiang
+集芙蓉以为裳	ji fu rong yi wei shang	ji fu rong yi wei chang
+雪佛兰	xue fo lan	xue fu lan
+雷迪什	lei di shen	lei di shi
+霍都	huo dou	huo du
+霓裳	ni shang	ni chang
+霰粒肿	san li zhong	xian li zhong
+露出马脚	lu chu ma jiao	lou chu ma jiao
+露肩	lu jian	lou jian
+露背	lu bei	lou bei
+露背装	lu bei zhuang	lou bei zhuang
+露胸	lu xiong	lou xiong
+露脐	lu qi	lou qi
+露面	lu mian	lou mian
+露龈笑	lu ken xiao	lu yin xiao
+青梢红鲌	qing shao hong ba	qing shao hong bo
+青海都兰	qing hai dou lan	qing hai du lan
+青海长云暗雪山	qing hai zhang yun an xue shan	qing hai chang yun an xue shan
+静态重定位	jing tai zhong ding wei	jing tai chong ding wei
+静静地	jing jing di	jing jing de
+非是藉秋风	fei shi ji qiu feng	fei shi jie qiu feng
+面试没过	mian shi mo guo	mian shi mei guo
+革什扎	ge shen zha	ge shi zha
+革什扎乡	ge shen zha xiang	ge shi zha xiang
+靳家堡	jin jia bao	jin jia pu
+靳家堡村	jin jia bao cun	jin jia pu cun
+韦氏魣	wei shi xu	wei shi yu
+页帧	ye zheng	ye zhen
+顶点着色器	ding dian zhao se qi	ding dian zhuo se qi
+项目重命名	xiang mu zhong ming ming	xiang mu chong ming ming
+顾长卫	gu zhang wei	gu chang wei
+颂乐人偶	song le ren ou	song yue ren ou
+颈椎	jing chui	jing zhui
+颈椎病	jing chui bing	jing zhui bing
+颈椎病贴	jing chui bing tie	jing zhui bing tie
+颈椎结核	jing chui jie he	jing zhui jie he
+颈椎脱位	jing chui tuo wei	jing zhui tuo wei
+颈椎间盘	jing chui jian pan	jing zhui jian pan
+颈椎骨折	jing chui gu zhe	jing zhui gu zhe
+颈肋	jing le	jing lei
+频伽鸟	pin ga niao	pin jia niao
+额勒顺镇	e lei shun zhen	e le shun zhen
+颠茄	dian jia	dian qie
+颠茄合剂	dian jia he ji	dian qie he ji
+颠茄浸膏	dian jia jin gao	dian qie jin gao
+颠茄片	dian jia pian	dian qie pian
+颠茄草	dian jia cao	dian qie cao
+风物长宜放眼量	feng wu zhang yi fang yan liang	feng wu chang yi fang yan liang
+风茄	feng jia	feng qie
+风都侦探	feng dou zhen tan	feng du zhen tan
+飒沓如流星	sa da ru liu xing	sa ta ru liu xing
+飘飘何所似	piao piao he suo shi	piao piao he suo si
+飞将军自重霄入	fei jiang jun zi zhong xiao ru	fei jiang jun zi chong xiao ru
+飞鸟相与还	fei niao xiang yu hai	fei niao xiang yu huan
+食之不能尽其材	shi zhi bu neng jin qi cai	si zhi bu neng jin qi cai
+食母生	si mu sheng	shi mu sheng
+食母生片	si mu sheng pian	shi mu sheng pian
+饮马长城窟	yin ma zhang cheng ku	yin ma chang cheng ku
+饱和点	bao huo dian	bao he dian
+饶乐府	rao yue fu	rao le fu
+首行缩进	shou xing suo jin	shou hang suo jin
+香烤肋排	xiang kao le pai	xiang kao lei pai
+香煎茄片	xiang jian jia pian	xiang jian qie pian
+马什哈德	ma shen ha de	ma shi ha de
+马作的卢飞快	ma zuo de lu fei kuai	ma zuo di lu fei kuai
+马家堡路	ma jia bao lu	ma jia pu lu
+马尾	ma yi	ma wei
+马尿泡	ma niao pao	ma sui pao
+马师曾	ma shi ceng	ma shi zeng
+马长海	ma zhang hai	ma chang hai
+驾长车踏破	jia zhang che ta po	jia chang che ta po
+高家堡	gao jia bao	gao jia pu
+高家堡乡	gao jia bao xiang	gao jia pu xiang
+高行中学	gao xing zhong xue	gao hang zhong xue
+高长恭	gao zhang gong	gao chang gong
+鬼女红叶	gui nv gong ye	gui nv hong ye
+魏学曾	wei xue ceng	wei xue zeng
+魏都	wei dou	wei du
+鮧鱼	ti yu	yi yu
+鮧鱼目	ti yu mu	yi yu mu
+鱼香全茄	yu xiang quan jia	yu xiang quan qie
+鱼香茄条	yu xiang jia tiao	yu xiang qie tiao
+鱼香茄饼	yu xiang jia bing	yu xiang qie bing
+鳞地蜂	lin de feng	lin di feng
+鸟倦飞而知还	niao juan fei er zhi hai	niao juan fei er zhi huan
+鸠摩罗什	jiu mo luo shen	jiu mo luo shi
+鸡什刀削	ji shen dao xiao	ji shi dao xiao
+鸡内金	ji na jin	ji nei jin
+鸡汤来咯	ji tang lai ge	ji tang lai lo
+鸿都	hong dou	hong du
+鸿都酒店	hong dou jiu dian	hong du jiu dian
+鸿雁长飞光不度	hong yan zhang fei guang bu du	hong yan chang fei guang bu du
+鸿鹄之志	hong gu zhi zhi	hong hu zhi zhi
+鹘鹰	gu ying	hu ying
+鹤庆乾酒	he qing qian jiu	he qing gan jiu
+鹿地亘	lu de gen	lu di gen
+麦卡勒斯	mai ka lei si	mai ka le si
+麦地	mai de	mai di
+麻地会乡	ma de hui xiang	ma di hui xiang
+黄乃裳	huang nai shang	huang nai chang
+黄体长鲈	huang ti zhang lu	huang ti chang lu
+黄刺参	huang ci can	huang ci shen
+黄四娘家花满蹊	huang si niang jia hua man qi	huang si niang jia hua man xi
+黄杨钿甜	huang yang dian tian	huang yang tian tian
+黄柏胶囊	huang bai jiao nang	huang bo jiao nang
+黄泥地	huang ni de	huang ni di
+黄省曾	huang sheng ceng	huang xing ceng
+黄胸地蜂	huang xiong de feng	huang xiong di feng
+黄长脚蜂	huang zhang jiao feng	huang chang jiao feng
+黄陂北路	huang po bei lu	huang pi bei lu
+黄陂南路	huang po nan lu	huang pi nan lu
+黄陂县	huang po xian	huang pi xian
+黎长鲈	li zhang lu	li chang lu
+黑椒牛扒	hei jiao niu ba	hei jiao niu pa
+黑田长政	hei tian zhang zheng	hei tian chang zheng
+黑长直	hei zhang zhi	hei chang zhi
+默勒镇	mo lei zhen	mo le zhen
+黛蛤散	dai ha san	dai ge san
+齐都花园	qi dou hua yuan	qi du hua yuan
+龈交穴	ken jiao xue	yin jiao xue
+龈沟液	ken gou ye	yin gou ye
+龈炎	ken yan	yin yan
+龙地村	long de cun	long di cun
+龙藏乡	long cang xiang	long zang xiang
+龙都	long dou	long du
+龟兹乐	qiu ci le	qiu ci yue
+龟壳	gui qiao	gui ke

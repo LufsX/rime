@@ -1,0 +1,146 @@
+{
+  "schema": 4,
+  "sources": {
+    "base_chars": "dicts/base_chars.dict.yaml",
+    "polyphone_weights": "polyphone_weights.tsv",
+    "homophone_calibrations": "homophone_calibrations.tsv",
+    "everyday_lists": [
+      "tools/predict/overrides.tsv",
+      "tools/predict/everyday.tsv"
+    ],
+    "external_downloads": []
+  },
+  "models": [
+    "Qwen3.8-27B",
+    "Qwen3.8-27B-Fast"
+  ],
+  "contexts": [
+    {
+      "name": "quote",
+      "prefix": "这段文字中出现了「",
+      "weight": 0.38
+    },
+    {
+      "name": "formal",
+      "prefix": "在中文书面表达与文章里，经常出现「",
+      "weight": 0.34
+    },
+    {
+      "name": "chat",
+      "prefix": "平时聊天的时候经常会说到：",
+      "weight": 0.28
+    }
+  ],
+  "formula": {
+    "token_compensation": 0.2,
+    "mean_cf_coef": 0.03,
+    "min_cf_coef": 0.04,
+    "everyday_boost": 0.4,
+    "gram_bonus": 0.0
+  },
+  "readings": 8910,
+  "words": 360878,
+  "polyphone_word_overrides": 90,
+  "homophone_calibration_overrides": 20,
+  "polyphone_char_overrides": 88,
+  "everyday_words": 2214,
+  "coverage": {
+    "legacy_aligned": 294470,
+    "multi_context": 66408
+  },
+  "legacy_alignment": {
+    "2": {
+      "old_med": -13.567057,
+      "new_med": -14.301643,
+      "scale": 1.008879,
+      "n": 53772
+    },
+    "3": {
+      "old_med": -13.249588,
+      "new_med": -13.530488,
+      "scale": 1.005109,
+      "n": 6571
+    },
+    "4": {
+      "old_med": -13.301432,
+      "new_med": -13.649554,
+      "scale": 0.787769,
+      "n": 6030
+    },
+    "5": {
+      "old_med": -12.951223,
+      "new_med": -12.678519,
+      "scale": 0.71048,
+      "n": 34
+    },
+    "6": {
+      "old_med": -13.476982,
+      "new_med": -14.067098,
+      "scale": 1.028038,
+      "n": 66408
+    },
+    "7": {
+      "old_med": -13.476982,
+      "new_med": -14.067098,
+      "scale": 1.028038,
+      "n": 66408
+    },
+    "8": {
+      "old_med": -13.476982,
+      "new_med": -14.067098,
+      "scale": 1.028038,
+      "n": 66408
+    }
+  },
+  "calibration": {
+    "2": {
+      "median": -12.313563,
+      "sigma": 1.589858,
+      "target_median": 10.2,
+      "target_spread": 1.35,
+      "reference_words": 34017
+    },
+    "3": {
+      "median": -12.946949,
+      "sigma": 1.725773,
+      "target_median": 9.4,
+      "target_spread": 1.25,
+      "reference_words": 7496
+    },
+    "4": {
+      "median": -13.167025,
+      "sigma": 1.540063,
+      "target_median": 9.2,
+      "target_spread": 1.2,
+      "reference_words": 6628
+    },
+    "5": {
+      "median": -17.1722,
+      "sigma": 2.640534,
+      "target_median": 6.2,
+      "target_spread": 1.25,
+      "reference_words": 5086
+    },
+    "6": {
+      "median": -21.773919,
+      "sigma": 5.117766,
+      "target_median": 5.7,
+      "target_spread": 1.25,
+      "reference_words": 1673
+    },
+    "7": {
+      "median": -20.18501,
+      "sigma": 3.682706,
+      "target_median": 5.3,
+      "target_spread": 1.25,
+      "reference_words": 1375
+    },
+    "8": {
+      "median": -22.089055,
+      "sigma": 4.628394,
+      "target_median": 4.9,
+      "target_spread": 1.25,
+      "reference_words": 499
+    }
+  }
+}

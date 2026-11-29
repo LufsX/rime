@@ -1,4 +1,4 @@
-# Usage: python scel2dict.py -i <input_file> -o <output_file> -u <url>
+# Usage: python tools/dict/scel.py -i <input_file> -o <output_file> -u <url>
 # License: GPL-3.0
 # Description: Convert Sogou SCEL dictionary to Rime dictionary format
 # Author:
@@ -291,7 +291,7 @@ def main():
 if __name__ == "__main__":
     # 测试参数
     # sys.argv = [
-    #     "scel2dict.py",
+    #     "tools/dict/scel.py",
     #     "-i",
     #     "test.scel",
     #     "-o",

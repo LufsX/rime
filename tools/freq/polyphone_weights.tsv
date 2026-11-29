@@ -1,0 +1,193 @@
+# Rime 多音字 / 多音词读音权重分配表
+#
+# 由 tools/freq/calibrate.py 在标定词频时读取，用于解决：
+#   1. [char] base_chars 中高频多音字在不同读音下权重完全相等（如 谁 shui==shei 压过「水」、长 zhang==chang 压过「张」）；
+#   2. [word] 多字多音词所有读音共享最高词频，导致次要/口语异读碾压高频同音词（如 成熟 cheng shou 压过「承受」、大夫 da fu 压过「答复」）。
+#
+# 格式：
+#   [char] 汉字<TAB>拼音<TAB>相对主读音倍率（主读音为 1.00，确保多次重复执行 build 严格幂等）
+#   [word] 词语<TAB>拼音<TAB>倍率（对该 (词, 拼音) 条目的标定权重乘以倍率，<= 1.0）
+
+[char]
+# 高频等权多音字：主读音保持 1.00（原权重不变），次读音按实证分布与首字体验缩放
+这	zhe	1.00
+这	zhei	0.08
+得	de	1.00
+得	dei	0.06
+嗯	en	1.00
+嗯	eng	0.05
+地	di	1.00
+地	de	0.30
+行	xing	1.00
+行	hang	0.20
+长	chang	1.00
+长	zhang	0.45
+谁	shei	1.00
+谁	shui	0.22
+血	xue	1.00
+血	xie	0.06
+系	xi	1.00
+系	ji	0.03
+调	diao	1.00
+调	tiao	0.92
+熟	shu	1.00
+熟	shou	0.20
+弹	tan	1.00
+弹	dan	0.85
+模	mo	1.00
+模	mu	0.12
+薄	bo	1.00
+薄	bao	0.33
+勒	le	1.00
+勒	lei	0.35
+宿	su	1.00
+宿	xiu	0.12
+降	jiang	1.00
+降	xiang	0.12
+抹	mo	1.00
+抹	ma	0.25
+盛	sheng	1.00
+盛	cheng	0.12
+哟	yo	1.00
+哟	you	0.05
+吖	a	1.00
+吖	ya	0.12
+爪	zhua	1.00
+爪	zhao	0.35
+柏	bai	1.00
+柏	bo	0.18
+嚼	jiao	1.00
+嚼	jue	0.33
+泊	bo	1.00
+泊	po	0.28
+剥	bo	1.00
+剥	bao	0.50
+茜	qian	1.00
+茜	xi	0.40
+扒	ba	1.00
+扒	pa	0.50
+拓	tuo	1.00
+拓	ta	0.15
+削	xue	1.00
+削	xiao	0.80
+仔	zai	1.00
+仔	zi	0.65
+琢	zhuo	1.00
+琢	zuo	0.18
+吁	yu	1.00
+吁	xu	0.33
+吱	zhi	1.00
+吱	zi	0.33
+藉	jie	1.00
+藉	ji	0.25
+伽	jia	1.00
+伽	ga	0.25
+辟	pi	1.00
+辟	bi	0.33
+伺	ci	1.00
+伺	si	0.33
+忒	tei	1.00
+忒	tui	0.25
+嚓	ca	1.00
+嚓	cha	0.40
+缪	miu	1.00
+缪	mou	0.25
+刨	pao	1.00
+刨	bao	0.25
+撮	cuo	1.00
+撮	zuo	0.18
+蹊	qi	1.00
+蹊	xi	0.33
+
+[word]
+# 多字多音词：防止次要读音 / 方言口语音碾压高频同音词
+咱们	za men	0.12
+角色	jiao se	0.15
+那天	nei tian	0.15
+那边	nei bian	0.15
+成熟	cheng shou	0.08
+那种	nei zhong	0.15
+不了	bu le	0.25
+穿着	chuan zhuo	0.35
+主角	zhu jiao	0.04
+是谁	shi shui	0.18
+给予	gei yu	0.45
+一行	yi xing	0.18
+一行	yi hang	0.82
+似的	si de	0.15
+谁是	shui shi	0.18
+大夫	da fu	0.15
+大夫	dai fu	0.85
+大都	da du	0.25
+大都	da dou	0.25
+落下	la xia	0.08
+同行	tong hang	0.55
+同行	tong xing	0.45
+谁家	shui jia	0.15
+谁知	shui zhi	0.12
+谁来	shui lai	0.15
+美的	mei di	0.03
+朝阳	zhao yang	0.35
+谁的	shui de	0.15
+关卡	guan qia	0.25
+琢磨	zuo mo	0.20
+暖和	nuan he	0.25
+你是谁	ni shi shui	0.15
+谁能	shui neng	0.15
+多重	duo zhong	0.35
+那张	nei zhang	0.15
+人行	ren xing	0.30
+还得	hai de	0.25
+谁说	shui shuo	0.15
+都会	du hui	0.25
+泄露	xie lou	0.15
+睡着	shui zhe	0.25
+一模一样	yi mo yi yang	0.35
+还给	hai gei	0.25
+那时候	nei shi hou	0.15
+谁也	shui ye	0.15
+谁都	shui dou	0.15
+不长	bu zhang	0.45
+着手	zhao shou	0.20
+有谁	you shui	0.15
+重重	zhong zhong	0.35
+那次	nei ci	0.15
+模板	mu ban	0.20
+谁会	shui hui	0.15
+长了	chang le	0.55
+长了	zhang le	0.45
+标识	biao zhi	0.35
+下调	xia diao	0.20
+着陆	zhao lu	0.15
+长的	zhang de	0.45
+回调	hui tiao	0.25
+发卡	fa qia	0.25
+呱呱	gu gu	0.20
+谁知道	shui zhi dao	0.15
+六安	liu an	0.35
+露出	lou chu	0.25
+六合	lu he	0.25
+所长	suo chang	0.35
+重用	chong yong	0.20
+调到	tiao dao	0.35
+上调	shang diao	0.25
+好似	hao shi	0.25
+吐血	tu xie	0.25
+密钥	mi yue	0.25
+出血	chu xie	0.20
+见长	jian zhang	0.35
+给与	ji yu	0.30
+褪色	tui shai	0.25
+谁让	shui rang	0.15
+薄膜	bao mo	0.30
+调配	diao pei	0.40
+便便	pian pian	0.20
+谁有	shui you	0.15
+怎么着	zen me zhe	0.25
+谁要	shui yao	0.15
+粘膜	zhan mo	0.25
+超薄	chao bo	0.25
+外传	wai chuan	0.25
+谁又	shui you	0.15
+谁懂啊	shui dong a	0.15
+又得	you de	0.25

@@ -1,0 +1,50 @@
+# 语言模型蒸馏与审计工具
+
+这一目录包含 `qwen-zh-hans.gram` 从生成词表载荷、全词表 PMI 蒸馏、同音陷阱清洗到对比调优和二进制编译的完整工具链。设计细节和历史实验对比见 [tools/docs/gram-distillation.md](../docs/gram-distillation.md)。
+
+## 文件分工
+
+| 文件 | 做什么用 |
+| --- | --- |
+| `build_payload_v2.py` | 从 16 个分库和 `tools/predict/` 导出词表 `lexicon.tsv` 与多语境前缀列表 `contexts.tsv` |
+| `gram_distill.cc` | C++17 + OpenMP 编写的 `libllama` 蒸馏程序，不走 HTTP，直接在全词表上扫描单 token 和双 token 搭配并输出 `stage1`、`stage2`、`bigram2`、`rear`、`unigrams` |
+| `build_gram.py` | 提供共享词典索引 `Lexicon`、同音疑点枚举，以及向本地 SQLite 批量写入句中对数概率 `phrase_lp` |
+| `assemble_qwen35_v2.py` | 把原始蒸馏结果组装成 `.gram`：负责分层配额、合入增量池、筛选 2 字非词搭配、恢复条件虚词桥接、清洗同音残片与句尾 `$` 陷阱 |
+| `contrastive.py` 与 `test_contrastive.py` | 在独立训练语料上回放真实错例，请教师模型在三种语境下判别优劣，达成多源共识后微调 `.gram` 权重，附带 8 项单元测试 |
+| `gram_builder.cc` 与 `darts.h` | `Rime::Grammar/1.0` 格式的独立编译、导出与单键查询工具，底层双数组 Trie 使用 BSD-3-Clause 协议的 `darts.h` |
+
+## 常用命令
+
+```bash
+# 1. 导出词表与上下文列表
+python3 tools/gram/build_payload_v2.py
+
+# 2. 编译并运行全词表 PMI 蒸馏，需要 Qwen3.5-35B-A3B-Base 模型和 llama.cpp 动态库
+g++ -O3 -std=c++17 -fopenmp -I/path/to/llama-inc tools/gram/gram_distill.cc \
+  -L/path/to/llama-lib -Wl,-rpath,/path/to/llama-lib -lllama -lggml -lggml-base -o gram_distill
+LD_LIBRARY_PATH=/path/to/llama-lib OMP_NUM_THREADS=8 \
+  ./gram_distill distill Qwen3.5-35B-A3B-Base.i1-Q6_K.gguf lexicon.tsv contexts.tsv out_v2 128 /path/to/llama-lib
+
+# 3. 读取本地缓存组装基础模型，大约 12 秒跑完
+python3 tools/gram/assemble_qwen35_v2.py --name base_cand \
+  --inc-dir tools/.cache/gram/qwen35_v24_inc --inc-cap 5 --inc-min-clp -4.8 --inc-min-pmi 3.8 \
+  --cap-char 64 --rear-traps tools/.cache/gram/contrastive_v23/rear_traps.json --rear-trap-margin 0.8 \
+  --enable-bigram2 --b2-min-plp -15.5 --b2-margin 0.0 --b2-hi 138000
+
+# 4. 跑独立语料对比审计、评测并安装到仓库根目录
+contrastive_dir=tools/.cache/gram/contrastive_v23
+base_gram=tools/.cache/gram/out/base_cand.gram
+python3 tools/gram/contrastive.py collect --corpus "$contrastive_dir/train_corpus.tsv" \
+  --gram "$base_gram" --output "$contrastive_dir/pairs_exact.json" --fuzzy nasal
+python3 tools/gram/contrastive.py score --pairs "$contrastive_dir/pairs_exact.json" \
+  --teacher Qwen3.8-27B --scores "$contrastive_dir/scores.sqlite3"
+python3 tools/gram/contrastive.py build --pairs "$contrastive_dir/pairs_exact.json" \
+  --scores "$contrastive_dir/scores.sqlite3" --gram "$base_gram" --min-sources 2 --name release_cand
+python3 tools/gram/assemble_qwen35_v2.py --name release_cand --eval
+python3 tools/gram/assemble_qwen35_v2.py --name release_cand --install
+```
+
+## 注意事项
+
+- 不要针对评测集或盲测集写任何硬编码白名单，所有错误分析和对比样本采集都只能在独立训练语料或词库结构上进行。
+- 开放候选蒸馏必须用预训练底座 `Qwen3.5-35B-A3B-Base`；经过对齐微调的 `Qwen3.8-27B` 续写分布过窄，只用来做闭集同音比较和判别。
