@@ -542,9 +542,10 @@ def score(args) -> None:
                         db.commit()
                         done.update(text for text, _, _, _ in rows)
             print(f"{endpoint[1]} / {label}: {len(texts & done):,}/{len(texts):,} scored", flush=True)
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "docs"))
-    import update_ledger
-    update_ledger.refresh_ledger(quiet=True)
+    if not args.skip_ledger:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "docs"))
+        import update_ledger
+        update_ledger.refresh_ledger(quiet=True)
 
 
 def gram_entries(path: Path) -> dict[str, int]:
@@ -777,6 +778,7 @@ def main() -> None:
     scoring.add_argument("--scores", type=Path, required=True)
     scoring.add_argument("--teacher", help="Configured vLLM model name (default: first configured model)")
     scoring.add_argument("--workers", type=positive_int, default=4)
+    scoring.add_argument("--skip-ledger", action="store_true", help="Leave the repository resource ledger untouched")
     scoring.set_defaults(run=score)
 
     compiling = commands.add_parser("build")

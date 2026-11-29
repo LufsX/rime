@@ -15,6 +15,7 @@ Key improvements over the earlier HTTP n_probs=120 payload:
 """
 from __future__ import annotations
 
+import argparse
 import collections
 from pathlib import Path
 import sys
@@ -27,7 +28,18 @@ OUT_DIR = bg.CACHE_DIR / "qwen35_v2"
 
 
 def main() -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    parser.add_argument(
+        "--expanded", action="store_true",
+        help="Include broader mode 0 dictionary coverage and paired spoken/written modes 3 and 4",
+    )
+    parser.add_argument("--retain-lexicon", type=Path, action="append", default=[],
+                        help="Retain entries from a previous payload that still occur in the current dictionary")
+    parser.add_argument("--retain-contexts", type=Path, action="append", default=[],
+                        help="Retain mode 0 and 1 rows from a previous context payload")
+    args = parser.parse_args()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
     lex = bg.Lexicon()
 
     tech_set: set[str] = set()
@@ -50,8 +62,14 @@ def main() -> None:
                     tok = tok.strip()
                     if 1 <= len(tok) <= 4 and bg.HAN_RE.fullmatch(tok):
                         target_words.add(tok)
+    for path in args.retain_lexicon:
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                word = line.split("\t", 1)[0]
+                if 1 <= len(word) <= 4 and word in lex.all_words:
+                    target_words.add(word)
 
-    lex_path = OUT_DIR / "lexicon.tsv"
+    lex_path = args.out_dir / "lexicon.tsv"
     with lex_path.open("w", encoding="utf-8") as f:
         for w in sorted(target_words):
             wt = lex.all_words.get(w, 1)
@@ -128,18 +146,41 @@ def main() -> None:
     ))
     comma_ctxs = [k for k in comma_ctxs if 1 <= len(k) <= 3 and bg.HAN_RE.fullmatch(k)]
 
-    ctx_path = OUT_DIR / "contexts.tsv"
+    modes = [(0, frag_ctxs), (1, tech_ctxs), (2, comma_ctxs)]
+    if args.expanded:
+        for tier in ("base_core", "ext_common", "ext_idiom", "ext_place", "ext_person",
+                     "domain_finance", "domain_medical"):
+            frag_ctxs.extend(word for word in lex.ranked(tier) if lex.all_words[word] >= 10_000)
+        register_ctxs = list(dict.fromkeys(
+            top_chars + lex.ranked("base_core", 16000, max_len=3)
+            + lex.ranked("ext_common", 4000, max_len=3)
+            + lex.ranked("domain_finance", 1200, max_len=3)
+            + lex.ranked("domain_medical", 1200, max_len=3)
+        ))
+        modes = [(0, frag_ctxs), (1, tech_ctxs), (3, register_ctxs), (4, register_ctxs)]
+    for path in args.retain_contexts:
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                mode, word, _, _ = line.rstrip("\n").split("\t")
+                if mode == "0":
+                    frag_ctxs.append(word)
+                elif mode == "1":
+                    tech_ctxs.append(word)
+    ctx_path = args.out_dir / "contexts.tsv"
     counts = collections.Counter()
     with ctx_path.open("w", encoding="utf-8") as f:
-        for mid, arr in ((0, frag_ctxs), (1, tech_ctxs), (2, comma_ctxs)):
-            for k in arr:
+        for mid, arr in modes:
+            for k in dict.fromkeys(arr):
+                if not 1 <= len(k) <= 4 or not bg.HAN_RE.fullmatch(k):
+                    continue
                 is_dom = 1 if (mid == 1 or k in tech_set) else 0
                 f.write(f"{mid}\t{k}\t{len(k)}\t{is_dom}\n")
                 counts[mid] += 1
 
     print(
         f"[payload_v2] lexicon={len(target_words):,} | contexts={sum(counts.values()):,} "
-        f"(frag={counts[0]:,}, tech={counts[1]:,}, comma={counts[2]:,}, func3={len(func_3char):,})",
+        f"(frag={counts[0]:,}, tech={counts[1]:,}, comma={counts[2]:,}, "
+        f"spoken={counts[3]:,}, written={counts[4]:,}, func3={len(func_3char):,})",
         flush=True,
     )
 

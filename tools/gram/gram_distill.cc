@@ -14,6 +14,7 @@
 #include "ggml-backend.h"
 
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -184,16 +185,17 @@ static int cmd_distill(int argc, char** argv) {
     }
     llama_batch batch = llama_batch_init(N_BATCH, 0, 1);
 
-    // 3 natural modes
-    const std::string PREFIX_STR[3] = {
+    const std::array<std::string, 5> prefixes = {
         "常见中文语句片段：",
         "计算机科学与人工智能技术讨论：",
-        "，"
+        "，",
+        "话说回来，",
+        "调查结果表明，",
     };
-    std::vector<llama_token> prefix_toks[3];
-    for (int m = 0; m < 3; ++m) {
-        prefix_toks[m] = tokenize_str(vocab, PREFIX_STR[m]);
-        std::fprintf(stderr, "[prefix] mode=%d len=%zu str=%s\n", m, prefix_toks[m].size(), PREFIX_STR[m].c_str());
+    std::array<std::vector<llama_token>, prefixes.size()> prefix_toks;
+    for (size_t mode = 0; mode < prefixes.size(); ++mode) {
+        prefix_toks[mode] = tokenize_str(vocab, prefixes[mode]);
+        std::fprintf(stderr, "[prefix] mode=%zu len=%zu str=%s\n", mode, prefix_toks[mode].size(), prefixes[mode].c_str());
     }
 
     // TRUE EOS tokens ONLY (NO comma "，"!)
@@ -257,6 +259,7 @@ static int cmd_distill(int argc, char** argv) {
 
     // Load contexts.tsv
     std::vector<CtxItem> contexts;
+    std::array<bool, prefixes.size()> active_modes = {true, true, true};
     {
         std::ifstream fin(ctx_path);
         if (!fin) { std::fprintf(stderr, "FATAL: cannot open %s\n", ctx_path.c_str()); return 1; }
@@ -266,12 +269,13 @@ static int cmd_distill(int argc, char** argv) {
             std::istringstream iss(line);
             CtxItem ci;
             if (!(iss >> ci.mode >> ci.word >> ci.clen >> ci.is_dom)) continue;
-            if (ci.mode < 0 || ci.mode > 2) continue;
+            if (ci.mode < 0 || (size_t)ci.mode >= prefixes.size()) continue;
             auto wt = tokenize_str(vocab, ci.word);
             if (wt.empty()) continue;
             ci.toks.reserve(prefix_toks[ci.mode].size() + wt.size());
             ci.toks.insert(ci.toks.end(), prefix_toks[ci.mode].begin(), prefix_toks[ci.mode].end());
             ci.toks.insert(ci.toks.end(), wt.begin(), wt.end());
+            active_modes[ci.mode] = true;
             contexts.push_back(std::move(ci));
         }
     }
@@ -280,12 +284,13 @@ static int cmd_distill(int argc, char** argv) {
     // =========================================================================
     // STAGE 0: Exact 1-token (full vocab) and 2-token unigram baselines
     // =========================================================================
-    std::vector<float> root_lp[3];
-    std::vector<float> v1_blp[3];
-    std::vector<float> v2_blp[3];
+    std::array<std::vector<float>, prefixes.size()> root_lp;
+    std::array<std::vector<float>, prefixes.size()> v1_blp;
+    std::array<std::vector<float>, prefixes.size()> v2_blp;
     std::ofstream fout_uni(out_dir + "/unigrams.tsv");
 
-    for (int m = 0; m < 3; ++m) {
+    for (size_t m = 0; m < prefixes.size(); ++m) {
+        if (!active_modes[m]) continue;
         auto t0 = std::chrono::steady_clock::now();
         std::vector<const std::vector<llama_token>*> one = {&prefix_toks[m]};
         std::vector<int32_t> last_idx;
@@ -336,7 +341,7 @@ static int cmd_distill(int argc, char** argv) {
             fout_uni << m << '\t' << v2_words[j].word << '\t' << std::fixed << std::setprecision(4) << v2_blp[m][j] << '\n';
         }
         double dt = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
-        std::fprintf(stderr, "[stage0] mode=%d exact unigrams done (v1=%zu, v2=%zu) in %.1fs\n", m, v1_words.size(), v2_words.size(), dt);
+        std::fprintf(stderr, "[stage0] mode=%zu exact unigrams done (v1=%zu, v2=%zu) in %.1fs\n", m, v1_words.size(), v2_words.size(), dt);
     }
     fout_uni.close();
 
@@ -395,6 +400,7 @@ static int cmd_distill(int argc, char** argv) {
         const int top_k_v1 = 120;
         const int top_k_b2 = 40;
         const int top_k_t1 = (cur_m == 1) ? 8 : 6;
+        const bool scan_bigrams = cur_m == 0 || cur_m >= 3;
         const auto& cur_v1_blp = v1_blp[cur_m];
         const auto& cur_root_lp = root_lp[cur_m];
 
@@ -415,10 +421,10 @@ static int cmd_distill(int argc, char** argv) {
             auto& hits = batch_hits[r];
             auto& b2_hits = batch_b2[r];
             hits.reserve(256);
-            if (cur_m == 0 && ci.clen == 1) b2_hits.reserve(64);
+            if (scan_bigrams && ci.clen == 1) b2_hits.reserve(64);
             for (size_t j = 0; j < v1_words.size(); ++j) {
                 int tot = ci.clen + v1_words[j].clen;
-                if (tot == 2 && cur_m == 0) {
+                if (tot == 2 && scan_bigrams) {
                     if (v1_words[j].word == ci.word) continue;
                     float clp = lg[v1_words[j].toks[0]] - lse;
                     if (clp < -6.0f) continue;

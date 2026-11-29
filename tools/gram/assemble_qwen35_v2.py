@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import collections
 import itertools
+import json
 import math
 from pathlib import Path
 import shutil
@@ -37,6 +38,24 @@ def pmi_to_oct(clp: float, pmi: float, boost: float = 0.0) -> int:
 
 def rear_to_oct(eos_lp: float) -> int:
     return max(196_000, min(232_000, round((20.0 + (eos_lp + 2.6) * 1.45) * 10_000.0)))
+
+
+def register_agreement(path: Path, minimums: tuple[float, ...]):
+    spoken: dict[tuple[str, ...], tuple[float, ...]] = {}
+    with path.open(encoding="utf-8") as source:
+        for line in source:
+            if not line.startswith(("3\t", "4\t")):
+                continue
+            columns = line.rstrip("\n").split("\t")
+            split = len(columns) - len(minimums)
+            scores = tuple(map(float, columns[split:]))
+            if any(score < minimum for score, minimum in zip(scores, minimums)):
+                continue
+            key = tuple(columns[1:split])
+            if columns[0] == "3":
+                spoken[key] = scores
+            elif key in spoken:
+                yield key, tuple(map(min, zip(spoken.pop(key), scores)))
 
 
 def build_v2_gram(
@@ -73,7 +92,13 @@ def build_v2_gram(
     b2_min_plp: float = -15.5,
     b2_margin: float = 0.0,
     b2_hi: int = 138_000,
+    b2_boundary_min_contexts: int = 0,
+    use_register_agreement: bool = False,
+    b2_review_export: Path | None = None,
+    b2_review_scores: Path | None = None,
 ) -> dict[str, int]:
+    if b2_boundary_min_contexts < 0 or (b2_boundary_min_contexts and not enable_bigram2):
+        raise ValueError("Boundary support must be nonnegative and requires bigram2")
     con27 = sqlite3.connect(str(bg.DB_PATH))
     plp = {w: float(lp) for w, lp in con27.execute("SELECT phrase, lp FROM phrase_lp")}
     pairs27 = list(con27.execute("SELECT a, b, clp, ulp FROM pairs"))
@@ -173,6 +198,8 @@ def build_v2_gram(
     inc_col: dict[str, int] = {}
     raw_rear: dict[str, int] = {}
     protected_tech: set[str] = set()
+    b2_contexts: dict[str, set[str]] = collections.defaultdict(set)
+    register_boundaries: dict[str, set[str]] = collections.defaultdict(set)
 
     # 1. TRUE EOS rear $ (no comma in eos_toks; symmetric 2-char homophone guard prevents
     #    subordinate non-modal homophones like 不熟$/超时$/亮点$/出戏$ from hijacking higher-freq
@@ -194,6 +221,14 @@ def build_v2_gram(
                     rv = rear_to_oct(eos)
                     if rv > cand_rear.get(k, 0):
                         cand_rear[k] = rv
+
+    register_rear: set[str] = set()
+    if use_register_agreement:
+        for (k,), (eos,) in register_agreement(v2_dir / "rear.tsv", (-2.65,)):
+            if k not in cand_rear and k in core_ctx and lex.all_words.get(k, 0) >= 12_000:
+                if len(k) != 2 or k not in lex.dom_word2:
+                    cand_rear[k] = rear_to_oct(eos)
+                    register_rear.add(k + "$")
 
     for k, rv in cand_rear.items():
         if len(k) == 2 and k[-1] not in MODAL_END:
@@ -233,7 +268,7 @@ def build_v2_gram(
             for line in f:
                 m_s, k, w2, clp_s, pmi_s = line.rstrip("\n").split("\t")
                 m = int(m_s)
-                if m == 1 and k not in tech_exact:
+                if m >= 3 or (m == 1 and k not in tech_exact):
                     continue
                 clp, pmi = float(clp_s), float(pmi_s)
                 is_rare_hom = len(k) == 2 and k in lex.dom_word2 and k not in tech_exact
@@ -280,6 +315,18 @@ def build_v2_gram(
                 col = k + w2
                 if not (3 <= len(col) <= max_len) or lex.is_broken_3char_prefix(col):
                     continue
+                if (
+                    b2_boundary_min_contexts
+                    and m == 0
+                    and len(k) >= 2
+                    and len(w2) == 1
+                    and clp >= b2_min_clp
+                    and pmi >= b2_min_pmi
+                    and lex.all_words.get(k, 0) >= tail_min_wt
+                    and w2 in lex.char_wt
+                    and col not in lex.all_words
+                ):
+                    b2_contexts[k[-1] + w2].add(col)
                 if per_ctx[(m, k)] >= cap:
                     continue
                 per_ctx[(m, k)] += 1
@@ -302,7 +349,7 @@ def build_v2_gram(
             for line in f:
                 m_s, k, w2, clp_s, pmi_s = line.rstrip("\n").split("\t")
                 m = int(m_s)
-                if m == 1 and k not in tech_exact:
+                if m >= 3 or (m == 1 and k not in tech_exact):
                     continue
                 clp, pmi = float(clp_s), float(pmi_s)
                 is_rare_hom = len(k) == 2 and k in lex.dom_word2 and k not in tech_exact
@@ -358,6 +405,29 @@ def build_v2_gram(
     # 5. Quantile rescale using primary pool [p01..p99.5] -> [col_lo..col_hi] (incremental pool mapped on the same scale so it never skews main quantiles)
     cvals = sorted(raw_col.values())
     c_lo, c_hi = cvals[int(len(cvals) * 0.01)], cvals[int(len(cvals) * 0.995)]
+    register_col: set[str] = set()
+    if use_register_agreement:
+        register_cap = round(c_lo + 0.65 * (c_hi - c_lo))
+        for stage, thresholds in (("stage1", (-5.0, 3.2)), ("stage2", (-5.4, 3.5))):
+            for (left, right), (clp, pmi) in register_agreement(v2_dir / f"{stage}.tsv", thresholds):
+                col = left + right
+                if (
+                    not 3 <= len(col) <= max_len
+                    or lex.all_words.get(left, 0) < tail_min_wt
+                    or lex.all_words.get(right, 0) < tail_min_wt
+                    or lex.is_broken_3char_prefix(col)
+                ):
+                    continue
+                if col not in lex.all_words:
+                    register_boundaries[left[-1] + right[0]].add(col)
+                    if col not in plp or plp[col] < -16.5:
+                        continue
+                if col in raw_col or (col in inc_col and col not in register_col):
+                    continue
+                register_col.add(col)
+                score = min(register_cap, pmi_to_oct(clp, pmi))
+                inc_col[col] = max(inc_col.get(col, 0), score)
+
     out: dict[str, int] = {}
     for k, v in raw_col.items():
         t = max(0.0, min(1.0, (v - c_lo) / max(c_hi - c_lo, 1)))
@@ -372,7 +442,7 @@ def build_v2_gram(
             out[k] = gv
 
     if raw_rear:
-        rvals = sorted(raw_rear.values())
+        rvals = sorted(value for key, value in raw_rear.items() if key not in register_rear) or sorted(raw_rear.values())
         r_lo, r_hi = rvals[int(len(rvals) * 0.02)], rvals[int(len(rvals) * 0.99)]
         for k, v in raw_rear.items():
             t = max(0.0, min(1.0, (v - r_lo) / max(r_hi - r_lo, 1)))
@@ -617,6 +687,7 @@ def build_v2_gram(
 
     # 9. Optional selective 2-char non-dictionary collocations from Qwen3.5-35B-A3B-Base bigram2.tsv
     c_b2 = 0
+    c_b2_boundary = 0
     if enable_bigram2:
         by_exact2_b2: dict[str, list[tuple[int, str]]] = collections.defaultdict(list)
         by_fuzzy2_b2: dict[str, list[tuple[int, str]]] = collections.defaultdict(list)
@@ -636,52 +707,89 @@ def build_v2_gram(
             if 3 <= len(w) <= 4 and wt >= 5000 and w[:2] not in lex.all_words
         }
         b2_scores: dict[str, float] = {}
-        for d in v2_dirs:
-            b2_path = d / "bigram2.tsv"
-            if not b2_path.is_file():
+        b2_boundary_scores: dict[str, float] = {}
+        review: dict[str, list[str]] = {}
+        register_plp = plp
+        if b2_review_scores is not None:
+            register_plp = plp | json.loads(b2_review_scores.read_text(encoding="utf-8"))
+        supported_boundaries = {
+            ab for ab, contexts in b2_contexts.items()
+            if sum(col in out and col not in purged for col in contexts) >= b2_boundary_min_contexts
+        }
+        register_supported = {
+            ab for ab, contexts in register_boundaries.items()
+            if sum(col in out and col not in purged for col in contexts) >= 2
+        }
+
+        def bigram_observations():
+            for directory in v2_dirs:
+                path = directory / "bigram2.tsv"
+                if not path.is_file():
+                    continue
+                with path.open(encoding="utf-8") as source:
+                    for line in source:
+                        mode, left, right, clp, pmi = line.rstrip("\n").split("\t")
+                        if mode == "0":
+                            cond, lift = float(clp), float(pmi)
+                            yield left, right, cond, lift, False
+                            if left + right in register_supported and cond >= -6.0 and lift >= 2.2:
+                                yield left, right, cond, lift, True
+            if use_register_agreement:
+                for (left, right), (clp, pmi) in register_agreement(v2_dir / "bigram2.tsv", (-6.0, 2.2)):
+                    if left + right in register_supported:
+                        yield left, right, clp, pmi, True
+
+        for a, b, clp, pmi, register_hit in bigram_observations():
+            if len(a) != 1 or len(b) != 1:
                 continue
-            with b2_path.open("r", encoding="utf-8") as f:
-                for line in f:
-                    m_s, a, b, clp_s, pmi_s = line.rstrip("\n").split("\t")
-                    if m_s != "0" or len(a) != 1 or len(b) != 1:
-                        continue
-                    clp, pmi = float(clp_s), float(pmi_s)
-                    ab = a + b
-                    if clp < b2_min_clp or pmi < b2_min_pmi or ab in lex.all_words or ab in out or ab in prefix2_broken:
-                        continue
-                    if ab not in plp or plp[ab] < b2_min_plp:
-                        continue
-                    ab_lp = plp[ab]
-                    comps: set[str] = set()
-                    for pa in lex.char_pys.get(a, ()):
-                        for pb in lex.char_pys.get(b, ()):
-                            py2 = f"{pa} {pb}"
-                            fpy2 = bg.fuzzy_py(py2)
-                            for _, dw in by_exact2_b2.get(py2, ())[:3]:
-                                comps.add(dw)
-                            for _, fw in by_fuzzy2_b2.get(fpy2, ())[:2]:
-                                comps.add(fw)
-                        da = top_char_by_py.get(pa)
-                        if da and da != a:
-                            comps.add(da + b)
-                    for pb in lex.char_pys.get(b, ()):
-                        db = top_char_by_py.get(pb)
-                        if db and db != b:
-                            comps.add(a + db)
-                    comps.discard(ab)
-                    blocked = False
-                    for cw in comps:
-                        if cw in plp and plp[cw] + b2_margin > ab_lp:
-                            blocked = True
-                            break
-                        if cw in lex.all_words and lex.all_words[cw] >= 30_000 and cw not in plp:
-                            blocked = True
-                            break
-                    if blocked:
-                        continue
-                    sc = pmi + 0.5 * (clp + 4.0)
-                    if sc > b2_scores.get(ab, -99.0):
-                        b2_scores[ab] = sc
+            ab = a + b
+            if ab in lex.all_words or ab in out or ab in prefix2_broken:
+                continue
+            passes_b2 = not register_hit and clp >= b2_min_clp and pmi >= b2_min_pmi
+            if not passes_b2 and not register_hit and (
+                ab not in supported_boundaries or a not in lex.char_wt or clp < -6.0 or pmi < 2.2
+            ):
+                continue
+            phrase_scores = register_plp if register_hit else plp
+            export_hit = register_hit and b2_review_export is not None
+            if not export_hit and phrase_scores.get(ab, -math.inf) < b2_min_plp:
+                continue
+            comps: set[str] = set()
+            for pa in lex.char_pys.get(a, ()):
+                for pb in lex.char_pys.get(b, ()):
+                    py2 = f"{pa} {pb}"
+                    fpy2 = bg.fuzzy_py(py2)
+                    for _, dw in by_exact2_b2.get(py2, ())[:3]:
+                        comps.add(dw)
+                    for _, fw in by_fuzzy2_b2.get(fpy2, ())[:2]:
+                        comps.add(fw)
+                da = top_char_by_py.get(pa)
+                if da and da != a:
+                    comps.add(da + b)
+            for pb in lex.char_pys.get(b, ()):
+                db = top_char_by_py.get(pb)
+                if db and db != b:
+                    comps.add(a + db)
+            comps.discard(ab)
+            if export_hit:
+                review[ab] = sorted(comps)
+            ab_lp = phrase_scores.get(ab, -math.inf)
+            if ab_lp < b2_min_plp:
+                continue
+            blocked = False
+            for cw in comps:
+                if cw in phrase_scores and phrase_scores[cw] + b2_margin > ab_lp:
+                    blocked = True
+                    break
+                if cw in lex.all_words and lex.all_words[cw] >= 30_000 and cw not in phrase_scores:
+                    blocked = True
+                    break
+            if blocked:
+                continue
+            sc = pmi + 0.5 * (clp + 4.0)
+            scores = b2_scores if passes_b2 else b2_boundary_scores
+            if sc > scores.get(ab, -99.0):
+                scores[ab] = sc
         if b2_scores:
             vals = sorted(b2_scores.values())
             v_lo = vals[0]
@@ -690,12 +798,23 @@ def build_v2_gram(
                 t = max(0.0, min(1.0, (sc - v_lo) / max(v_hi - v_lo, 1e-6)))
                 out[ab] = round(col_lo + t * (b2_hi - col_lo))
                 c_b2 += 1
+            for ab, sc in b2_boundary_scores.items():
+                if ab not in b2_scores:
+                    t = max(0.0, min(0.5, (sc - v_lo) / max(v_hi - v_lo, 1e-6)))
+                    out[ab] = round(col_lo + t * (b2_hi - col_lo))
+                    c_b2_boundary += 1
+        if b2_review_export is not None:
+            b2_review_export.write_text(json.dumps(review, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+            print(f"[v2-final] bigram2_review_pairs={len(review):,}", flush=True)
 
     print(
         f"[v2-final] keys={len(out):,} rear={sum(1 for k in out if k.endswith('$')):,} "
         f"inc_added={c_inc_added:,} protected_tech={len(protected_tech):,} purged={len(purged):,} "
         f"(de={c_de:,} swap={c_sw:,} bridge={c_br:,} frag={c_fr:,} len5={c_5c:,} rear={c_rear:,}) "
-        f"rescued={len(rescued):,} dom_added={c_dom:,} hom_bridge={c_hbr:,} bigram2={c_b2:,}",
+        f"rescued={len(rescued):,} dom_added={c_dom:,} hom_bridge={c_hbr:,} "
+        f"bigram2={c_b2:,} bigram2_boundary={c_b2_boundary:,} "
+        f"register_col={sum(key in out for key in register_col):,} "
+        f"register_rear={sum(key in out for key in register_rear):,}",
         flush=True,
     )
     return out
@@ -736,11 +855,22 @@ def main() -> None:
     p.add_argument("--b2-min-plp", type=float, default=-15.5)
     p.add_argument("--b2-margin", type=float, default=0.0)
     p.add_argument("--b2-hi", type=int, default=138_000)
+    p.add_argument(
+        "--b2-boundary-min-contexts", type=int, default=0,
+        help="Minimum distinct audited stage1 left contexts to admit a weaker bigram2 hit (0 disables expansion)",
+    )
+    p.add_argument("--register-agreement", action="store_true", help="Use jointly supported spoken and written hits from --v2-dir")
+    p.add_argument("--b2-review-export", type=Path, help="Export supported new bigrams and their homophone alternatives")
+    p.add_argument("--b2-review-scores", type=Path, help="Read closed-set phrase log probabilities for those bigrams")
     action = p.add_mutually_exclusive_group()
     action.add_argument("--eval", action="store_true", help="Evaluate the existing compiled gram")
     action.add_argument("--install", action="store_true", help="Install the existing compiled gram")
     p.add_argument("--compare-gram", type=Path, help="Baseline for --eval (default: released gram)")
     args = p.parse_args()
+    if args.b2_boundary_min_contexts < 0 or (args.b2_boundary_min_contexts and not args.enable_bigram2):
+        p.error("--b2-boundary-min-contexts must be nonnegative and requires --enable-bigram2 when positive")
+    if (args.b2_review_export or args.b2_review_scores) and not (args.enable_bigram2 and args.register_agreement):
+        p.error("bigram2 review requires --enable-bigram2 and --register-agreement")
 
     released = bg.ROOT / "qwen-zh-hans.gram"
     candidate = bg.OUT_DIR / f"{args.name}.gram"
@@ -808,7 +938,11 @@ def main() -> None:
         b2_min_clp=args.b2_min_clp,
         b2_min_plp=args.b2_min_plp,
         b2_margin=args.b2_margin,
+        b2_boundary_min_contexts=args.b2_boundary_min_contexts,
         b2_hi=args.b2_hi,
+        use_register_agreement=args.register_agreement,
+        b2_review_export=args.b2_review_export,
+        b2_review_scores=args.b2_review_scores,
     )
     gdb = bg.compile_gram(args.name, out)
     print(f"[v2-final] compiled {gdb} ({gdb.stat().st_size / (1024*1024):.2f} MiB)", flush=True)
