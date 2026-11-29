@@ -1,14 +1,32 @@
-
-*.custom.yaml
+# 通用
 .DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+
+# Rime 用户覆写与个人配置
+*.custom.yaml
+
+# Rime 部署产物与用户数据
+cache*
 /*.userdb/
 /build/
-/rime.wiki/
-/sync/
+/dist/
+/installation.yaml
+/user.yaml
+/sync
 /temp/
 /test/
-__pycache__
-cache*
-installation.yaml
-sync
-user.yaml
+/rime.wiki/
+
+# 环境变量
+.env
+tools/.env
+
+# 工具链缓存与实验代码
+tools/.cache/
+tools/experiments/
+tools/gram/gram_builder
+
+# Agent
+AGENTS.md
