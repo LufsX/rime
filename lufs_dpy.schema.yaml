@@ -21,11 +21,19 @@ switches:
   - name: emoji_suggestion
     # reset: 1 # 默认状态: 0 关闭 1 开启
     states: [🈚️️, 🈶️]
+  - name: prediction
+    # reset: 0 # 默认状态: 0 关闭 1 开启
+    states: [无联想, 联想]
+  - name: auto_space
+    # reset: 0 # 默认状态: 0 关闭 1 开启
+    states: [无空格, 混输空格]
 
 engine:
   processors:
+    - predictor
     - recognizer
     - lua_processor@*select_character # lua 选词扩展
+    - lua_processor@*auto_space_processor # 中英混输回车上屏补空格与换行重置
     - key_binder
     - speller
     - selector
@@ -38,6 +46,7 @@ engine:
     - punct_segmentor
     - fallback_segmentor
   translators:
+    - predict_translator
     - punct_translator
     - lua_translator@*date_translator # 动态日期时间输入
     - lua_translator@*unicode_input # Unicode 输入支持
@@ -47,6 +56,7 @@ engine:
     - simplifier@emoji_suggestion
     - simplifier@traditionalize # 简繁转化
     - uniquifier # 去重
+    - lua_filter@*auto_space # 中英混输自动补空格
     # - lua_filter@*candidate_sorting.long_phrase_first # 最长词组和单字在先
     # - lua_filter@*candidate_sorting.single_char_first # 单字优先
     # - lua_filter@*candidate_sorting.single_char_only # 只显示单字
@@ -60,6 +70,11 @@ emoji_suggestion:
   opencc_config: emoji.json
   option_name: emoji_suggestion
   tips: false
+
+predictor:
+  db: predict.db
+  max_candidates: 4
+  max_iterations: 1
 
 speller:
   alphabet: zyxwvutsrqponmlkjihgfedcba/
@@ -90,10 +105,10 @@ speller:
     # - derive/^fu$/hu/ # hu -> fu
 
     # 韵母部分
-    - derive/([^iu])([a])n$/$1$2ng/ # ang -> an
-    - derive/([^iu])([a])ng$/$1$2n/ # an -> ang
-    - derive/([e])n$/$1ng/ # eng -> en
-    - derive/([e])ng$/$1n/ # en -> eng
+    # - derive/([^iu])([a])n$/$1$2ng/ # ang -> an
+    # - derive/([^iu])([a])ng$/$1$2n/ # an -> ang
+    # - derive/([e])n$/$1ng/ # eng -> en
+    # - derive/([e])ng$/$1n/ # en -> eng
     # - derive/([i])n$/$1ng/ # ing -> in
     # - derive/([i])ng$/$1n/ # in -> ing
     # - derive/([i])an$/$1ang/ # iang -> ian
@@ -152,7 +167,13 @@ translator:
   prism: lufs_dpy
 
 grammar:
-  language: qwen14b-zh-hans
+  language: qwen-zh-hans
+  collocation_max_length: 4
+  collocation_min_length: 2
+  collocation_penalty: -15
+  non_collocation_penalty: -6
+  weak_collocation_penalty: -24
+  rear_penalty: -19
 
 punctuator:
   import_preset: lufs_symbols
