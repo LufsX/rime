@@ -5,6 +5,7 @@
 //   CTX  <k>  <ctx_code>  <ctx_text>  <code> -> CTX\t<us>\t<ctx_ok>\t<c1|c2|...|cK>
 //   OPT  <option_name>  <0|1>                -> OPT\t<option_name>\t<0|1>
 //   PRED <k>  <ctx_code>  <ctx_text>         -> PRED\t<ctx_ok>\t<c1|c2|...|cK>
+//   KEYS <keys>                              -> KEYS\t<commit_text>
 //   CONTROLS                                 -> CONTROLS\t<pass_count>/6\t<detail>
 //
 // Compile on macOS with Squirrel installed:
@@ -188,6 +189,34 @@ int main(int argc, char **argv) {
             print_top_k(api, session, k);
             putchar('\n');
             api->set_option(session, "prediction", False);
+        } else if (strcmp(f[0], "KEYS") == 0 && nf >= 2) {
+            api->clear_composition(session);
+            char out[8192];
+            size_t olen = 0;
+            out[0] = '\0';
+            for (const char *q = f[1]; *q; ++q) {
+                unsigned char ch = (unsigned char)*q;
+                int keycode = (int)ch;
+                int mask = 0;
+                if (ch >= 'A' && ch <= 'Z') {
+                    keycode = (int)ch;
+                }
+                api->process_key(session, keycode, mask);
+                RimeCommit commit;
+                memset(&commit, 0, sizeof(commit));
+                if (api->get_commit(session, &commit)) {
+                    if (commit.text) {
+                        size_t l = strlen(commit.text);
+                        if (olen + l < sizeof(out) - 1) {
+                            memcpy(out + olen, commit.text, l);
+                            olen += l;
+                            out[olen] = '\0';
+                        }
+                    }
+                    api->free_commit(&commit);
+                }
+            }
+            printf("KEYS\t%s\n", out);
         } else if (strcmp(f[0], "CONTROLS") == 0) {
             run_controls(api, session);
         }

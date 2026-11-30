@@ -10,7 +10,7 @@
 | `tools/freq/` | 三语境词频打分、多音字与多音词分权、同音微调与离线权重回写 | [freq/README.md](freq/README.md) |
 | `tools/gram/` | `qwen-zh-hans.gram` 全词表 PMI 蒸馏、同音与对比审计、二进制编译 | [gram/README.md](gram/README.md) |
 | `tools/predict/` | `predict.db` 联想候选生成、结构助词门控、编译与逐字节往返校验 | [predict/README.md](predict/README.md) |
-| `tools/bench/` | 调用本机 `librime` 跑 15 个维度共 435 项端到端回归测试 | [bench/README.md](bench/README.md) |
+| `tools/bench/` | 调用本机 `librime` 跑 18 个整句场景与 7 类专项共 491 项端到端回归测试 | [bench/README.md](bench/README.md) |
 | `tools/docs/` | 设计原理、实验复盘、评测结果，以及总账渲染脚本 `update_ledger.py` 与 Markdown 模板目录 `templates/` | 见下方文档列表 |
 | `tools/recipes/` | 东风破 plum 安装配方，包含 `install`、`update` 和 `enable_ascii` | — |
 | `tools/patch/` | 开启西文输入的静态补丁示例 `enable_ascii.yaml` | — |
@@ -37,7 +37,7 @@ python3 tools/predict/validate.py
 
 # 跑单测、快速基准回归与刷新模型算力总账
 python3 -m unittest tools/gram/test_contrastive.py
-python3 tools/bench/run_bench.py --fast
+python3 tools/bench/run_bench.py
 python3 tools/docs/update_ledger.py
 
 # 一键生成可发布的压缩包，默认输出到 dist/Rime-日期-时间.zip

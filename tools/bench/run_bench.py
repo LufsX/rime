@@ -3,14 +3,15 @@
 
 Covers:
   - Sentence/phrase categories (daily chat, homophones, fuzzy stress,
-    polyphones, modern life, CS/AI tech, finance/law, medical, idioms/typos, poetry/culture, long sentences)
+    polyphones, modern life, CS/AI tech, finance/law, medical, idioms/typos,
+    poetry/culture, long sentences, plus multi-genre article passages)
   - Jianpin / retroflex-jianpin abbreviation (30 cases, Top-1 & Top-4 first-page recall)
   - Multi-turn contextual collocation (25 cases, real commit + follow-up decode)
   - Official librime-predict smoke (10 cases) & 6-point interactive controls regression
   - Lua (date/time/datetime/timestamp), Unicode (U4e2d), symbols (/xl), Emoji OpenCC, Traditionalization (s2t)
-  - All 5 schemas (lufs_pinyin, lufs_flypy, lufs_mspy, lufs_dpy, lufs_pyjj) + Fuzzy Pinyin mode
-  - Metrics: Sentence Top-1 Exact, Top-4 First-Page Recall (page_size=4), Character Accuracy (1 - CER),
-    Mean & P95 decode latency (ms), plus optional A/B comparison (--compare-gram) and Markdown/JSON export.
+  - Defaults to lufs_pinyin only; --all-schemas runs all five schemas + Fuzzy Pinyin mode
+  - Metrics: Sentence Top-1 Exact, Character Accuracy (1 - CER), dictionary word-hit rate,
+    1-edit miss count, Mean & P95 decode latency (ms), optional A/B comparison (--compare-gram) and JSON export.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ import argparse
 import collections
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -256,6 +258,47 @@ def run_probe_session(probe_bin: Path, ud: Path, schema_id: str, commands: list[
     return [line.split("\t") for line in res.stdout.splitlines()]
 
 
+_WORD_SET = None
+_SEG_CACHE: dict[str, list[str]] = {}
+
+
+def load_word_set() -> set[str]:
+    """Union of every multi-character word in dicts/, used for word-level scoring."""
+    global _WORD_SET
+    if _WORD_SET is None:
+        words: set[str] = set()
+        for p in sorted((ROOT / "dicts").glob("*.dict.yaml")):
+            _, entries = util.read_dict(str(p))
+            for w, _py, _wt in entries:
+                if len(w) >= 2:
+                    words.add(w)
+        _WORD_SET = words
+    return _WORD_SET
+
+
+def segment_words(text: str) -> list[str]:
+    """Greedy longest-match segmentation against the dictionary; returns multi-char words only."""
+    if text in _SEG_CACHE:
+        return _SEG_CACHE[text]
+    words = load_word_set()
+    max_len = min(8, max((len(w) for w in words), default=2))
+    out: list[str] = []
+    i = 0
+    while i < len(text):
+        take = 0
+        for length in range(min(max_len, len(text) - i), 1, -1):
+            if text[i:i + length] in words:
+                take = length
+                break
+        if take:
+            out.append(text[i:i + take])
+            i += take
+        else:
+            i += 1
+    _SEG_CACHE[text] = out
+    return out
+
+
 def eval_sentences(
     probe_bin: Path,
     ud: Path,
@@ -269,9 +312,11 @@ def eval_sentences(
     assert len(rows) == len(cases)
 
     by_cat: dict[str, dict] = collections.defaultdict(lambda: {
-        "n": 0, "top1": 0, "top4": 0, "chars": 0, "edits": 0, "lat_us": [], "misses": [],
+        "n": 0, "top1": 0, "chars": 0, "edits": 0, "one_edit": 0,
+        "word_hit": 0, "word_total": 0, "lat_us": [], "misses": [],
     })
-    total_n = total_top1 = total_top4 = total_chars = total_edits = 0
+    total_n = total_top1 = total_chars = total_edits = total_one_edit = 0
+    total_word_hit = total_word_total = 0
     all_lat: list[int] = []
     all_misses: list[dict] = []
 
@@ -280,30 +325,34 @@ def eval_sentences(
         cands = r[2].split("|") if len(r) >= 3 and r[2] else []
         top1 = cands[0] if cands else ""
         hit1 = top1 == c.expected
-        hit4 = c.expected in cands[:top_k]
         ed = levenshtein(top1, c.expected)
         clen = len(c.expected)
+        words = segment_words(c.expected)
+        wh = sum(1 for w in words if w in top1)
 
         st = by_cat[c.category]
         st["n"] += 1
         st["top1"] += int(hit1)
-        st["top4"] += int(hit4)
         st["chars"] += clen
         st["edits"] += ed
+        st["one_edit"] += int(not hit1 and ed == 1)
+        st["word_hit"] += wh
+        st["word_total"] += len(words)
         st["lat_us"].append(lat)
 
         total_n += 1
         total_top1 += int(hit1)
-        total_top4 += int(hit4)
         total_chars += clen
         total_edits += ed
+        total_one_edit += int(not hit1 and ed == 1)
+        total_word_hit += wh
+        total_word_total += len(words)
         all_lat.append(lat)
 
         if not hit1:
             rec = {
                 "line": c.line_no, "cat": c.category,
-                "exp": c.expected, "got": top1, "edits": ed,
-                "top4": cands[:top_k], "hit4": hit4, "py": c.pinyin,
+                "exp": c.expected, "got": top1, "edits": ed, "py": c.pinyin,
             }
             st["misses"].append(rec)
             all_misses.append(rec)
@@ -316,9 +365,12 @@ def eval_sentences(
             "n": st["n"],
             "top1": st["top1"],
             "top1_pct": st["top1"] / st["n"],
-            "top4": st["top4"],
-            "top4_pct": st["top4"] / st["n"],
             "char_acc": max(0.0, 1.0 - st["edits"] / max(st["chars"], 1)),
+            "word_hit": st["word_hit"],
+            "word_total": st["word_total"],
+            "word_pct": st["word_hit"] / st["word_total"] if st["word_total"] else 1.0,
+            "one_edit": st["one_edit"],
+            "avg_edits_miss": st["edits"] / max(st["n"] - st["top1"], 1),
             "mean_ms": (sum(st_lat) / len(st_lat)) / 1000.0,
         }
 
@@ -327,9 +379,12 @@ def eval_sentences(
         "n": total_n,
         "top1": total_top1,
         "top1_pct": total_top1 / max(total_n, 1),
-        "top4": total_top4,
-        "top4_pct": total_top4 / max(total_n, 1),
         "char_acc": max(0.0, 1.0 - total_edits / max(total_chars, 1)),
+        "word_hit": total_word_hit,
+        "word_total": total_word_total,
+        "word_pct": total_word_hit / total_word_total if total_word_total else 1.0,
+        "one_edit": total_one_edit,
+        "avg_edits_miss": total_edits / max(total_n - total_top1, 1),
         "mean_ms": (sum(all_lat) / max(len(all_lat), 1)) / 1000.0,
         "p95_ms": all_lat[int(len(all_lat) * 0.95)] / 1000.0 if all_lat else 0.0,
         "by_cat": cat_summary,
@@ -549,16 +604,16 @@ def print_report(res: dict) -> None:
 
     pin = res["exact"]["lufs_pinyin"]
     print(f"\n--- 1. Overall Schema Matrix ({pin['n']} cases, {len(pin['by_cat'])} categories) ---")
-    print(f"{'Schema':12s} | {'Fuzzy Profile':22s} | {'Top-1 Exact':>14s} | {'Top-4 Recall':>14s} | {'Char Acc':>8s} | {'Mean/P95 ms':>13s}")
-    print("-" * 100)
+    print(f"{'Schema':12s} | {'Fuzzy Profile':22s} | {'Top-1 Exact':>14s} | {'Char Acc':>8s} | {'Word Hit':>15s} | {'1-Edit':>6s} | {'Mean/P95 ms':>13s}")
+    print("-" * 115)
     modes = sentence_results(res)
     labels = {"exact": "off", "fuzzy": res.get("fuzzy_label", "fuzzy")}
     for mode, scores in modes.items():
         label = labels.get(mode, mode)
         for sid, st in scores.items():
             print(f"{sid:12s} | {label:22s} | {st['top1']:3d}/{st['n']} ({st['top1_pct']:5.1%}) | "
-                  f"{st['top4']:3d}/{st['n']} ({st['top4_pct']:5.1%}) | {st['char_acc']:7.2%} | "
-                  f"{st['mean_ms']:5.2f} / {st['p95_ms']:5.2f}")
+                  f"{st['char_acc']:7.2%} | {st['word_hit']:4d}/{st['word_total']:<4d} ({st['word_pct']:5.1%}) | "
+                  f"{st['one_edit']:6d} | {st['mean_ms']:5.2f} / {st['p95_ms']:5.2f}")
 
     if res.get("fuzzy_profiles"):
         per_category = {labels.get(mode, mode): scores["lufs_pinyin"]["by_cat"] for mode, scores in modes.items()}
@@ -590,12 +645,12 @@ def print_report(res: dict) -> None:
 
 def print_categories(pin: dict, pin_fz: dict | None, fly: dict | None) -> None:
     print("\n--- 2. Per-Category Breakdown (lufs_pinyin exact vs FUZZY vs lufs_flypy) ---")
-    print(f"{'Category':18s} | {'N':>3s} | {'Pin Top-1':>13s} | {'Pin Top-4':>10s} | {'CharAcc':>7s} | {'Fuzzy Top-1':>13s} | {'Flypy Top-1':>13s}")
-    print("-" * 92)
+    print(f"{'Category':18s} | {'N':>3s} | {'Pin Top-1':>13s} | {'CharAcc':>7s} | {'WordHit':>7s} | {'1-Err':>5s} | {'Fuzzy Top-1':>13s} | {'Flypy Top-1':>13s}")
+    print("-" * 108)
     for cat, st in pin["by_cat"].items():
         fz_s = f"{pin_fz['by_cat'][cat]['top1']:2d}/{st['n']} ({pin_fz['by_cat'][cat]['top1_pct']:5.1%})" if pin_fz else "—"
         fl_s = f"{fly['by_cat'][cat]['top1']:2d}/{st['n']} ({fly['by_cat'][cat]['top1_pct']:5.1%})" if fly else "—"
-        print(f"{cat:18s} | {st['n']:3d} | {st['top1']:2d}/{st['n']} ({st['top1_pct']:5.1%}) | {st['top4']:2d}/{st['n']} ({st['top4_pct']:4.0%}) | {st['char_acc']:6.2%} | {fz_s:>13s} | {fl_s:>13s}")
+        print(f"{cat:18s} | {st['n']:3d} | {st['top1']:2d}/{st['n']} ({st['top1_pct']:5.1%}) | {st['char_acc']:6.2%} | {st['word_pct']:6.1%} | {st['one_edit']:5d} | {fz_s:>13s} | {fl_s:>13s}")
 
 
 def print_auxiliary(aux: dict) -> None:
@@ -627,7 +682,9 @@ def main() -> None:
     p.add_argument("--gram", default=str(ROOT / "qwen-zh-hans.gram"))
     p.add_argument("--compare-gram", default="", help="Optional baseline .gram for A/B comparison")
     p.add_argument("--cases", default=str(CASES_TSV))
-    p.add_argument("--fast", action="store_true", help="Only evaluate lufs_pinyin + lufs_flypy (skip mspy/dpy/pyjj)")
+    p.add_argument("--all-schemas", action="store_true",
+                   help="Evaluate all five schemas; default only lufs_pinyin")
+    p.add_argument("--nice", type=int, default=10, help="Process niceness 0-19 (default 10, higher = lower priority)")
     p.add_argument("--gram-only", action="store_true", help="Evaluate sentence and phrase ranking only")
     fuzzy = p.add_mutually_exclusive_group()
     fuzzy.add_argument("--no-fuzzy", action="store_true")
@@ -636,6 +693,12 @@ def main() -> None:
     p.add_argument("--show-misses", action="store_true", help="Print all Top-1 sentence misses for lufs_pinyin")
     p.add_argument("--json", default="", help="Write full JSON metrics report to path")
     args = p.parse_args()
+
+    if args.nice > 0 and hasattr(os, "nice"):
+        try:
+            os.nice(args.nice)
+        except OSError:
+            pass
 
     t0 = time.time()
     cases = load_cases(Path(args.cases))
@@ -661,7 +724,7 @@ def main() -> None:
             print("  [ISSUE]", iss, file=sys.stderr)
 
     probe_bin = ensure_probe()
-    schemas = ("lufs_pinyin", "lufs_flypy") if args.fast else ALL_SCHEMAS
+    schemas = ALL_SCHEMAS if args.all_schemas else ("lufs_pinyin",)
     selections = () if args.no_fuzzy else (args.fuzzy or (("nasal",),))
     profiles = {}
     for selection in selections:
@@ -681,8 +744,7 @@ def main() -> None:
     if args.show_misses:
         print("\n--- Top-1 Misses (lufs_pinyin exact) ---")
         for m in res["exact"]["lufs_pinyin"]["misses"]:
-            tag = "[in Top-4]" if m["hit4"] else "[MISS Top-4]"
-            print(f"  [{m['cat']:16s}] {tag:12s} EXP={m['exp']} | GOT={m['got']}")
+            print(f"  [{m['cat']:16s}] edits={m['edits']} EXP={m['exp']} | GOT={m['got']}")
 
     if args.json:
         Path(args.json).write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")

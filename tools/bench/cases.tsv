@@ -502,3 +502,63 @@ feature_check	feature	unicode_exact		U4e2d	中
 feature_check	feature	symbol_exact		/xl	α
 feature_check	feature	emoji_contains		kai xin	😄
 feature_check	feature	trad_exact		zhong guo	中國
+
+# ==============================================================================
+# 16. article_*: 多类型文章节选（新闻/科技/文学/财经/生活/评论/长段）共 56 句
+# ==============================================================================
+article_news	sentence			guo wu yuan chang wu hui yi bu shu jin yi bu kuo da nei xu cu jin xiao fei de zheng ce cuo shi	国务院常务会议部署进一步扩大内需促进消费的政策措施
+article_news	sentence			jin nian qian san ji du quan guo gui mo yi shang gong ye zeng jia zhi tong bi zeng zhang bai fen zhi wu dian ba	今年前三季度全国规模以上工业增加值同比增长百分之五点八
+article_news	sentence			duo di chu tai xin zheng zhi chi gao xiao bi ye sheng jiu ye chuang ye	多地出台新政支持高校毕业生就业创业
+article_news	sentence			zhong yang qi xiang tai fa bu han chao lan se yu jing ti xing gong zhong zhu yi bao nuan	中央气象台发布寒潮蓝色预警提醒公众注意保暖
+article_news	sentence			wo guo zi zhu yan zhi de da xing ke ji wan cheng shou ci gao yuan shi fei	我国自主研制的大型客机完成首次高原试飞
+article_news	sentence			quan guo tie lu jin tian qi shi xing xin de lie che yun xing tu	全国铁路今天起实行新的列车运行图
+article_news	sentence			jiao yu bu yao qiu ge di zuo hao zhong xiao xue ke hou fu wu gong zuo	教育部要求各地做好中小学课后服务工作
+article_news	sentence			guo jia yi bao ju gong bu xin yi pi yao pin ji zhong cai gou jie guo	国家医保局公布新一批药品集中采购结果
+article_news	sentence			duo ge cheng shi tiao zheng zhu fang gong ji jin dai kuan zheng ce	多个城市调整住房公积金贷款政策
+article_news	sentence			nong ye nong cun bu bu shu qiu dong zhong sheng chan bao zhang liang shi an quan	农业农村部部署秋冬种生产保障粮食安全
+article_tech	sentence			da mo xing tui li de xian cun zhan yong zhu yao lai zi jian zhi huan cun he zhong jian ji huo	大模型推理的显存占用主要来自键值缓存和中间激活
+article_tech	sentence			zhe kuan bi ji ben cai yong shuang feng shan san re bing zhi chi yi bai wa kuai chong	这款笔记本采用双风扇散热并支持一百瓦快充
+article_tech	sentence			xin ban xi tong you hua le hou tai diao du ming xian jiang di le dai ji gong hao	新版系统优化了后台调度明显降低了待机功耗
+article_tech	sentence			gu tai ying pan de sui ji du xie su du zhi jie ying xiang xi tong xiang ying	固态硬盘的随机读写速度直接影响系统响应
+article_tech	sentence			bian yuan ji suan ba tui li ren wu fang dao li yong hu geng jin de jie dian shang zhi xing	边缘计算把推理任务放到离用户更近的节点上执行
+article_tech	sentence			gai xin pian cai yong wu na mi gong yi ji cheng le liang bai yi ge jing ti guan	该芯片采用五纳米工艺集成了两百亿个晶体管
+article_tech	sentence			kai fa zhe ke yi tong guo jie kou ba mo xing neng li jie ru xian you ye wu	开发者可以通过接口把模型能力接入现有业务
+article_tech	sentence			tu xiang shi bie zai di guang zhao huan jing xia reng ran rong yi chu xian wu pan	图像识别在低光照环境下仍然容易出现误判
+article_tech	sentence			rong qi hua bu shu rang fu wu kuo suo rong bian de geng jia jian dan	容器化部署让服务扩缩容变得更加简单
+article_tech	sentence			liang zi ji suan de jiu cuo neng li reng shi shi yong hua de guan jian ping jing	量子计算的纠错能力仍是实用化的关键瓶颈
+article_literary	sentence			chuang wai de wu tong ye zai ye feng li qing qing yao dong	窗外的梧桐叶在夜风里轻轻摇动
+article_literary	sentence			lao xiang shen chu de gui hua xiang ba zheng ge qiu tian dou ran tian le	老巷深处的桂花香把整个秋天都染甜了
+article_literary	sentence			he mian fan qi xi sui de bo guang xiang sa le yi ba sui yin zi	河面泛起细碎的波光像撒了一把碎银子
+article_literary	sentence			ta zhan zai du kou wang zhe yuan qu de chuan ying jiu jiu mei you hui tou	他站在渡口望着远去的船影久久没有回头
+article_literary	sentence			shan jian de wu qi shun zhe xi liu man man pa shang lai	山间的雾气顺着溪流慢慢爬上来
+article_literary	sentence			jiu shu ye san fa de qi wei rang ren yi xia zi hui dao shao nian shi dai	旧书页散发的气味让人一下子回到少年时代
+article_literary	sentence			yu ting zhi hou wu yan hai zai di shui yi di yi di qiao zhe qing shi	雨停之后屋檐还在滴水一滴一滴敲着青石
+article_literary	sentence			mu qin ba shai hao de bei zi bao jin wu man shi yang guang de wei dao	母亲把晒好的被子抱进屋满是阳光的味道
+article_business	sentence			gong si di san ji du ying shou tong bi zeng zhang liang cheng jing li run chuang xia xin gao	公司第三季度营收同比增长两成净利润创下新高
+article_business	sentence			xiao fei fu su dai dong can yin he lv you hang ye ming xian hui nuan	消费复苏带动餐饮和旅游行业明显回暖
+article_business	sentence			zhong xiao qi ye rong zi cheng ben jin yi bu xia jiang	中小企业融资成本进一步下降
+article_business	sentence			xin neng yuan qi che chu kou lian xu duo ge yue bao chi kuai su zeng zhang	新能源汽车出口连续多个月保持快速增长
+article_business	sentence			fang di chan shi chang zhu bu qi wen zheng ce xiao guo kai shi xian xian	房地产市场逐步企稳政策效果开始显现
+article_business	sentence			kua jing dian shang cheng wei wai mao zeng zhang de xin liang dian	跨境电商成为外贸增长的新亮点
+article_business	sentence			gong ying lian shu zi hua zhuan xing bang zhu qi ye jiang di le ku cun ya li	供应链数字化转型帮助企业降低了库存压力
+article_business	sentence			zi ben shi chang dui ke ji chuang xin qi ye de gu zhi geng qu li xing	资本市场对科技创新企业的估值更趋理性
+article_life	sentence			zao shui zao qi bing bao chi gui lv zuo xi you zhu yu wen ding qing xu	早睡早起并保持规律作息有助于稳定情绪
+article_life	sentence			mei tian jian chi san shi fen zhong kuai zou neng you xiao gai shan xin fei gong neng	每天坚持三十分钟快走能有效改善心肺功能
+article_life	sentence			zuo cai shi shao you shao yan ke yi jiang di man xing bing feng xian	做菜时少油少盐可以降低慢性病风险
+article_life	sentence			zhang shi jian kan ping mu hou yao ji de rang yan jing shi dang xiu xi	长时间看屏幕后要记得让眼睛适当休息
+article_life	sentence			bing xiang li de sheng cai zui hao zai liang tian nei chi wan	冰箱里的剩菜最好在两天内吃完
+article_life	sentence			huan ji shi zhu yi zeng jian yi wu bi mian zhao liang gan mao	换季时注意增减衣物避免着凉感冒
+article_life	sentence			shi liang he shui bi yi ci xing meng guan geng you li yu shen ti xi shou	适量喝水比一次性猛灌更有利于身体吸收
+article_life	sentence			ding qi ti jian neng bang zhu ji zao fa xian qian zai de jian kang wen ti	定期体检能帮助及早发现潜在的健康问题
+article_opinion	sentence			ji shu jin bu zui zhong yao luo dao gai shan pu tong ren de sheng huo shang	技术进步最终要落到改善普通人的生活上
+article_opinion	sentence			cheng shi zhi li xu yao zai xiao lv yu wen du zhi jian zhao dao ping heng	城市治理需要在效率与温度之间找到平衡
+article_opinion	sentence			jiao yu de yi yi bu zhi shi fen shu geng zai yu pei yang du li si kao	教育的意义不只是分数更在于培养独立思考
+article_opinion	sentence			mian dui bian hua bao chi xue xi neng li bi zhang wo mou xiang ji neng geng zhong yao	面对变化保持学习能力比掌握某项技能更重要
+article_opinion	sentence			gong gong tao lun ying dang zun zhong shi shi bi mian qing xu hua biao da	公共讨论应当尊重事实避免情绪化表达
+article_opinion	sentence			yi ge hao de zhi du neng rang shan yi de dao gu li rang gui ze bei xin ren	一个好的制度能让善意得到鼓励让规则被信任
+article_long	sentence			zai guo qu de yi nian li tuan dui wei rao xing neng yu wen ding zuo le da liang gong zuo cong di ceng shu ju jie gou dao shang ceng jiao hu dou zuo le xi zhi da mo zui zhong rang shu ru yan chi he nei cun zhan yong dou ming xian xia jiang	在过去的一年里团队围绕性能与稳定做了大量工作从底层数据结构到上层交互都做了细致打磨最终让输入延迟和内存占用都明显下降
+article_long	sentence			zhe pian wen zhang hui gu le xiang mu cong zui chu de xiang fa dao zhu bu cheng xing de guo cheng qi zhong ji you fan fu shi cuo ye you yi wai shou huo xi wang neng gei tong yang zai zuo gong ju de ren yi dian can kao	这篇文章回顾了项目从最初的想法到逐步成型的过程其中既有反复试错也有意外收获希望能给同样在做工具的人一点参考
+article_long	sentence			cheng shi zai kuai su kuo zhang de tong shi ye mian lin zhe jiao tong yong du he gong gong zi yuan jin zhang de wen ti ru he zai fa zhan zhong jian gu xiao lv yu gong ping shi guan li zhe bi xu hui da de wen ti	城市在快速扩张的同时也面临着交通拥堵和公共资源紧张的问题如何在发展中兼顾效率与公平是管理者必须回答的问题
+article_long	sentence			qiu tian de bang wan wo yan zhe he bian man man zou yuan chu de gao lou liang qi deng huo shui mian dao ying zhe deng guang he wan xia rang ren yi shi fen bu qing na li shi tian na li shi shui	秋天的傍晚我沿着河边慢慢走远处的高楼亮起灯火水面倒映着灯光和晚霞让人一时分不清哪里是天哪里是水
+article_long	sentence			sui zhe ren gong zhi neng ji shu bu duan cheng shu yue lai yue duo de qi ye kai shi ba mo xing neng li qian ru dao ri chang ye wu liu cheng zhong cong ke fu dao zhi jian dou neng kan dao ta de shen ying	随着人工智能技术不断成熟越来越多的企业开始把模型能力嵌入到日常业务流程中从客服到质检都能看到它的身影
+article_long	sentence			zhe ben shu cong li shi de xi jie ru shou jiang shu le yi ge pu tong jia ting zai shi dai bian qian zhong de ming yun qi fu du lai ji zhen shi you ling ren gan kai	这本书从历史的细节入手讲述了一个普通家庭在时代变迁中的命运起伏读来既真实又令人感慨
