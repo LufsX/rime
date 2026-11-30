@@ -22,7 +22,11 @@ function M.func(key, env)
     local repr = key:repr()
     local digit = DIGITS[repr]
     if digit then
+        local ctx = env.engine.context
         env.engine:commit_text(digit)
+        if ctx:is_composing() or ctx:has_menu() then
+            ctx:clear()
+        end
         return 1
     end
     if repr == "space" then
