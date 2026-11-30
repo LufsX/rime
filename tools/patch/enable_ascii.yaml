@@ -10,7 +10,7 @@
 # 拼音加加双拼: lufs_pyjj.custom.yaml
 
 patch:
-  engine/processors/@before 0: ascii_composer
+  engine/processors/@before 4: ascii_composer
   engine/segmentors/@before 0: ascii_segmentor
   switches/@before 0:
     name: ascii_mode

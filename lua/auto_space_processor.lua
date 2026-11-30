@@ -1,4 +1,6 @@
--- auto_space_processor: 同一组合内「已确认中文 + 后续纯 ASCII」之间补空格；换行/退格/方向键时清空状态。
+-- auto_space_processor: 中文与英文之间补空格（同一组合内与跨上屏）。
+
+local STALE_SECONDS = 8
 
 local RESET_KEYS = {
     Return = true,
@@ -63,6 +65,24 @@ local function needs_space(prev_text, next_text)
         or (is_ascii_alnum(prev_cp) and is_cjk(curr_cp))
 end
 
+local function recent_prev_text(context)
+    if context:get_property("auto_space_cleared") == "1" then
+        return nil
+    end
+    local ts = tonumber(context:get_property("auto_space_ts") or "0") or 0
+    if ts <= 0 or (os.time() - ts) > STALE_SECONDS then
+        return nil
+    end
+    local history = context.commit_history
+    if history and not history:empty() then
+        local last = history:back()
+        if last and last.text then
+            return last.text
+        end
+    end
+    return nil
+end
+
 local M = {}
 
 function M.init(env)
@@ -101,7 +121,6 @@ function M.func(key, env)
         return 2 -- kNoop
     end
 
-    -- 处理直接回车上屏（Return / KP_Enter），以及无候选菜单时（如大写/驼峰/URL/无候选纯英文）按空格直出
     local is_enter = (repr == "Return" or repr == "KP_Enter")
     local is_raw_space = (repr == "space" and not context:has_menu())
     if not (is_enter or is_raw_space) then
@@ -113,7 +132,6 @@ function M.func(key, env)
         return 2 -- kNoop
     end
 
-    -- 区分「整段纯编码回车上屏」与「前半段已确认中文 + 后半段纯编码回车上屏」
     local comp = context.composition
     local confirmed = ""
     local tail = raw_input
@@ -126,13 +144,16 @@ function M.func(key, env)
         end
     end
 
-    -- 仅处理同一组合内的中英衔接，不做跨上屏边界的推断
     local out
     if confirmed ~= "" then
         local sep = needs_space(confirmed, tail) and " " or ""
         out = confirmed .. sep .. tail
     else
-        return 2 -- 不跨上屏边界补空格，交还给 express_editor 原生处理
+        local prev = recent_prev_text(context)
+        if not (prev and needs_space(prev, raw_input)) then
+            return 2
+        end
+        out = " " .. raw_input
     end
 
     engine:commit_text(out)
