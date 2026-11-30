@@ -22,9 +22,9 @@
 缓存齐全时，以下步骤均可在本机完成，无需请求推理服务：
 
 ```bash
-# 重建语言模型基础包
-python3 tools/gram/assemble_qwen35_v2.py --name candidate --inc-dir tools/.cache/gram/qwen35_v24_inc --inc-cap 5 --inc-min-clp -4.8 --inc-min-pmi 3.8 --cap-char 64 --rear-traps tools/.cache/gram/contrastive_v23/rear_traps.json --rear-trap-margin 0.8 --enable-bigram2 --b2-min-plp -15.5 --b2-margin 0.0 --b2-hi 138000
-# 从快照回写词库权重
+# 重建语言模型基础包（v2.7 扩充召回池并剪裁弱 5 字搭配至 ~20 MiB）
+python3 tools/gram/assemble_qwen35_v2.py --name candidate --inc-dir tools/.cache/gram/qwen35_v24_inc --inc-cap 14 --inc-min-clp -5.6 --inc-min-pmi 3.1 --cap-core 68 --cap-char 128 --cap-tech 56 --min-pmi 2.35 --min-clp -7.6 --rear-traps tools/.cache/gram/contrastive_v23/rear_traps.json --rear-trap-margin 0.8 --enable-bigram2 --b2-min-plp -15.5 --b2-margin 0.0 --b2-hi 138000 --len5-min-score 141500
+# 融合预训练底座 mode 0 词频并从快照回写词库权重
 python3 tools/freq/calibrate.py apply
 # 重建并校验 predict.db
 python3 tools/predict/build.py && python3 tools/predict/validate.py

@@ -160,7 +160,7 @@ translator:
   dictionary: extended
   contextual_suggestions: true
   enable_completion: false
-  max_homophones: 7
+  max_homophones: 10
 
   preedit_format:
     # - xform/ // # 去掉上屏字符间空格

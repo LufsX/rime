@@ -96,6 +96,7 @@ def build_v2_gram(
     use_register_agreement: bool = False,
     b2_review_export: Path | None = None,
     b2_review_scores: Path | None = None,
+    len5_min_score: int = 0,
 ) -> dict[str, int]:
     if b2_boundary_min_contexts < 0 or (b2_boundary_min_contexts and not enable_bigram2):
         raise ValueError("Boundary support must be nonnegative and requires bigram2")
@@ -807,6 +808,12 @@ def build_v2_gram(
             b2_review_export.write_text(json.dumps(review, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
             print(f"[v2-final] bigram2_review_pairs={len(review):,}", flush=True)
 
+    if len5_min_score > 0:
+        out = {
+            k: v for k, v in out.items()
+            if not (len(k) == 5 and not k.endswith("$") and v < len5_min_score)
+        }
+
     print(
         f"[v2-final] keys={len(out):,} rear={sum(1 for k in out if k.endswith('$')):,} "
         f"inc_added={c_inc_added:,} protected_tech={len(protected_tech):,} purged={len(purged):,} "
@@ -862,6 +869,7 @@ def main() -> None:
     p.add_argument("--register-agreement", action="store_true", help="Use jointly supported spoken and written hits from --v2-dir")
     p.add_argument("--b2-review-export", type=Path, help="Export supported new bigrams and their homophone alternatives")
     p.add_argument("--b2-review-scores", type=Path, help="Read closed-set phrase log probabilities for those bigrams")
+    p.add_argument("--len5-min-score", type=int, default=0, help="Optional floor to prune weak 5-char collocations (0 disables)")
     action = p.add_mutually_exclusive_group()
     action.add_argument("--eval", action="store_true", help="Evaluate the existing compiled gram")
     action.add_argument("--install", action="store_true", help="Install the existing compiled gram")
@@ -943,6 +951,7 @@ def main() -> None:
         use_register_agreement=args.register_agreement,
         b2_review_export=args.b2_review_export,
         b2_review_scores=args.b2_review_scores,
+        len5_min_score=args.len5_min_score,
     )
     gdb = bg.compile_gram(args.name, out)
     print(f"[v2-final] compiled {gdb} ({gdb.stat().st_size / (1024*1024):.2f} MiB)", flush=True)
