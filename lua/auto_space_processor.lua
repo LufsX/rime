@@ -8,6 +8,15 @@ local RESET_KEYS = {
     BackSpace = true,
     Delete = true,
     Escape = true,
+    Home = true,
+    End = true,
+    Page_Up = true,
+    Page_Down = true,
+    Tab = true,
+}
+
+-- 光标移动后在文字中间插入英文时，右侧也要补空格
+local CURSOR_KEYS = {
     Left = true,
     Right = true,
     Up = true,
@@ -16,7 +25,6 @@ local RESET_KEYS = {
     End = true,
     Page_Up = true,
     Page_Down = true,
-    Tab = true,
 }
 
 local function is_cjk(cp)
@@ -76,9 +84,13 @@ local function recent_prev_text(context)
     local history = context.commit_history
     if history and not history:empty() then
         local last = history:back()
-        if last and last.text then
+        if last and last.text and last.text ~= "" then
             return last.text
         end
+    end
+    local cached = context:get_property("auto_space_last")
+    if cached and cached ~= "" then
+        return cached
     end
     return nil
 end
@@ -90,6 +102,10 @@ function M.init(env)
     env.commit_conn = ctx.commit_notifier:connect(function(c)
         c:set_property("auto_space_ts", tostring(os.time()))
         c:set_property("auto_space_cleared", "0")
+        c:set_property("auto_space_cursor_moved", "0")
+        if c.text and c.text ~= "" then
+            c:set_property("auto_space_last", c.text)
+        end
     end)
 end
 
@@ -109,10 +125,13 @@ function M.func(key, env)
     local context = engine.context
     local repr = key:repr()
 
-    -- 非输入态下按换行/删除/方向键等：立刻清空前文衔接状态，避免下一行行首误加空格
+    -- 非输入态下按换行/删除等：清空前文衔接状态，避免行首误加空格
     if not context:is_composing() then
         if RESET_KEYS[repr] then
             context:set_property("auto_space_cleared", "1")
+        end
+        if CURSOR_KEYS[repr] then
+            context:set_property("auto_space_cursor_moved", "1")
         end
         return 2 -- kNoop
     end
@@ -153,7 +172,8 @@ function M.func(key, env)
         if not (prev and needs_space(prev, raw_input)) then
             return 2
         end
-        out = " " .. raw_input
+        local moved = context:get_property("auto_space_cursor_moved") == "1"
+        out = " " .. raw_input .. ((moved or is_enter) and " " or "")
     end
 
     engine:commit_text(out)
