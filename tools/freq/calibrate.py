@@ -544,6 +544,124 @@ def align_reference(args) -> None:
     print(f"[frequency] aligned {len(updates):,} existing words using {args.reference.name}", flush=True)
 
 
+BASE_UNIGRAM_BLEND_TIERS = (
+    "base_core",
+    "ext_common",
+    "domain_tech",
+    "domain_finance",
+    "domain_medical",
+    "domain_food",
+    "ext_place",
+    "ext_person",
+)
+NOISY_LOW_L2_TIERS = frozenset({"ext_place", "ext_person", "extra_net", "extra_acg", "extra_minecraft"})
+
+
+def blend_base(args) -> None:
+    """用预训练底座模型（Qwen3.5-35B-A3B-Base mode 0）分库分字长对齐融合词频，并压制噪声库超低权双字词。"""
+    if args.base_weights.resolve() == args.weights_out.resolve():
+        raise ValueError("基线缓存和输出缓存必须使用不同路径")
+    data = load_weights(args.base_weights)
+    if "base_unigram_blend" in data:
+        raise ValueError("请使用未经底座融合的基线权重缓存")
+
+    u0: dict[str, float] = {}
+    used_sources: list[str] = []
+    for path in args.unigrams:
+        if not path.is_file():
+            continue
+        used_sources.append(str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path))
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                parts = line.rstrip("\n").split("\t")
+                if len(parts) == 3 and parts[0] == "0":
+                    u0[parts[1]] = float(parts[2])
+    if not u0:
+        raise ValueError("未找到可用的 mode 0 底座 unigrams.tsv")
+
+    active, _, word_pinyins, _ = read_lexicon(args.dict_dir)
+    protected = {word for word, _ in load_homophone_calibrations()}
+    words = data["words"]
+    readings = data.setdefault("word_readings", {})
+
+    # 按 (分库, 字长) 各自做稳健中位数/IQR 仿射对齐，防止跨库漂移影响简拼与实体召回
+    aligned: dict[tuple[str, str], float] = {}
+    for stem in BASE_UNIGRAM_BLEND_TIERS:
+        by_len: dict[int, list[tuple[float, float]]] = defaultdict(list)
+        for word, (word_stem, _) in active.items():
+            if word_stem != stem or len(word) not in (2, 3, 4) or word not in u0 or word not in words:
+                continue
+            wt = words[word]
+            if wt > 0:
+                by_len[len(word)].append((u0[word], math.log(wt)))
+        for length, pairs in by_len.items():
+            if len(pairs) < 80:
+                continue
+            xs = sorted(p[0] for p in pairs)
+            ys = sorted(p[1] for p in pairs)
+            n = len(pairs)
+            xm, ym = xs[n // 2], ys[n // 2]
+            scale = max(ys[(3 * n) // 4] - ys[n // 4], 0.5) / max(xs[(3 * n) // 4] - xs[n // 4], 0.5)
+            for word, (word_stem, _) in active.items():
+                if word_stem == stem and len(word) == length and word in u0:
+                    aligned[(stem, word)] = ym + (u0[word] - xm) * scale
+
+    blended_count = 0
+    damped_count = 0
+    alpha = args.alpha
+    clip = args.clip
+    low_pen = args.low_l2_penalty
+    low_thresh = args.low_l2_threshold
+
+    for word, (stem, _) in active.items():
+        if word not in words or words[word] <= 0:
+            continue
+        old_top = words[word]
+        base_lw = math.log(old_top)
+        changed = False
+        if alpha > 0.0 and (stem, word) in aligned and word not in protected:
+            delta = max(-clip, min(clip, aligned[(stem, word)] - base_lw))
+            base_lw += alpha * delta
+            blended_count += 1
+            changed = True
+        if low_pen != 0.0 and stem in NOISY_LOW_L2_TIERS and len(word) == 2 and old_top < low_thresh:
+            base_lw += low_pen
+            damped_count += 1
+            changed = True
+        if not changed:
+            continue
+
+        ceiling = max(old_top, TIER_PRIORS.get(stem, DEFAULT_TIER_PRIOR)[1])
+        new_top = integer_weight(math.exp(base_lw), ceiling=ceiling)
+        if new_top == old_top:
+            continue
+        ratio = new_top / old_top
+        words[word] = new_top
+        for py in word_pinyins.get(word, ()):
+            key = f"{word}\t{py}"
+            if key in readings:
+                readings[key] = integer_weight(readings[key] * ratio, ceiling=ceiling)
+
+    data["base_unigram_blend"] = {
+        "sources": used_sources,
+        "alpha": alpha,
+        "clip": clip,
+        "low_l2_penalty": low_pen,
+        "low_l2_threshold": low_thresh,
+        "tiers": list(BASE_UNIGRAM_BLEND_TIERS),
+        "blended_words": blended_count,
+        "damped_low_l2": damped_count,
+    }
+    save_json(args.weights_out, data, compress=True)
+    if not args.no_apply:
+        apply_weights(args.dict_dir, data)
+    print(
+        f"[frequency] blended {blended_count:,} words (alpha={alpha}, clip={clip}) "
+        f"and damped {damped_count:,} low-wt L2 words -> {args.weights_out}",
+        flush=True,
+    )
+
+
 def build(args) -> None:
     active, char_rows, word_pinyins, py_groups = read_lexicon(args.dict_dir)
     if not active or not char_rows:
@@ -827,11 +945,30 @@ def main() -> None:
     alignment.add_argument("--reference", type=Path, required=True, help="提供数值权重的参考 Rime 词典")
     alignment.add_argument("--base-weights", type=Path, required=True, help="未经参考校准的基线权重缓存")
     alignment.add_argument("--weights-out", type=Path, required=True, help="校准后缓存的输出路径")
+    blending = commands.add_parser("blend-base", help="按分库分字长融合预训练底座 mode 0 词频并压制噪声低权双字词")
+    blending.add_argument("--dict-dir", type=Path, default=Path(DICTS_DIR))
+    blending.add_argument("--base-weights", type=Path, required=True, help="融合前基线权重缓存")
+    blending.add_argument("--weights-out", type=Path, required=True, help="融合后缓存的输出路径")
+    blending.add_argument(
+        "--unigrams", type=Path, nargs="+",
+        default=[
+            TOOLS / ".cache/gram/qwen35_v2/unigrams.tsv",
+            TOOLS / ".cache/gram/qwen35_v24_inc/unigrams.tsv",
+            TOOLS / ".cache/gram/lexicon_ab/fresh_main/unigrams.tsv",
+        ],
+    )
+    blending.add_argument("--alpha", type=float, default=0.25)
+    blending.add_argument("--clip", type=float, default=2.0)
+    blending.add_argument("--low-l2-penalty", type=float, default=-2.0)
+    blending.add_argument("--low-l2-threshold", type=int, default=3000)
+    blending.add_argument("--no-apply", action="store_true")
     args = parser.parse_args()
     if args.command == "apply":
         apply_weights(args.dict_dir, load_weights(args.weights_file))
     elif args.command == "align-reference":
         align_reference(args)
+    elif args.command == "blend-base":
+        blend_base(args)
     elif args.command == "status":
         show_status(args)
     else:

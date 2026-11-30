@@ -13,7 +13,7 @@ sort: by_weight
 ...
 
 矮草丛	ai cao cong	20
-艾弗	ai fu	1953
+艾弗	ai fu	264
 爱心纹样陶片	ai xin wen yang tao pian	1
 暗海晶石	an hai jing shi	2
 安山岩	an shan yan	173
@@ -81,9 +81,9 @@ sort: by_weight
 本地的酿造厂	ben di de niang zao chang	19
 本地酿造厂	ben di niang zao chang	16
 蝙蝠刷怪蛋	bian fu shua guai dan	1
-标靶	biao ba	791
+标靶	biao ba	107
 缤纷更新	bin fen geng xin	6
-滨菊	bin ju	23
+滨菊	bin ju	3
 滨菊盆栽	bin ju pen zai	2
 冰刺平原	bing ci ping yuan	5
 冰刺之地	bing ci zhi di	4
@@ -100,9 +100,9 @@ sort: by_weight
 不战而栗	bu zhan er li	46
 采矿纹样陶片	cai kuang wen yang tao pian	1
 残骸裹身	can hai guo shen	2
-草甸	cao dian	191
+草甸	cao dian	26
 草方块	cao fang kuai	21
-草径	cao jing	35
+草径	cao jing	5
 缠根泥土	chan gen ni tu	2
 缠怨藤	chan yuan teng	2
 缠怨藤植物	chan yuan teng zhi wu	1
@@ -113,7 +113,7 @@ sort: by_weight
 潮涌能量	chao yong neng liang	2
 超越生死	chao yue sheng si	167
 沉重核心	chen zhong he xin	3
-橙底	cheng di	21
+橙底	cheng di	3
 橙色波纹边	cheng se bo wen bian	12
 橙色床	cheng se chuang	2
 橙色带釉陶瓦	cheng se dai you tao wa	3
@@ -151,7 +151,7 @@ sort: by_weight
 橙色左半方形	cheng se zuo ban fang xing	1
 橙色左上三角	cheng se zuo shang san jiao	7
 橙色左下三角	cheng se zuo xia san jiao	6
-成书	cheng shu	838
+成书	cheng shu	113
 橙竖条纹	cheng shu tiao wen	2
 橙斜十字	cheng xie shi zi	2
 橙正十字	cheng zheng shi zi	2
@@ -175,7 +175,7 @@ sort: by_weight
 穿在身上时	chuan zai shen shang shi	50
 穿在腿上时	chuan zai tui shang shi	8
 垂钓纹样陶片	chui diao wen yang tao pian	1
-垂根	chui gen	33
+垂根	chui gen	4
 垂泪藤	chui lei teng	9
 垂泪藤植物	chui lei teng zhi wu	7
 垂泪藤植株	chui lei teng zhi zhu	1
@@ -193,11 +193,11 @@ sort: by_weight
 丛林树叶	cong lin shu ye	5
 丛林台阶	cong lin tai jie	2
 丛林原木	cong lin yuan mu	3
-粗金	cu jin	97
+粗金	cu jin	13
 粗金块	cu jin kuai	2
-粗铁	cu tie	123
+粗铁	cu tie	17
 粗铁块	cu tie kuai	12
-粗铜	cu tong	141
+粗铜	cu tong	19
 粗铜块	cu tong kuai	7
 粗制的药水	cu zhi de yao shui	17
 脆弱的同盟	cui ruo de tong meng	67
@@ -346,9 +346,9 @@ sort: by_weight
 洞穴藤蔓植物	dong xue teng wan zhi wu	9
 洞穴藤蔓植株	dong xue teng wan zhi zhu	2
 洞穴蜘蛛	dong xue zhi zhu	37
-冻洋	dong yang	54
+冻洋	dong yang	7
 蚪到桶里来	dou dao tong li lai	1
-蠹虫	du chong	760
+蠹虫	du chong	103
 蠹虫刷怪蛋	du chong shua guai dan	1
 杜鹃花丛	du juan hua cong	171
 杜鹃树叶	du juan shu ye	2
@@ -361,11 +361,11 @@ sort: by_weight
 多彩世界更新	duo cai shi jie geng xin	12
 多重射击	duo chong she ji	18
 额斑刺蝶鱼	e ban ci die yu	1
-恶地	e di	406
+恶地	e di	55
 恶地高原	e di gao yuan	6
 恶魂刷怪蛋	e hun shua guai dan	1
 恶魂之泪	e hun zhi lei	2
-饵钓	er diao	39
+饵钓	er diao	5
 发光地衣	fa guang di yi	4
 发光浆果	fa guang jiang guo	8
 发光鱿鱼	fa guang you yu	17
@@ -413,8 +413,8 @@ sort: by_weight
 粉红竖条纹	fen hong shu tiao wen	12
 粉红斜十字	fen hong xie shi zi	5
 粉红正十字	fen hong zheng shi zi	9
-风爆	feng bao	66
-风弹	feng dan	102
+风爆	feng bao	9
+风弹	feng dan	14
 封冻深海	feng dong shen hai	2
 蜂蜜块	feng mi kuai	10
 蜂蜜瓶	feng mi ping	62
@@ -423,17 +423,17 @@ sort: by_weight
 风袭热带草原	feng xi re dai cao yuan	3
 风袭森林	feng xi sen lin	2
 风袭沙砾丘陵	feng xi sha li qiu ling	1
-蜂箱	feng xiang	290
-浮冰	fu bing	1099
+蜂箱	feng xiang	39
+浮冰	fu bing	149
 覆地苔藓	fu di tai xian	2
 附魔金苹果	fu mo jin ping guo	122
 附魔师	fu mo shi	734
 附魔书	fu mo shu	125
 附魔台	fu mo tai	60
 附魔之瓶	fu mo zhi ping	11
-浮漂	fu piao	2560
+浮漂	fu piao	346
 富饶纹样陶片	fu rao wen yang tao pian	1
-腐肉	fu rou	2123
+腐肉	fu rou	287
 辅助效果	fu zhu xiao guo	103
 干草块	gan cao kuai	3
 干草捆	gan cao kun	180
@@ -449,8 +449,8 @@ sort: by_weight
 工具匠	gong ju jiang	46
 工具商	gong ju shang	70
 工具消耗数	gong ju xiao hao shu	7
-骨粉	gu fen	518
-骨块	gu kuai	85
+骨粉	gu fen	70
+骨块	gu kuai	12
 呱呱队出动	gua gua dui chu dong	8
 刮削纹样陶片	gua xiao wen yang tao pian	1
 怪味蛋	guai wei dan	4
@@ -478,14 +478,14 @@ sort: by_weight
 诡异疣块	gui yi you kuai	2
 鲑鱼刷怪蛋	gui yu shua guai dan	1
 鲑鱼桶	gui yu tong	9
-海草	hai cao	2877
+海草	hai cao	389
 海带植株	hai dai zhi zhu	3
 海底遗迹	hai di yi ji	78
 海龟蛋	hai gui dan	73
 海龟壳	hai gui ke	31
 海龟鳞甲	hai gui lin jia	3
 海龟刷怪蛋	hai gui shua guai dan	1
-海晶	hai jing	50
+海晶	hai jing	7
 海晶灯	hai jing deng	2
 海晶砂粒	hai jing sha li	2
 海晶石	hai jing shi	31
@@ -499,11 +499,11 @@ sort: by_weight
 海豚刷怪蛋	hai tun shua guai dan	1
 海洋之心	hai yang zhi xin	925
 海之眷顾	hai zhi juan gu	2
-旱地	han di	2061
+旱地	han di	279
 河豚刷怪蛋	he tun shua guai dan	1
 河豚桶	he tun tong	2
 黑刺尾鲷	hei ci wei diao	2
-黑底	hei di	1247
+黑底	hei di	169
 黑色床	hei se chuang	25
 黑色底波纹	hei se di bo wen	7
 黑色地球	hei se di qiu	189
@@ -540,7 +540,7 @@ sort: by_weight
 横扫之刃	heng sao zhi ren	6
 红边笛鲷	hong bian di diao	2
 红唇真蛇鳚	hong chun zhen she wei	1
-红底	hong di	1565
+红底	hong di	212
 红丽鱼	hong li yu	2
 红色床	hong se chuang	16
 红色底波纹	hong se di bo wen	7
@@ -614,7 +614,7 @@ sort: by_weight
 桦木楼梯	hua mu lou ti	17
 桦木森林	hua mu sen lin	46
 桦木台阶	hua mu tai jie	4
-缓降	huan jiang	508
+缓降	huan jiang	69
 缓降药水	huan jiang yao shui	2
 缓降之箭	huan jiang zhi jian	2
 唤魔者	huan mo zhe	26
@@ -622,7 +622,7 @@ sort: by_weight
 唤魔者尖牙	huan mo zhe jian ya	1
 唤魔者刷怪蛋	huan mo zhe shua guai dan	1
 幻术师	huan shu shi	413
-幻翼	huan yi	54
+幻翼	huan yi	7
 幻翼膜	huan yi mo	2
 幻翼刷怪蛋	huan yi shua guai dan	1
 黄刺尾鲷	huang ci wei diao	2
@@ -671,7 +671,7 @@ sort: by_weight
 黄竖条纹	huang shu tiao wen	2
 黄斜十字	huang xie shi zi	2
 黄正十字	huang zheng shi zi	2
-灰底	hui di	639
+灰底	hui di	86
 灰化土	hui hua tu	11
 灰色床	hui se chuang	8
 灰色底波纹	hui se di bo wen	2
@@ -714,7 +714,7 @@ sort: by_weight
 火珊瑚	huo shan hu	34
 火珊瑚块	huo shan hu kuai	2
 火珊瑚扇	huo shan hu shan	2
-火矢	huo shi	102
+火矢	huo shi	14
 火焰保护	huo yan bao hu	14
 火焰弹	huo yan dan	95
 火焰附加	huo yan fu jia	19
@@ -727,7 +727,7 @@ sort: by_weight
 积雪的山坡	ji xue de shan po	126
 积雪沙滩	ji xue sha tan	2
 积雪山坡	ji xue shan po	17
-基岩	ji yan	789
+基岩	ji yan	107
 基岩版	ji yan ban	24
 击中标靶次数	ji zhong biao ba ci shu	10
 佳酿纹样陶片	jia niang wen yang tao pian	1
@@ -752,10 +752,10 @@ sort: by_weight
 劫掠兽刷怪蛋	jie lve shou shua guai dan	1
 结束了再一次	jie shu le zai yi ci	64
 节肢杀手	jie zhi sha shou	2
-金锄	jin chu	1361
-金锭	jin ding	227
-金斧	jin fu	694
-金镐	jin gao	33
+金锄	jin chu	184
+金锭	jin ding	31
+金斧	jin fu	94
+金镐	jin gao	4
 金合欢活板门	jin he huan huo ban men	3
 金合欢木	jin he huan mu	48
 金合欢木板	jin he huan mu ban	9
@@ -764,9 +764,9 @@ sort: by_weight
 金胡萝卜	jin hu luo bo	75
 金护腿	jin hu tui	2
 金矿石	jin kuang shi	226
-金粒	jin li	991
+金粒	jin li	134
 金马铠	jin ma kai	2
-金锹	jin qiao	19
+金锹	jin qiao	3
 金头盔	jin tou kui	69
 金胸甲	jin xiong jia	4
 金靴子	jin xue zi	2
@@ -790,7 +790,7 @@ sort: by_weight
 开荒垦地	kai huang ken di	24
 开裂的铁砧	kai lie de tie zhen	3
 开箱次数	kai xiang ci shu	5
-抗火	kang huo	164
+抗火	kang huo	22
 抗火药水	kang huo yao shui	2
 抗火之箭	kang huo zhi jian	2
 烤马铃薯	kao ma ling shu	89
@@ -813,14 +813,14 @@ sort: by_weight
 枯死的灌木	ku si de guan mu	94
 枯萎的灌木	ku wei de guan mu	10
 快速装填	kuai su zhuang tian	155
-矿车	kuang che	1595
+矿车	kuang che	216
 盔甲架	kui jia jia	2
 盔甲匠	kui jia jiang	3
 盔甲商	kui jia shang	2
 窥伺类	kui si lei	2
 来硬的	lai ying de	282
 蓝刺尾鲷	lan ci wei diao	2
-蓝底	lan di	2137
+蓝底	lan di	289
 蓝花美耳草	lan hua mei er cao	6
 兰花盆栽	lan hua pen zai	19
 蓝色床	lan se chuang	16
@@ -855,16 +855,16 @@ sort: by_weight
 蓝斜十字	lan xie shi zi	2
 蓝正十字	lan zheng shi zi	2
 狼嚎纹样陶片	lang hao wen yang tao pian	1
-狼铠	lang kai	2
+狼铠	lang kai	1
 狼刷怪蛋	lang shua guai dan	2
 冷水海洋	leng shui hai yang	8
 冷水深海	leng shui shen hai	3
 力量药水	li liang yao shui	11
 力量之箭	li liang zhi jian	19
 利刃纹样陶片	li ren wen yang tao pian	1
-丽鱼	li yu	43
+丽鱼	li yu	6
 炼药锅	lian yao guo	2
-镰鱼	lian yu	7
+镰鱼	lian yu	1
 裂石砖	lie shi zhuan	2
 裂石砖怪物蛋	lie shi zhuan guai wu dan	1
 裂纹石砖	lie wen shi zhuan	8
@@ -872,7 +872,7 @@ sort: by_weight
 烈焰粉	lie yan fen	13
 烈焰人刷怪蛋	lie yan ren shua guai dan	1
 烈焰纹样陶片	lie yan wen yang tao pian	1
-鳞鲀	lin tun	6
+鳞鲀	lin tun	1
 灵魂灯笼	ling hun deng long	26
 灵魂火	ling hun huo	19
 灵魂火把	ling hun huo ba	5
@@ -883,11 +883,11 @@ sort: by_weight
 铃兰盆栽	ling lan pen zai	8
 流动的熔岩	liu dong de rong yan	87
 流动的水	liu dong de shui	1273
-流髑	liu du	11
+流髑	liu du	1
 流浪者刷怪蛋	liu lang zhe shua guai dan	2
-龙蛋	long dan	1435
+龙蛋	long dan	194
 漏斗矿车	lou dou kuang che	2
-鲁宾	lu bin	891
+鲁宾	lu bin	121
 鹿角珊瑚	lu jiao shan hu	207
 鹿角珊瑚块	lu jiao shan hu kuai	12
 鹿角珊瑚扇	lu jiao shan hu shan	11
@@ -895,7 +895,7 @@ sort: by_weight
 骆驼刷怪蛋	luo tuo shua guai dan	1
 裸岩山峰	luo yan shan feng	2
 绿宝石块	lv bao shi kuai	2
-绿底	lv di	420
+绿底	lv di	57
 绿色床	lv se chuang	33
 绿色底波纹	lv se di bo wen	8
 绿色地球	lv se di qiu	871
@@ -928,7 +928,7 @@ sort: by_weight
 绿斜十字	lv xie shi zi	2
 绿正十字	lv zheng shi zi	2
 掠夺者刷怪蛋	lve duo zhe shua guai dan	4
-马鲅	ma ba	21
+马鲅	ma ba	3
 马刷怪蛋	ma shua guai dan	2
 麦捆纹样陶片	mai kun wen yang tao pian	1
 锚没有九条命	mao mei you jiu tiao ming	1
@@ -966,9 +966,9 @@ sort: by_weight
 蘑菇柄	mo gu bing	4
 蘑菇岛	mo gu dao	25
 蘑菇岛岸	mo gu dao an	2
-墨囊	mo nang	186
+墨囊	mo nang	25
 魔女审判	mo nv shen pan	129
-末影	mo ying	279
+末影	mo ying	38
 末影龙刷怪蛋	mo ying long shua guai dan	9
 末影螨刷怪蛋	mo ying man shua guai dan	4
 末影人刷怪蛋	mo ying ren shua guai dan	8
@@ -989,30 +989,30 @@ sort: by_weight
 磨制深板岩墙	mo zhi shen ban yan qiang	1
 磨制玄武岩	mo zhi xuan wu yan	8
 哞菇刷怪蛋	mou gu shua guai dan	1
-木锄	mu chu	13
-木斧	mu fu	41
-木镐	mu gao	2
-木锹	mu qiao	5
+木锄	mu chu	2
+木斧	mu fu	6
+木镐	mu gao	1
+木锹	mu qiao	1
 木台阶	mu tai jie	24
 木质压力板	mu zhi ya li ban	8
 那是飞机吗	na shi fei ji ma	79
 那是鸟吗	na shi niao ma	15
 那是气球吗	na shi qi qiu ma	44
-奶桶	nai tong	67
+奶桶	nai tong	9
 南瓜梗	nan gua geng	52
 南瓜茎	nan gua jing	35
 南瓜派	nan gua pai	977
-恼鬼	nao gui	83
+恼鬼	nao gui	11
 恼鬼刷怪蛋	nao gui shua guai dan	1
 脑纹珊瑚	nao wen shan hu	2
 脑纹珊瑚块	nao wen shan hu kuai	1
 脑纹珊瑚扇	nao wen shan hu shan	1
 能破坏	neng po huai	262
-泥坯	ni pi	190
-溺尸	ni shi	47
+泥坯	ni pi	26
+溺尸	ni shi	6
 溺尸刷怪蛋	ni shi shua guai dan	1
 拟羊鱼	ni yang yu	2
-泥砖	ni zhuan	85
+泥砖	ni zhuan	12
 泥砖楼梯	ni zhuan lou ti	2
 泥砖墙	ni zhuan qiang	84
 泥砖台阶	ni zhuan tai jie	2
@@ -1071,7 +1071,7 @@ sort: by_weight
 皮革帽子	pi ge mao zi	70
 皮革外套	pi ge wai tao	121
 皮革靴子	pi ge xue zi	67
-皮匠	pi jiang	1873
+皮匠	pi jiang	253
 飘浮药水	piao fu yao shui	2
 飘浮之箭	piao fu zhi jian	2
 品红底	pin hong di	2
@@ -1117,7 +1117,7 @@ sort: by_weight
 强化深板岩	qiang hua shen ban yan	1
 墙上的告示牌	qiang shang de gao shi pai	82
 墙上的旗帜	qiang shang de qi zhi	63
-鞘翅	qiao chi	14
+鞘翅	qiao chi	2
 鞘翅滑行距离	qiao chi hua xing ju li	1
 切石机	qie shi ji	9
 切制红砂岩	qie zhi hong sha yan	1
@@ -1126,7 +1126,7 @@ sort: by_weight
 切制铜楼梯	qie zhi tong lou ti	1
 切制铜台阶	qie zhi tong tai jie	1
 青翠蛙明灯	qing cui wa ming deng	1
-青底	qing di	33
+青底	qing di	4
 轻功雪上飘	qing gong xue shang piao	3
 青金石块	qing jin shi kuai	4
 青金石矿石	qing jin shi kuang shi	71
@@ -1182,15 +1182,15 @@ sort: by_weight
 绒球葱	rong qiu cong	2
 熔岩桶	rong yan tong	5
 弱充能	ruo chong neng	9
-赛纳	sai na	42
-沙砾	sha li	1276
+赛纳	sai na	6
+沙砾	sha li	173
 沙砾山地	sha li shan di	2
 沙漠湖泊	sha mo hu po	69
 沙漠丘陵	sha mo qiu ling	64
 杀手兔	sha shou tu	112
 杀手宅子	sha shou zhai zi	2
-砂土	sha tu	1231
-砂岩	sha yan	555
+砂土	sha tu	167
+砂岩	sha yan	75
 砂岩楼梯	sha yan lou ti	5
 砂岩墙	sha yan qiang	12
 砂岩台阶	sha yan tai jie	7
@@ -1218,7 +1218,7 @@ sort: by_weight
 深层煤矿石	shen ceng mei kuang shi	1
 神龟药水	shen gui yao shui	2
 神龟之箭	shen gui zhi jian	2
-渗浆	shen jiang	9
+渗浆	shen jiang	1
 渗浆药水	shen jiang yao shui	2
 渗浆之箭	shen jiang zhi jian	2
 深色橡木	shen se xiang mu	39
@@ -1235,10 +1235,10 @@ sort: by_weight
 生鳕鱼	sheng xue yu	9
 生羊肉	sheng yang rou	325
 生猪排	sheng zhu pai	20
-石岸	shi an	37
-石锄	shi chu	7
-石斧	shi fu	245
-石镐	shi gao	17
+石岸	shi an	5
+石锄	shi chu	1
+石斧	shi fu	33
+石镐	shi gao	2
 湿海绵	shi hai mian	86
 石化橡木台阶	shi hua xiang mu tai jie	2
 失活的管珊瑚	shi huo de guan shan hu	1
@@ -1248,16 +1248,16 @@ sort: by_weight
 失活的火珊瑚块	shi huo de huo shan hu kuai	1
 失活的火珊瑚扇	shi huo de huo shan hu shan	1
 失活的气泡珊瑚	shi huo de qi pao shan hu	1
-石剑	shi jian	244
-石匠	shi jiang	908
-尸壳	shi ke	50
+石剑	shi jian	33
+石匠	shi jiang	123
+尸壳	shi ke	7
 尸壳刷怪蛋	shi ke shua guai dan	1
 史莱姆刷怪蛋	shi lai mu shua guai dan	7
 试炼刷怪笼	shi lian shua guai long	2
 试炼钥匙	shi lian yao shi	3
 试炼之兆	shi lian zhi zhao	2
 石楼梯	shi lou ti	58
-石锹	shi qiao	6
+石锹	shi qiao	1
 石首类	shi shou lei	10
 石台阶	shi tai jie	38
 石头按钮	shi tou an niu	7
@@ -1273,7 +1273,7 @@ sort: by_weight
 石英砖	shi ying zhuan	18
 时运	shi yun	7403
 石质压力板	shi zhi ya li ban	8
-石砖	shi zhuan	906
+石砖	shi zhuan	123
 石砖怪物蛋	shi zhuan guai wu dan	1
 石砖楼梯	shi zhuan lou ti	11
 石砖墙	shi zhuan qiang	37
@@ -1294,7 +1294,7 @@ sort: by_weight
 树荫纹样陶片	shu yin wen yang tao pian	1
 书与笔	shu yu bi	90
 熟猪排	shu zhu pai	2
-刷怪	shua guai	980
+刷怪	shua guai	133
 刷怪蛋	shua guai dan	2
 刷怪笼	shua guai long	3
 刷怪笼矿车	shua guai long kuang che	1
@@ -1303,7 +1303,7 @@ sort: by_weight
 摔落高度	shuai luo gao du	4
 摔落缓冲	shuai luo huan chong	2
 拴绳结	shuan sheng jie	3
-霜冰	shuang bing	142
+霜冰	shuang bing	19
 霜炙更新	shuang zhi geng xin	2
 水肺药水	shui fei yao shui	2
 水肺之箭	shui fei zhi jian	2
@@ -1325,7 +1325,7 @@ sort: by_weight
 锁链胸甲	suo lian xiong jia	2
 锁链靴子	suo lian xue zi	2
 它蔓延了	ta man yan le	11
-苔石	tai shi	10
+苔石	tai shi	1
 苔石楼梯	tai shi lou ti	2
 苔石墙	tai shi qiang	2
 苔石台阶	tai shi tai jie	2
@@ -1341,7 +1341,7 @@ sort: by_weight
 探古寻源	tan gu xun yuan	10
 弹射物保护	tan she wu bao hu	3
 探险纹样陶片	tan xian wen yang tao pian	1
-陶瓦	tao wa	1296
+陶瓦	tao wa	175
 陶鱼类	tao yu lei	2
 甜菜根	tian cai gen	1563
 甜菜汤	tian cai tang	19
@@ -1357,35 +1357,35 @@ sort: by_weight
 跳跃提升	tiao yue ti sheng	36
 跳跃药水	tiao yue yao shui	2
 跳跃之箭	tiao yue zhi jian	3
-铁锄	tie chu	11
-铁锭	tie ding	87
-铁斧	tie fu	110
-铁镐	tie gao	43
+铁锄	tie chu	1
+铁锭	tie ding	12
+铁斧	tie fu	15
+铁镐	tie gao	6
 铁护腿	tie hu tui	2
 铁活板门	tie huo ban men	2
-铁剑	tie jian	200
-铁块	tie kuai	1230
+铁剑	tie jian	27
+铁块	tie kuai	166
 铁傀儡刷怪蛋	tie kui lei shua guai dan	6
 铁栏杆	tie lan gan	716
-铁粒	tie li	33
+铁粒	tie li	4
 铁马铠	tie ma kai	2
 铁头盔	tie tou kui	90
 铁胸甲	tie xiong jia	4
 铁靴子	tie xue zi	34
-铁砧	tie zhen	914
-铜灯	tong deng	34
-铜锭	tong ding	17
+铁砧	tie zhen	124
+铜灯	tong deng	5
+铜锭	tong ding	2
 铜格栅	tong ge shan	5
 铜光焕发	tong guang huan fa	9
 铜活板门	tong huo ban men	2
-铜块	tong kuai	189
+铜块	tong kuai	26
 铜矿石	tong kuang shi	64
-铜门	tong men	163
+铜门	tong men	22
 头颅盾徽	tou lu dun hui	2
 头颅纹样陶片	tou lu wen yang tao pian	1
 投掷器	tou zhi qi	132
-土径	tu jing	7
-涂蜡	tu la	251
+土径	tu jing	1
+涂蜡	tu la	34
 涂蜡的铜灯	tu la de tong deng	3
 涂蜡的铜块	tu la de tong kuai	4
 涂蜡的铜门	tu la de tong men	4
@@ -1394,7 +1394,7 @@ sort: by_weight
 兔子脚	tu zi jiao	951
 兔子皮	tu zi pi	114
 兔子刷怪蛋	tu zi shua guai dan	1
-脱蜡	tuo la	58
+脱蜡	tuo la	8
 挖掘工的梦想	wa jue gong de meng xiang	4
 挖掘疲劳	wa jue pi lao	3
 蛙明灯	wa ming deng	2
@@ -1461,7 +1461,7 @@ sort: by_weight
 仙人掌绿	xian ren zhang lv	55
 咸水类	xian shui lei	2
 镶金黑石	xiang jin hei shi	3
-橡木	xiang mu	2638
+橡木	xiang mu	357
 橡木按钮	xiang mu an niu	2
 橡木船	xiang mu chuan	4
 橡木告示牌	xiang mu gao shi pai	10
@@ -1486,7 +1486,7 @@ sort: by_weight
 信标工程师	xin biao gong cheng shi	27
 心碎纹样陶片	xin sui wen yang tao pian	1
 行商羊驼	xing shang yang tuo	2
-星形	xing xing	595
+星形	xing xing	81
 幸运药水	xing yun yao shui	37
 幸运之箭	xing yun zhi jian	43
 行走距离	xing zou ju li	79
@@ -1500,7 +1500,7 @@ sort: by_weight
 嗅探兽蛋	xiu tan shou dan	2
 嗅探兽刷怪蛋	xiu tan shou shua guai dan	1
 嗅探纹样陶片	xiu tan wen yang tao pian	1
-蓄风	xu feng	117
+蓄风	xu feng	16
 蓄风药水	xu feng yao shui	2
 蓄风之箭	xu feng zhi jian	2
 虚空空气	xu kong kong qi	12
@@ -1512,9 +1512,9 @@ sort: by_weight
 旋风纹样陶片	xuan feng wen yang tao pian	2
 悬挂式告示牌	xuan gua shi gao shi pai	26
 玄武岩	xuan wu yan	2221
-雪块	xue kuai	351
+雪块	xue kuai	48
 雪傀儡刷怪蛋	xue kui lei shua guai dan	1
-雪林	xue lin	191
+雪林	xue lin	26
 鳕鱼刷怪蛋	xue yu shua guai dan	1
 鳕鱼桶	xue yu tong	2
 雪之王国	xue zhi wang guo	31
@@ -1537,7 +1537,7 @@ sort: by_weight
 羊刷怪蛋	yang shua guai dan	2
 羊驼刷怪蛋	yang tuo shua guai dan	1
 羊驼唾沫	yang tuo tuo mo	2
-药箭	yao jian	18
+药箭	yao jian	2
 夜视药水	ye shi yao shui	4
 夜视之箭	ye shi zhi jian	2
 移动的活塞	yi dong de huo sai	50
@@ -1546,7 +1546,7 @@ sort: by_weight
 已染色	yi ran se	32
 已设置重生点	yi she zhi chong sheng dian	8
 音符盒	yin fu he	7
-引雷	yin lei	480
+引雷	yin lei	65
 隐身药水	yin shen yao shui	66
 隐身之箭	yin shen zhi jian	3
 音乐唱片	yin yue chang pian	308
@@ -1562,8 +1562,8 @@ sort: by_weight
 樱花树苗	ying hua shu miao	46
 樱花树叶	ying hua shu ye	42
 樱花原木	ying hua yuan mu	18
-营火	ying huo	1059
-荧石	ying shi	30
+营火	ying huo	143
+荧石	ying shi	4
 荧石粉	ying shi fen	2
 鹦鹉螺壳	ying wu luo ke	96
 鹦鹉刷怪蛋	ying wu shua guai dan	1
@@ -1652,7 +1652,7 @@ sort: by_weight
 远程折跃	yuan cheng zhe yue	2
 远古残骸	yuan gu can hai	5
 远古守卫者	yuan gu shou wei zhe	31
-圆石	yuan shi	290
+圆石	yuan shi	39
 圆石怪物蛋	yuan shi guai wu dan	1
 圆石楼梯	yuan shi lou ti	2
 圆石墙	yuan shi qiang	2
@@ -1692,8 +1692,8 @@ sort: by_weight
 造成伤害	zao cheng shang hai	3307
 栅栏门	zha lan men	547
 沾泥的红树根	zhan ni de hong shu gen	1
-战猪	zhan zhu	195
-沼骸	zhao hai	2
+战猪	zhan zhu	26
+沼骸	zhao hai	1
 沼骸刷怪蛋	zhao hai shua guai dan	1
 招募援兵	zhao mu yuan bing	2
 沼泽丘陵	zhao ze qiu ling	7
@@ -1762,16 +1762,16 @@ sort: by_weight
 中棕横条	zhong zong heng tiao	2
 中棕竖条	zhong zong shu tiao	2
 竹按钮	zhu an niu	2
-竹板	zhu ban	437
-猪鼻	zhu bi	1345
+竹板	zhu ban	59
+猪鼻	zhu bi	182
 铸锭或晶体	zhu ding huo jing ti	2
-竹筏	zhu fa	225
+竹筏	zhu fa	30
 竹告示牌	zhu gao shi pai	2
 珠光蛙明灯	zhu guang wa ming deng	1
 竹活板门	zhu huo ban men	2
-竹块	zhu kuai	41
+竹块	zhu kuai	6
 竹林丘陵	zhu lin qiu ling	4
-猪灵	zhu ling	32
+猪灵	zhu ling	4
 猪灵的头	zhu ling de tou	2
 猪灵蛮兵	zhu ling man bing	6
 猪灵刷怪蛋	zhu ling shua guai dan	3
@@ -1784,12 +1784,12 @@ sort: by_weight
 竹栅栏	zhu zha lan	23
 竹栅栏门	zhu zha lan men	3
 竹子盆栽	zhu zi pen zai	23
-砖块	zhuan kuai	2410
+砖块	zhuan kuai	326
 砖块墙	zhuan kuai qiang	21
 砖楼梯	zhuan lou ti	3
 砖台阶	zhuan tai jie	2
 追溯指针	zhui su zhi zhen	2
-紫底	zi di	475
+紫底	zi di	64
 紫珀块	zi po kuai	2
 紫珀楼梯	zi po lou ti	2
 紫珀台阶	zi po tai jie	2
@@ -1836,7 +1836,7 @@ sort: by_weight
 紫斜十字	zi xie shi zi	2
 资源包	zi yuan bao	1212
 紫正十字	zi zheng shi zi	2
-棕底	zong di	31
+棕底	zong di	4
 棕色床	zong se chuang	10
 棕色底波纹	zong se di bo wen	4
 棕色地球	zong se di qiu	38
