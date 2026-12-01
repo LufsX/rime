@@ -32,6 +32,7 @@ engine:
   processors:
     - lua_processor@*auto_space_processor # 中英混输上屏补空格
     - predictor
+    - lua_processor@*predict_history # 简繁联想查词
     - recognizer
     - lua_processor@*select_character # lua 选词扩展
     - key_binder
