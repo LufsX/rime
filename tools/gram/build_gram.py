@@ -410,6 +410,14 @@ def make_endpoint_pool(endpoints: list[tuple[str, str]], workers: int) -> queue.
     return q
 
 
+def ordered_choices(response: dict, expected: int) -> list[dict]:
+    choices = sorted(response.get("choices", ()), key=lambda choice: choice.get("index", -1))
+    indices = [choice.get("index") for choice in choices]
+    if indices != list(range(expected)):
+        raise RuntimeError(f"incomplete or misindexed batch response: expected {expected}, got {indices}")
+    return choices
+
+
 def score_and_save_phrases(
     con: sqlite3.Connection,
     phrases: list[str],
@@ -435,7 +443,7 @@ def score_and_save_phrases(
                 "prompt_logprobs": 0, "return_token_ids": True,
             })
             out = []
-            for w, ch in zip(batch, sorted(resp["choices"], key=lambda c: c["index"])):
+            for w, ch in zip(batch, ordered_choices(resp, len(batch))):
                 tids, lps = ch["prompt_token_ids"], ch["prompt_logprobs"]
                 vals = [lp[str(t)]["logprob"] for t, lp in zip(tids[plen:], lps[plen:]) if lp and str(t) in lp]
                 out.append((w, round(math.fsum(vals) if vals else -30.0, 4)))
@@ -516,7 +524,7 @@ def cmd_distill(args) -> None:
                     "max_tokens": 1, "logprobs": args.logprobs, "temperature": 0,
                 })
                 out = []
-                for (m, k), ch in zip(batch, sorted(resp["choices"], key=lambda c: c["index"])):
+                for (m, k), ch in zip(batch, ordered_choices(resp, len(batch))):
                     top = (ch.get("logprobs") or {}).get("top_logprobs", [{}])[0] or {}
                     hits, t1s, eos_lps = [], [], []
                     for tok_txt, lp in top.items():
@@ -574,7 +582,7 @@ def cmd_distill(args) -> None:
                     "max_tokens": 1, "logprobs": args.logprobs, "temperature": 0,
                 })
                 out = []
-                for ((m, k, t1), lp1), ch in zip(batch, sorted(resp["choices"], key=lambda c: c["index"])):
+                for ((m, k, t1), lp1), ch in zip(batch, ordered_choices(resp, len(batch))):
                     top = (ch.get("logprobs") or {}).get("top_logprobs", [{}])[0] or {}
                     hits = []
                     for t2, full_w in v2_by_t1.get(t1, ()):

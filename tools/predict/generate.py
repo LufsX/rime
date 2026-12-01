@@ -240,6 +240,14 @@ def write_rows(path: Path, ordered_keys: list[str], rows: dict[str, tuple[list[s
     tmp.replace(path)
 
 
+def ordered_choices(response: dict, expected: int) -> list[dict]:
+    choices = sorted(response.get("choices", ()), key=lambda choice: choice.get("index", -1))
+    indices = [choice.get("index") for choice in choices]
+    if indices != list(range(expected)):
+        raise RuntimeError(f"incomplete or misindexed batch response: expected {expected}, got {indices}")
+    return choices
+
+
 def score_conditional_lps(
     endpoints: list[tuple[str, str]],
     rows: dict[str, tuple[list[str], list[str]]],
@@ -294,8 +302,9 @@ def score_conditional_lps(
                     "return_token_ids": True,
                 },
             )
+            choices = ordered_choices(resp, len(batch))
             out = []
-            for s, ch in zip(batch, sorted(resp["choices"], key=lambda x: x["index"])):
+            for s, ch in zip(batch, choices):
                 tids, lps = ch["prompt_token_ids"], ch["prompt_logprobs"]
                 vals = [lp[str(t)]["logprob"] for t, lp in zip(tids[plen:], lps[plen:]) if lp and str(t) in lp]
                 out.append((s, math.fsum(vals) if vals else -30.0))
