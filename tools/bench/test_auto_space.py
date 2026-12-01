@@ -1,3 +1,4 @@
+import os
 import shutil
 import subprocess
 import tempfile
@@ -5,6 +6,9 @@ import unittest
 from pathlib import Path
 
 import run_bench as bench
+
+# 默认只跑全拼，RIME_BENCH_ALL_SCHEMAS=1 时才覆盖另外四套
+SCHEMAS = bench.ALL_SCHEMAS if os.environ.get("RIME_BENCH_ALL_SCHEMAS") else ("lufs_pinyin",)
 
 
 ENTER = (0xFF0D, 0)
@@ -24,10 +28,10 @@ class AutoSpaceTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory(prefix="rime-space-test-")
         cls.addClassCleanup(temp.cleanup)
         cls.user_dir = Path(temp.name)
-        ok, prisms = bench.build_temp_user_dir(cls.user_dir, bench.ROOT / "qwen-zh-hans.gram")
+        ok, prisms = bench.build_temp_user_dir(cls.user_dir, bench.ROOT / "qwen-zh-hans.gram", schemas=SCHEMAS)
         if not ok:
             raise RuntimeError(f"Schema deployment failed ({prisms})")
-        for schema in bench.ALL_SCHEMAS:
+        for schema in SCHEMAS:
             shutil.copyfile(bench.ROOT / "tools/patch/enable_ascii.yaml", cls.user_dir / f"{schema}.custom.yaml")
         subprocess.run(
             [str(bench.RIME_DEPLOYER), "--build", str(cls.user_dir), str(bench.SQUIRREL_SHARED)],
@@ -79,8 +83,8 @@ class AutoSpaceTest(unittest.TestCase):
         self.assertEqual(self.text_after("ni'hao ", LEFT, *SWITCH, "Test", *SWITCH), "你 Test 好")
         self.assertEqual(self.text_after("ni'hao ", LEFT, *SWITCH, "Test", ENTER), "你 Test\n好")
 
-    def test_all_schemas(self):
-        for schema in bench.ALL_SCHEMAS:
+    def test_schema_consistency(self):
+        for schema in SCHEMAS:
             with self.subTest(schema=schema):
                 chinese = bench.load_schema_encoder(schema)("ni hao")
                 self.assertEqual(self.text_after(chinese + " ", *SWITCH, "Test", schema=schema), "你好 Test")

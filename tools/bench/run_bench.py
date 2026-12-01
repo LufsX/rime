@@ -211,6 +211,7 @@ def build_temp_user_dir(
     td: Path,
     gram_path: Path,
     fuzzy_rules: tuple[str, ...] = (),
+    schemas: tuple[str, ...] = ("lufs_pinyin",),
 ) -> tuple[bool, list[str]]:
     for name in (
         "default.yaml", "extended.dict.yaml", "lufs_symbols.yaml", "custom_phrase.txt",
@@ -222,13 +223,16 @@ def build_temp_user_dir(
     for d in ("dicts", "lua", "opencc"):
         shutil.copytree(ROOT / d, td / d)
 
-    # Enable all 5 schemas in temp default.yaml so every schema is deployed & verified
+    # 只部署本次要评的方案，其余在临时 default.yaml 里注释掉，避免白编译棱镜
     dy = (td / "default.yaml").read_text(encoding="utf-8")
-    for sid in ("lufs_mspy", "lufs_dpy", "lufs_pyjj"):
-        dy = dy.replace(f"# - schema: {sid}", f"- schema: {sid}")
+    for sid in ALL_SCHEMAS:
+        if sid not in schemas:
+            dy = dy.replace(f"- schema: {sid} ", f"# - schema: {sid} ")
     (td / "default.yaml").write_text(dy, encoding="utf-8")
 
     for schema in FUZZY_SCHEMAS:
+        if schema not in schemas:
+            continue
         rules = [
             derive
             for pair in fuzzy_rules
@@ -246,7 +250,7 @@ def build_temp_user_dir(
         capture_output=True, text=True,
     )
     prisms = sorted(p.name for p in (td / "build").glob("*.prism.bin")) if (td / "build").is_dir() else []
-    return (res.returncode == 0 and len(prisms) >= 5), prisms
+    return (res.returncode == 0 and len(prisms) >= len(schemas)), prisms
 
 
 def run_probe_session(probe_bin: Path, ud: Path, schema_id: str, commands: list[str]) -> list[list[str]]:
@@ -561,9 +565,10 @@ def run_suite_for_gram(
     }
     with tempfile.TemporaryDirectory(prefix="rime-bench-exact-") as td:
         ud = Path(td)
-        ok_deploy, prisms = build_temp_user_dir(ud, gram_path)
+        ok_deploy, prisms = build_temp_user_dir(ud, gram_path, schemas=schemas)
         result["deploy_ok"] = ok_deploy
         result["prisms"] = prisms
+        result["deploy_expected"] = len(schemas)
         if not ok_deploy:
             raise RuntimeError(f"Deploy failed for {gram_path}")
         for sid in schemas:
@@ -574,7 +579,7 @@ def run_suite_for_gram(
     for label, rules in fuzzy_profiles.items():
         with tempfile.TemporaryDirectory(prefix="rime-bench-fuzzy-") as td:
             ud = Path(td)
-            ok_deploy, _ = build_temp_user_dir(ud, gram_path, rules)
+            ok_deploy, _ = build_temp_user_dir(ud, gram_path, rules, schemas=schemas)
             if not ok_deploy:
                 raise RuntimeError(f"Deploy failed for {gram_path} with fuzzy profile {label}")
             scores = {
@@ -624,7 +629,11 @@ def compare_grams(candidate: dict, baseline: dict) -> dict:
 
 def print_report(res: dict) -> None:
     print(f"\n================ LufsX/rime COMPREHENSIVE BENCHMARK ================")
-    print(f"Gram: {Path(res['gram']).name} ({res['gram_mb']:.2f} MiB) | Deploy 5/5: {'PASS' if res['deploy_ok'] else 'FAIL'} ({len(res['prisms'])} prisms)")
+    expected = res.get("deploy_expected", len(ALL_SCHEMAS))
+    print(
+        f"Gram: {Path(res['gram']).name} ({res['gram_mb']:.2f} MiB) | "
+        f"Deploy {len(res['prisms'])}/{expected}: {'PASS' if res['deploy_ok'] else 'FAIL'}"
+    )
 
     pin = res["exact"]["lufs_pinyin"]
     print(f"\n--- 1. Overall Schema Matrix ({pin['n']} cases, {len(pin['by_cat'])} categories) ---")
@@ -684,9 +693,12 @@ def print_auxiliary(aux: dict) -> None:
     pr = aux["predict"]
     ct = aux["controls"]
     ft = aux["features"]
-    print(f"  Jianpin / Retroflex Abbrev : Top-1={jp['top1']}/{jp['n']} ({jp['top1']/jp['n']:.1%}) | Top-4={jp['top4']}/{jp['n']} ({jp['top4']/jp['n']:.1%})")
-    print(f"  Contextual Collocation     : Top-1={ctx['top1']}/{ctx['n']} ({ctx['top1']/ctx['n']:.1%}) | Top-4={ctx['top4']}/{ctx['n']} ({ctx['top4']/ctx['n']:.1%}) [ctx_commit={ctx['ctx_ok']}/{ctx['n']}]")
-    print(f"  Prediction Smoke (Top-4)   : {pr['hit4']}/{pr['n']} ({pr['hit4']/pr['n']:.1%})")
+    def pct(hit: int, total: int) -> str:
+        return f"{hit / total:.1%}" if total else "—"
+
+    print(f"  Jianpin / Retroflex Abbrev : Top-1={jp['top1']}/{jp['n']} ({pct(jp['top1'], jp['n'])}) | Top-4={jp['top4']}/{jp['n']} ({pct(jp['top4'], jp['n'])})")
+    print(f"  Contextual Collocation     : Top-1={ctx['top1']}/{ctx['n']} ({pct(ctx['top1'], ctx['n'])}) | Top-4={ctx['top4']}/{ctx['n']} ({pct(ctx['top4'], ctx['n'])}) [ctx_commit={ctx['ctx_ok']}/{ctx['n']}]")
+    print(f"  Prediction Smoke (Top-4)   : {pr['hit4']}/{pr['n']} ({pct(pr['hit4'], pr['n'])})")
     print(f"  Prediction Controls        : {ct['score']} ({ct['detail']})")
     print(f"  Features (Lua/U/Sym/Emoji) : {ft['pass']}/{ft['n']}")
     for d in ft["details"]:
