@@ -30,13 +30,14 @@ switches:
 
 engine:
   processors:
+    - lua_processor@*auto_space_processor # 中英混输上屏补空格
     - predictor
     - recognizer
     - lua_processor@*select_character # lua 选词扩展
-    - lua_processor@*auto_space_processor # 中英混输回车上屏补空格与换行重置
     - key_binder
     - speller
     - selector
+    - lua_processor@*auto_space_processor*punctuation
     - punctuator
     - navigator
     - express_editor
@@ -52,11 +53,12 @@ engine:
     - lua_translator@*unicode_input # Unicode 输入支持
     - table_translator@custom_phrase # 用户自定义词典
     - script_translator
+    - lua_translator@*auto_space*raw
   filters:
     - simplifier@emoji_suggestion
     - simplifier@traditionalize # 简繁转化
-    - uniquifier # 去重
     - lua_filter@*auto_space # 中英混输自动补空格
+    - uniquifier # 去重
     # - lua_filter@*candidate_sorting.long_phrase_first # 最长词组和单字在先
     # - lua_filter@*candidate_sorting.single_char_first # 单字优先
     # - lua_filter@*candidate_sorting.single_char_only # 只显示单字
