@@ -1,184 +1,305 @@
--- auto_space_processor: 中文与英文之间补空格（同一组合内与跨上屏）。
-
-local STALE_SECONDS = 8
-
-local RESET_KEYS = {
-    Return = true,
-    KP_Enter = true,
-    BackSpace = true,
-    Delete = true,
-    Escape = true,
-    Home = true,
-    End = true,
-    Page_Up = true,
-    Page_Down = true,
-    Tab = true,
-}
-
--- 光标移动后在文字中间插入英文时，右侧也要补空格
-local CURSOR_KEYS = {
-    Left = true,
-    Right = true,
-    Up = true,
-    Down = true,
-    Home = true,
-    End = true,
-    Page_Up = true,
-    Page_Down = true,
-}
-
-local function is_cjk(cp)
-    return cp and (
-        (cp >= 0x4E00 and cp <= 0x9FFF)
-        or (cp >= 0x3400 and cp <= 0x4DBF)
-        or (cp >= 0x20000 and cp <= 0x2A6DF)
-    )
-end
-
-local function is_ascii_alnum(cp)
-    return cp and (
-        (cp >= 0x30 and cp <= 0x39)
-        or (cp >= 0x41 and cp <= 0x5A)
-        or (cp >= 0x61 and cp <= 0x7A)
-    )
-end
-
-local function first_codepoint(s)
-    if not s or s == "" then
-        return nil
-    end
-    local ok, cp = pcall(utf8.codepoint, s, 1)
-    return ok and cp or nil
-end
-
-local function last_codepoint(s)
-    if not s or s == "" then
-        return nil
-    end
-    local pos = utf8.offset(s, -1)
-    if not pos then
-        return nil
-    end
-    local ok, cp = pcall(utf8.codepoint, s, pos)
-    return ok and cp or nil
-end
-
-local function needs_space(prev_text, next_text)
-    local prev_cp = last_codepoint(prev_text)
-    local curr_cp = first_codepoint(next_text)
-    if not prev_cp or not curr_cp then
-        return false
-    end
-    return (is_cjk(prev_cp) and is_ascii_alnum(curr_cp))
-        or (is_ascii_alnum(prev_cp) and is_cjk(curr_cp))
-end
-
-local function recent_prev_text(context)
-    if context:get_property("auto_space_cleared") == "1" then
-        return nil
-    end
-    local ts = tonumber(context:get_property("auto_space_ts") or "0") or 0
-    if ts <= 0 or (os.time() - ts) > STALE_SECONDS then
-        return nil
-    end
-    local history = context.commit_history
-    if history and not history:empty() then
-        local last = history:back()
-        if last and last.text and last.text ~= "" then
-            return last.text
-        end
-    end
-    local cached = context:get_property("auto_space_last")
-    if cached and cached ~= "" then
-        return cached
-    end
-    return nil
-end
-
+local spacing = require("auto_space_common")
 local M = {}
 
+local RESET = {
+    Tab = true, ISO_Left_Tab = true,
+    Up = true, Down = true, Home = true, End = true, Page_Up = true, Page_Down = true,
+    Escape = true, Insert = true,
+}
+local MODIFIER_SWITCHES = {Shift_L = true, Shift_R = true, Control_L = true, Control_R = true}
+local NEUTRAL_KEYCODE = 0
+
+local function code_switches(config)
+    local path = "ascii_composer/switch_key"
+    local processors = config:get_list("engine/processors")
+    local recognizer_seen = false
+    for index = 0, processors.size - 1 do
+        local processor = processors:get_value_at(index)
+        local name = processor and processor:get_string()
+        if name == "recognizer" then
+            recognizer_seen = true
+        elseif name == "ascii_composer" then
+            local bindings = config:get_map(path)
+            if not bindings then
+                bindings = Config(rime_api.get_user_data_dir() .. "/build/default.yaml"):get_map(path)
+            end
+            local switches = {}
+            if bindings then
+                for _, name in ipairs(bindings:keys()) do
+                    if bindings:get_value(name):get_string() == "commit_code" then
+                        switches[KeyEvent(name).keycode] = name
+                    end
+                end
+            end
+            return switches, not recognizer_seen
+        end
+    end
+    return {}, false
+end
+
+local function printable(key)
+    local code = key.keycode
+    if code >= 0xFFB0 and code <= 0xFFB9 then
+        return string.char(code - 0xFFB0 + 0x30)
+    end
+    if code >= 0x20 and code <= 0x7E then
+        return string.char(code)
+    end
+end
+
+local function unhandled(engine, context, key)
+    if key:release() or not context:get_option("auto_space") then
+        return
+    end
+    local name = key:repr():match("[^+]+$")
+    if name:match("_[LR]$") or name == "Caps_Lock" or name == "Eisu_toggle" then
+        return
+    end
+    if RESET[name] or key:ctrl() or key:alt() or key:super()
+        or (key:shift() and (name == "Left" or name == "Right" or name == "Delete" or name == "BackSpace")) then
+        spacing.set_neighbors(context, "", "")
+        return
+    end
+    if name == "Return" or name == "KP_Enter" then
+        spacing.record(context, "\n")
+        return
+    end
+
+    local left, right = spacing.neighbors(context)
+    if name == "Left" or name == "BackSpace" then
+        local last = utf8.offset(left, -1)
+        if last then
+            local char = left:sub(last)
+            spacing.set_neighbors(context, left:sub(1, last - 1), name == "Left" and char .. right or right)
+        else
+            spacing.set_neighbors(context, "", "")
+        end
+    elseif name == "Right" or name == "Delete" then
+        local next_pos = utf8.offset(right, 2)
+        if next_pos then
+            local char = right:sub(1, next_pos - 1)
+            spacing.set_neighbors(context, name == "Right" and left .. char or left, right:sub(next_pos))
+        elseif name == "Right" then
+            spacing.set_neighbors(context, "", "")
+        end
+    else
+        local char = printable(key)
+        if char then
+            if context.input == "" and spacing.needs_space(left, char) then
+                engine:commit_text(" ")
+                context.commit_history:pop_back()
+                char = " " .. char
+            end
+            spacing.record(context, char)
+        end
+    end
+end
+
+local function flush_ascii(env, line_break)
+    local engine = env.engine
+    local context = engine.context
+    env.ascii_pending = false
+    local left, right = spacing.neighbors(context)
+    spacing.commit(engine, spacing.format(context.input, left, line_break and "" or right))
+end
+
 function M.init(env)
-    local ctx = env.engine.context
-    env.commit_conn = ctx.commit_notifier:connect(function(c)
-        c:set_property("auto_space_ts", tostring(os.time()))
-        c:set_property("auto_space_cleared", "0")
-        c:set_property("auto_space_cursor_moved", "0")
-        if c.text and c.text ~= "" then
-            c:set_property("auto_space_last", c.text)
+    local context = env.engine.context
+    env.code_switches, env.ascii_before_recognizer = code_switches(env.engine.schema.config)
+    env.spacing_id = spacing.attach(context)
+    env.commit_conn = context.commit_notifier:connect(function(ctx)
+        if ctx:get_option("auto_space") then
+            spacing.record(ctx, ctx:get_commit_text())
+            env.ascii_committed = env.ascii_pending
+        end
+    end)
+    if context.unhandled_key_notifier then
+        env.unhandled_conn = context.unhandled_key_notifier:connect(function(ctx, key)
+            unhandled(env.engine, ctx, key)
+        end)
+    end
+    env.option_conn = context.option_update_notifier:connect(function(ctx, option)
+        if option == "auto_space" and not ctx:get_option(option) then
+            spacing.set_neighbors(ctx, "", "")
+            env.ascii_pending = false
+            env.ascii_committed = false
+        elseif option == "ascii_mode" and not ctx:get_option(option) and env.ascii_pending then
+            if ctx.input ~= "" then
+                flush_ascii(env)
+            elseif env.ascii_committed then
+                local left, right = spacing.neighbors(ctx)
+                if spacing.needs_space(left, right) then
+                    spacing.commit(env.engine, " ")
+                end
+            end
+            env.ascii_pending = false
+            env.ascii_committed = false
         end
     end)
 end
 
 function M.fini(env)
-    if env.commit_conn then
-        env.commit_conn:disconnect()
-        env.commit_conn = nil
+    env.commit_conn:disconnect()
+    env.option_conn:disconnect()
+    if env.unhandled_conn then
+        env.unhandled_conn:disconnect()
     end
+    spacing.detach(env.spacing_id)
+end
+
+local function raw_commit(engine, keep_selection)
+    local context = engine.context
+    local input = context.input
+    local left, right = spacing.neighbors(context)
+    if keep_selection then
+        local original = context:get_commit_text()
+        local formatted = spacing.format(spacing.format_inside(original), left, right)
+        if formatted == original then
+            return 2
+        end
+        spacing.commit(engine, formatted)
+        return 1
+    end
+    local prefix, consumed = spacing.prefix(context, #input, true)
+    local raw = input:sub(consumed + 1)
+    local formatted = spacing.format(spacing.format_inside(raw), prefix ~= "" and prefix or left, right)
+    if raw == "" or formatted == raw then
+        return 2
+    end
+    spacing.commit(engine, prefix .. formatted)
+    return 1
+end
+
+local function switches_with_code(key, env)
+    local name = env.code_switches[key.keycode]
+    local release = key:release()
+    if name == "Caps_Lock" or name == "Eisu_toggle" then
+        env.switch_press = nil
+        return not release and not key:caps()
+    end
+
+    local pressed = env.switch_press
+    if not release then
+        if name and MODIFIER_SWITCHES[name] and not key:alt() and not key:super() and not key:caps()
+            and not (key:shift() and key:ctrl()) and rime_api.get_time_ms then
+            if not pressed then
+                env.switch_press = {code = key.keycode, time = rime_api.get_time_ms()}
+            end
+        else
+            env.switch_press = nil
+        end
+    elseif pressed and (name or key.keycode >= 0xFFE1 and key.keycode <= 0xFFEE) then
+        env.switch_press = nil
+        return pressed.code == key.keycode and rime_api.get_time_ms() - pressed.time < 500
+    end
+    return false
 end
 
 function M.func(key, env)
-    if key:release() then
-        return 2 -- kNoop
-    end
-
     local engine = env.engine
     local context = engine.context
-    local repr = key:repr()
-
-    -- 非输入态下按换行/删除等：清空前文衔接状态，避免行首误加空格
-    if not context:is_composing() then
-        if RESET_KEYS[repr] then
-            context:set_property("auto_space_cleared", "1")
-        end
-        if CURSOR_KEYS[repr] then
-            context:set_property("auto_space_cursor_moved", "1")
-        end
-        return 2 -- kNoop
-    end
-
     if not context:get_option("auto_space") then
-        return 2 -- kNoop
+        env.switch_press = nil
+        return 2
+    end
+    if key.keycode == NEUTRAL_KEYCODE then
+        return 2
     end
 
-    local is_enter = (repr == "Return" or repr == "KP_Enter")
-    local is_raw_space = (repr == "space" and not context:has_menu())
-    if not (is_enter or is_raw_space) then
-        return 2 -- kNoop
-    end
-
-    local raw_input = context.input
-    if not raw_input or raw_input == "" then
-        return 2 -- kNoop
-    end
-
-    local comp = context.composition
-    local confirmed = ""
-    local tail = raw_input
-    if comp and not comp:empty() and context.clear_non_confirmed_composition then
-        local seg = comp:back()
-        if seg and seg.start > 0 and seg.start < #raw_input then
-            tail = raw_input:sub(seg.start + 1)
-            context:clear_non_confirmed_composition()
-            confirmed = context:get_commit_text()
+    local switch_was_pressed = env.switch_press ~= nil
+    if switches_with_code(key, env) and context.input ~= "" then
+        if env.ascii_pending then
+            flush_ascii(env)
+        else
+            raw_commit(engine)
         end
+        return 2
+    end
+    if key:release() then
+        return 2
     end
 
-    local out
-    if confirmed ~= "" then
-        local sep = needs_space(confirmed, tail) and " " or ""
-        out = confirmed .. sep .. tail
-    else
-        local prev = recent_prev_text(context)
-        if not (prev and needs_space(prev, raw_input)) then
+    local repr = key:repr()
+    local enter = repr == "Return" or repr == "KP_Enter"
+    local modified = key:ctrl() or key:alt() or key:super()
+    local char = not modified and printable(key)
+    if context:get_option("ascii_mode") then
+        if env.ascii_pending and context.input == "" then
+            env.ascii_pending = false
+            env.ascii_committed = false
+        end
+        if env.ascii_pending then
+            if switch_was_pressed and (char or repr == "BackSpace" or repr == "Escape") then
+                engine:process_key(KeyEvent(NEUTRAL_KEYCODE, 0))
+            end
+            if repr == "BackSpace" then
+                context:pop_input()
+                if context.input == " " then
+                    context:clear()
+                end
+                return 1
+            elseif repr == "Escape" then
+                env.ascii_pending = false
+                context:clear()
+                return 1
+            elseif char == " " then
+                env.ascii_pending = false
+                spacing.commit(engine, context.input .. " ")
+                return 1
+            elseif char then
+                context:push_input(char)
+                return 1
+            elseif enter or RESET[repr] or repr == "Left" or repr == "Right" or repr == "Delete" then
+                flush_ascii(env, enter)
+            end
             return 2
+        elseif context.input == "" and char then
+            local left, right = spacing.neighbors(context)
+            local leading = spacing.needs_space(left, char)
+            local trailing = spacing.needs_space(char, right)
+            if switch_was_pressed and (leading or trailing or not env.ascii_before_recognizer) then
+                engine:process_key(KeyEvent(NEUTRAL_KEYCODE, 0))
+            end
+            if trailing then
+                env.ascii_pending = true
+                context:push_input(leading and " " .. char or char)
+                return 1
+            elseif leading then
+                spacing.commit(engine, " " .. char)
+                return 1
+            elseif not env.ascii_before_recognizer then
+                return 0
+            end
         end
-        local moved = context:get_property("auto_space_cursor_moved") == "1"
-        out = " " .. raw_input .. ((moved or is_enter) and " " or "")
     end
 
-    engine:commit_text(out)
-    context:clear()
-    return 1 -- kAccepted
+    if context.input ~= "" and (enter or (repr == "space" and not context:has_menu())) then
+        return raw_commit(engine, not enter)
+    end
+    return 2
+end
+
+function M.punctuation(key, env)
+    local engine = env.engine
+    local context = engine.context
+    if key:release() or key:ctrl() or key:alt() or key:super() or context.input == ""
+        or not context:get_option("auto_space") or context:get_option("ascii_punct") then
+        return 2
+    end
+    local char = printable(key)
+    local left, right = spacing.neighbors(context)
+    if right == "" or not char or not char:match("%p") then
+        return 2
+    end
+    local shape = context:get_option("full_shape") and "full_shape" or "half_shape"
+    local mapping = engine.schema.config:get_map("punctuator/" .. shape)
+    if mapping and mapping:has_key(char) and context:get_commit_text():sub(-1) == " " then
+        spacing.set_neighbors(context, left, "")
+        context:refresh_non_confirmed_composition()
+        context:get_commit_text()
+        spacing.set_neighbors(context, left, right)
+    end
+    return 2
 end
 
 return M
