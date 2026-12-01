@@ -12,7 +12,7 @@ recipe:
 patch_files:
   ${schema:-lufs_flypy}.custom.yaml:
     patch/+:
-      engine/processors/@before 4: ascii_composer
+      engine/processors/@before 1: ascii_composer
       engine/segmentors/@before 0: ascii_segmentor
       switches/@before 0:
         name: ascii_mode
