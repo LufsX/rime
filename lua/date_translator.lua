@@ -1,50 +1,51 @@
--- date_translator: 时间/日期快捷输入
-local function tz_offset()
-    local z = os.date("%z")
-    if z and #z == 5 then
-        return z:sub(1, 3) .. ":" .. z:sub(4, 5)
+local FORMATS = {
+    date = {"%Y-%m-%d", "%Y年%m月%d日", "%Y/%m/%d", "%Y%m%d", "%d%b%y"},
+    time = {"%H:%M:%S", "%H:%M", "%H时%M分%S秒", "%H%M%S"},
+    datetime = {"%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M", "%Y%m%d%H%M"},
+    month = {"%B", "%b"},
+}
+local WEEKDAYS = {"日", "一", "二", "三", "四", "五", "六"}
+
+local function iso_datetime(now, format)
+    local ok, offset = pcall(os.date, "%z", now)
+    if ok and offset then
+        local sign, hours, minutes = offset:match("^([+-])(%d%d):?(%d%d)$")
+        if sign and tonumber(hours) <= 23 and tonumber(minutes) < 60 then
+            return os.date(format, now) .. sign .. hours .. ":" .. minutes
+        end
     end
-    return "+00:00"
+    return os.date("!" .. format, now + 8 * 3600) .. "+08:00"
 end
 
-local function date_translator(input, seg)
-    if (input == "date") then
-        --- Candidate(type, start, end, text, comment)
-        yield(Candidate("date", seg.start, seg._end, os.date("%Y-%m-%d"), ""))
-        yield(Candidate("date", seg.start, seg._end, os.date("%Y年%m月%d日"), ""))
-        yield(Candidate("date", seg.start, seg._end, os.date("%Y/%m/%d"), ""))
-        yield(Candidate("date", seg.start, seg._end, os.date("%Y%m%d"), ""))
-        yield(Candidate("date", seg.start, seg._end, string.upper(os.date("%d%b%y")), ""))
-    elseif (input == "time") then
-        --- Candidate(type, start, end, text, comment)
-        yield(Candidate("time", seg.start, seg._end, os.date("%H:%M:%S"), ""))
-        yield(Candidate("time", seg.start, seg._end, os.date("%H:%M"), ""))
-        yield(Candidate("time", seg.start, seg._end, os.date("%H时%M分%S秒"), ""))
-        yield(Candidate("time", seg.start, seg._end, os.date("%H%M%S"), ""))
-    elseif (input == "timestamp") then
-        --- Candidate(type, start, end, text, comment)
-        yield(Candidate("time", seg.start, seg._end, string.format("%d", os.time()), ""))
-    elseif (input == "datetime") then
-        --- Candidate(type, start, end, text, comment)
-        yield(Candidate("datetime", seg.start, seg._end, os.date("%Y-%m-%d %H:%M:%S"), ""))
-        yield(Candidate("datetime", seg.start, seg._end, os.date("%Y-%m-%dT%H:%M:%S") .. tz_offset(), ""))
-        yield(Candidate("datetime", seg.start, seg._end, os.date("%Y-%m-%d %H:%M"), ""))
-        yield(Candidate("datetime", seg.start, seg._end, os.date("%Y%m%d%H%M"), ""))
-    elseif (input == "week") then
-        -- 输入星期
-        -- @JiandanDream
-        -- https://github.com/KyleBing/rime-wubi86-jidian/issues/54
-        local weekTab = {'日', '一', '二', '三', '四', '五', '六'}
-        local idx = tonumber(os.date("%w")) + 1
-        yield(Candidate("week", seg.start, seg._end, "周" .. weekTab[idx], ""))
-        yield(Candidate("week", seg.start, seg._end, "星期" .. weekTab[idx], ""))
-        yield(Candidate("week", seg.start, seg._end, os.date("%A"), ""))
-        yield(Candidate("week", seg.start, seg._end, os.date("%a"), ""))
-        yield(Candidate("week", seg.start, seg._end, os.date("%W"), "周数"))
-    elseif (input == "month") then
-        -- 输入月份英文
-        yield(Candidate("month", seg.start, seg._end, os.date("%B"), ""))
-        yield(Candidate("month", seg.start, seg._end, os.date("%b"), ""))
+local function date_translator(input, segment)
+    local formats = FORMATS[input]
+    if not formats and input ~= "timestamp" and input ~= "week" then
+        return
+    end
+
+    local now = os.time()
+    if formats then
+        for index, format in ipairs(formats) do
+            local text
+            if input == "datetime" and index == 2 then
+                text = iso_datetime(now, format)
+            else
+                text = os.date(format, now)
+                if input == "date" and index == 5 then
+                    text = text:upper()
+                end
+            end
+            yield(Candidate(input, segment.start, segment._end, text, ""))
+        end
+    elseif input == "timestamp" then
+        yield(Candidate("time", segment.start, segment._end, tostring(now), ""))
+    else
+        local day = WEEKDAYS[os.date("*t", now).wday]
+        yield(Candidate("week", segment.start, segment._end, "周" .. day, ""))
+        yield(Candidate("week", segment.start, segment._end, "星期" .. day, ""))
+        yield(Candidate("week", segment.start, segment._end, os.date("%A", now), ""))
+        yield(Candidate("week", segment.start, segment._end, os.date("%a", now), ""))
+        yield(Candidate("week", segment.start, segment._end, os.date("%W", now), "周数"))
     end
 end
 

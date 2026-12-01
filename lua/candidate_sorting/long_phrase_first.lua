@@ -1,29 +1,28 @@
 --- 过滤器：最长词组和单字在先
 local function long_phrase_first(input)
-    local l = {}
-    local s = {}
-    local c = {}
-    local max = 1
-    for cand in input:iter() do
-        if (utf8.len(cand.text) > max) then
-            max = utf8.len(cand.text)
-        end
-        if (utf8.len(cand.text) == 1) then
-            table.insert(c, cand)
-        elseif (utf8.len(cand.text) < max) then
-            table.insert(s, cand)
+    local phrases, characters = {}, {}
+    local longest = 1
+    for candidate in input:iter() do
+        local length = utf8.len(candidate.text) or 0
+        if length == 1 then
+            characters[#characters + 1] = candidate
         else
-            table.insert(l, cand)
+            phrases[#phrases + 1] = {candidate = candidate, length = length}
+            longest = math.max(longest, length)
         end
     end
-    for i, cand in ipairs(l) do
-        yield(cand)
+    for _, phrase in ipairs(phrases) do
+        if phrase.length == longest then
+            yield(phrase.candidate)
+        end
     end
-    for i, cand in ipairs(c) do
-        yield(cand)
+    for _, candidate in ipairs(characters) do
+        yield(candidate)
     end
-    for i, cand in ipairs(s) do
-        yield(cand)
+    for _, phrase in ipairs(phrases) do
+        if phrase.length ~= longest then
+            yield(phrase.candidate)
+        end
     end
 end
 

@@ -1,15 +1,15 @@
 --- 过滤器：单字在先
 local function single_char_first(input)
-    local l = {}
-    for cand in input:iter() do
-        if (utf8.len(cand.text) == 1) then
-            yield(cand)
+    local phrases = {}
+    for candidate in input:iter() do
+        if utf8.len(candidate.text) == 1 then
+            yield(candidate)
         else
-            table.insert(l, cand)
+            phrases[#phrases + 1] = candidate
         end
     end
-    for i, cand in ipairs(l) do
-        yield(cand)
+    for _, candidate in ipairs(phrases) do
+        yield(candidate)
     end
 end
 
