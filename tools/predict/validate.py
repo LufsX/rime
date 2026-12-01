@@ -44,22 +44,33 @@ FORBIDDEN = {
 }
 
 
+def require(condition: bool, message: object) -> None:
+    if not condition:
+        raise ValueError(str(message))
+
+
 def load_tsv(path: Path) -> dict[str, list[str]]:
     grouped: dict[str, list[tuple[int, str]]] = defaultdict(list)
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line or line.startswith("#"):
             continue
-        key, text, raw_weight = line.split("\t")
-        assert HAN.fullmatch(key) and len(key) <= MAX_CONTEXT, line
-        assert HAN.fullmatch(text) and len(text) <= 6, line
-        grouped[key].append((int(raw_weight), text))
+        parts = line.split("\t")
+        require(len(parts) == 3, f"{path}:{line_no}: expected 3 tab-separated fields: {line!r}")
+        key, text, raw_weight = parts
+        require(bool(HAN.fullmatch(key)) and len(key) <= MAX_CONTEXT, f"{path}:{line_no}: invalid key: {key!r}")
+        require(bool(HAN.fullmatch(text)) and len(text) <= 6, f"{path}:{line_no}: invalid candidate: {text!r}")
+        try:
+            weight = int(raw_weight)
+        except ValueError as exc:
+            raise ValueError(f"{path}:{line_no}: invalid weight: {raw_weight!r}") from exc
+        grouped[key].append((weight, text))
     rows: dict[str, list[str]] = {}
     for key, items in grouped.items():
         weights = [w for w, _ in items]
-        assert weights == sorted(weights, reverse=True), (key, items)
+        require(weights == sorted(weights, reverse=True), (key, items))
         texts = [t for _, t in items]
-        assert 1 <= len(texts) <= MAX_CANDIDATES, (key, texts)
-        assert len(texts) == len(set(texts)), (key, texts)
+        require(1 <= len(texts) <= MAX_CANDIDATES, (key, texts))
+        require(len(texts) == len(set(texts)), (key, texts))
         rows[key] = texts
     return rows
 
@@ -80,7 +91,7 @@ def verify_db_roundtrip(db_path: Path, tsv_path: Path, dump_bin: Path) -> None:
         check=True,
     )
     actual = proc.stdout.decode("utf-8")
-    assert actual == expected, "predict.db round-trip mismatch against TSV"
+    require(actual == expected, "predict.db round-trip mismatch against TSV")
     print(f"Binary predict.db round-trip verified ({len(keys):,} keys, {db_path.stat().st_size:,} bytes)")
 
 
@@ -117,20 +128,20 @@ def main():
     if args.report_only:
         return
 
-    assert all(key in rows for key in DAILY + FOLLOWUPS + EVERYDAY_EXTRA + SLANG)
-    assert sum(word in rows for word in common[:10000]) >= 9500
-    assert rows["西安"] == ["旅游", "的天气", "地铁", "城墙"]
-    assert "的" in rows["重要"] and "的" in rows["可爱"] and "的" in rows["不同"]
-    assert "地" in rows["静静"] and "地" in rows["慢慢"]
-    assert "得" in rows["觉"]
-    assert "的" not in rows["你好"] and "的" not in rows["今天"] and "的" not in rows["下班"]
-    assert rows["我在西安"][0] == "等你"
-    assert rows["去西安"][0] == "旅游"
-    assert rows["知识产"] == ["权"]
-    assert rows["笑死"][0] == "我了"
-    assert rows["叮咚鸡"][0] == "大狗叫"
+    require(all(key in rows for key in DAILY + FOLLOWUPS + EVERYDAY_EXTRA + SLANG), "missing required everyday contexts")
+    require(sum(word in rows for word in common[:10000]) >= 9500, "general top-10,000 coverage below 9,500")
+    require(rows.get("西安") == ["旅游", "的天气", "地铁", "城墙"], ("西安", rows.get("西安")))
+    require(all("的" in rows.get(key, []) for key in ("重要", "可爱", "不同")), "missing required 的 candidates")
+    require(all("地" in rows.get(key, []) for key in ("静静", "慢慢")), "missing required 地 candidates")
+    require("得" in rows.get("觉", []), "missing 觉得 particle candidate")
+    require(all("的" not in rows.get(key, []) for key in ("你好", "今天", "下班")), "forbidden 的 candidate")
+    require(rows.get("我在西安", [None])[0] == "等你", ("我在西安", rows.get("我在西安")))
+    require(rows.get("去西安", [None])[0] == "旅游", ("去西安", rows.get("去西安")))
+    require(rows.get("知识产") == ["权"], ("知识产", rows.get("知识产")))
+    require(rows.get("笑死", [None])[0] == "我了", ("笑死", rows.get("笑死")))
+    require(rows.get("叮咚鸡", [None])[0] == "大狗叫", ("叮咚鸡", rows.get("叮咚鸡")))
     for key, blocked in FORBIDDEN.items():
-        assert not blocked.intersection(rows.get(key, [])), (key, rows.get(key))
+        require(not blocked.intersection(rows.get(key, [])), (key, rows.get(key)))
     total_cands = sum(len(v) for v in rows.values())
     single_cands = sum(1 for v in rows.values() for c in v if len(c) == 1)
     de_rows = sum(1 for v in rows.values() if "的" in v)
@@ -141,11 +152,12 @@ def main():
         f"Quality stats: single-char={single_cands}/{total_cands} ({single_cands/total_cands:.1%}), "
         f"的={de_rows} 地={di_rows} 得={de2_rows} (any={ddd_rows}/{len(rows)} {ddd_rows/len(rows):.1%})"
     )
-    assert 0.03 <= ddd_rows / len(rows) <= 0.35, f"Unbalanced 的/地/得 ratio: {ddd_rows}/{len(rows)}"
-    assert single_cands / total_cands < 0.25, f"Too many single-char candidates: {single_cands}/{total_cands}"
-    if args.db.is_file() and args.dump_predict.is_file():
-        verify_db_roundtrip(args.db, args.tsv, args.dump_predict)
-    print("Release assertions passed")
+    require(0.03 <= ddd_rows / len(rows) <= 0.35, f"Unbalanced 的/地/得 ratio: {ddd_rows}/{len(rows)}")
+    require(single_cands / total_cands < 0.25, f"Too many single-char candidates: {single_cands}/{total_cands}")
+    require(args.db.is_file(), f"predict.db not found: {args.db}")
+    require(args.dump_predict.is_file(), f"dump_predict not found: {args.dump_predict}")
+    verify_db_roundtrip(args.db, args.tsv, args.dump_predict)
+    print("Release validation passed (TSV invariants, quality gates, binary round-trip)")
 
 
 if __name__ == "__main__":

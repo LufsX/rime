@@ -1,10 +1,15 @@
-from scel import SougouScelReader, SougouScelDownloader
-from common import ROOT, build_dict_header, norm_pinyin, read_dict, write_dict
+from __future__ import annotations
+
 import os
-import urllib.parse
-import time
-import requests
 import re
+import tempfile
+import time
+import urllib.parse
+
+import requests
+
+from common import ROOT, build_dict_header, norm_pinyin, read_dict, write_dict
+from scel import SougouScelReader
 
 workDir = os.environ.get("RIME_UPDATE_ROOT") or ROOT
 dict_list = {
@@ -30,28 +35,52 @@ dict_list = {
 }
 
 
+def _get(url: str, **kwargs) -> requests.Response:
+    response = requests.get(url, **kwargs)
+    response.raise_for_status()
+    if not 200 <= response.status_code < 300:
+        raise requests.HTTPError(f"unexpected HTTP status {response.status_code} for {url}")
+    return response
+
+
+def _download_scel(url: str) -> tuple[str, list[object]]:
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Mobile Safari/537.36 "
+        "Edg/134.0.0.0"
+    }
+    response = None
+    output_path = None
+    try:
+        response = _get(url, headers=headers, stream=True, timeout=60)
+        with tempfile.NamedTemporaryFile(prefix="sogou-", suffix=".scel", delete=False) as f:
+            output_path = f.name
+            for chunk in response.iter_content(chunk_size=8192):
+                if chunk:
+                    f.write(chunk)
+        return output_path, [True, tempfile.gettempdir(), output_path]
+    except BaseException:
+        if output_path and os.path.exists(output_path):
+            os.remove(output_path)
+        raise
+    finally:
+        if response is not None:
+            response.close()
+
+
 # 从网页提取更新日期
 def extract_update_date(dict_id):
     url = f"https://pinyin.sogou.com/dict/detail/index/{dict_id}"
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
     }
-    try:
-        response = requests.get(url, headers=headers)
-        response.raise_for_status()
-        if not response.text:
-            return None
-
-        # 正则匹配更新日期
-        pattern = r"<div>更&nbsp;&nbsp;&nbsp;新：(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})</div>"
-        match = re.search(pattern, response.text)
-
-        if match:
-            return match.group(1)
+    response = _get(url, headers=headers, timeout=30)
+    if not response.text:
         return None
-    except Exception as e:
-        print(f"[Dict](Sogou) Failed to obtain the vocabulary update time: {str(e)}")
-        return None
+
+    pattern = r"<div>更&nbsp;&nbsp;&nbsp;新：(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})</div>"
+    match = re.search(pattern, response.text)
+    return match.group(1) if match else None
 
 
 def _norm_pinyin(py_list):
@@ -136,9 +165,9 @@ def convert_to_rime(
         )
 
 
-def main():
-    for key in dict_list:
-        info = dict_list[key]
+def main() -> int:
+    errors: list[str] = []
+    for key, info in dict_list.items():
         dict_id = info["id"]
         dict_name = info["name"]
         dict_desc = info.get("desc", "")
@@ -148,17 +177,23 @@ def main():
 
         print(f"[Dict](Sogou) Processing: {dict_name} (ID: {dict_id})")
 
-        update_date = extract_update_date(dict_id)
-        if update_date:
-            print(f"[Dict](Sogou) Dict Update Date: {update_date}")
+        update_date = None
+        try:
+            update_date = extract_update_date(dict_id)
+            if update_date:
+                print(f"[Dict](Sogou) Dict Update Date: {update_date}")
+        except Exception as exc:
+            message = f"[Dict](Sogou) Failed to obtain the vocabulary update time for {dict_name}: {exc}"
+            errors.append(message)
+            print(message)
 
         url = f"https://pinyin.sogou.com/d/dict/download_cell.php?id={dict_id}&name={urllib.parse.quote(dict_name)}"
         output_path = os.path.join(workDir, "dicts", key)
-        os.makedirs(os.path.dirname(output_path), exist_ok=True)
+        temp_flag = [False, None, None]
 
         try:
-            downloader = SougouScelDownloader()
-            scel_file, temp_flag = downloader.download(url)
+            os.makedirs(os.path.dirname(output_path), exist_ok=True)
+            scel_file, temp_flag = _download_scel(url)
 
             reader = SougouScelReader(scel_file)
             dict_info = reader.read_scel_info()
@@ -179,16 +214,21 @@ def main():
                 max_len=dict_max_len,
             )
             print(f"[Dict](Sogou) Saved to: {output_path}")
-
-            if temp_flag[0] and os.path.exists(temp_flag[2]):
+        except Exception as exc:
+            message = f"[Dict](Sogou) Failed to update dict {dict_name}: {exc}"
+            errors.append(message)
+            print(message)
+        finally:
+            if temp_flag[0] and temp_flag[2] and os.path.exists(temp_flag[2]):
                 os.remove(temp_flag[2])
 
-        except Exception as e:
-            print(f"[Dict](Sogou) Failed to update dict {dict_name}: {str(e)}")
-            continue
+    if errors:
+        print(f"[Dict](Sogou) Update failed with {len(errors)} error(s)")
+        return 1
 
-    print("[Dict](Sogou) All dict update completed!")
+    print("[Dict](Sogou) All dict updates completed!")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
