@@ -1,4 +1,4 @@
-local spacing = require("auto_space_common")
+local spacing = require("lib.spacing")
 local RAW_TAGS = {"uppercase", "camel", "email", "url", "url_plus"}
 
 local function auto_space(input, env)

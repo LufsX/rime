@@ -1,5 +1,5 @@
 -- fcitx5_mobile: 小企鹅手机端，数字直出 + 联想候选时空格不选词
-local spacing = require("auto_space_common")
+local spacing = require("lib.spacing")
 local DIGITS = {}
 for i = 0, 9 do
     DIGITS[tostring(i)] = tostring(i)

@@ -1,6 +1,6 @@
 -- select_character: 以词定字
 -- 详见: https://github.com/BlindingDark/rime-lua-select-character
-local spacing = require("auto_space_common")
+local spacing = require("lib.spacing")
 
 local function extract_character(s, is_first)
     local len = utf8.len(s)

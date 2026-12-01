@@ -1,4 +1,4 @@
-local spacing = require("auto_space_common")
+local spacing = require("lib.spacing")
 local M = {}
 
 local RESET = {
