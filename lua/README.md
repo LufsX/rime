@@ -14,4 +14,4 @@
 | `candidate_sorting/single_char_first.lua` | filter | 在 schema 中取消注释启用 | 把单字排到前面 |
 | `candidate_sorting/single_char_only.lua` | filter | 在 schema 中取消注释启用 | 候选栏只保留单字 |
 
-自动空格依赖 Rime 收到的按键和上屏记录。鼠标跳到任意位置、粘贴和切到系统英文输入源时，Lua 无法读取应用中的光标两侧文字。已有西文补丁可将 `engine/processors/@before 4` 改为 `engine/processors/@before 1`，让 `ascii_composer` 在 `recognizer` 前处理按键。
+自动空格依赖 Rime 收到的按键和上屏记录。鼠标跳到任意位置、粘贴和切到系统英文输入源时，Lua 无法读取应用中的光标两侧文字。`tools/patch/` 的西文补丁用 `engine/processors/@before 1` 把 `ascii_composer` 插到处理器首位；沿用旧版补丁的 `@before 4` 会落到 `recognizer` 之后，需要改成 `@before 1`。
