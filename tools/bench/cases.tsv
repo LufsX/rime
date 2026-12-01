@@ -496,7 +496,7 @@ predict_smoke	predict	xian cun	显存		占用
 # ==============================================================================
 feature_check	feature	date_regex		date	^\d{4}-\d{2}-\d{2}$
 feature_check	feature	time_regex		time	^\d{2}:\d{2}:\d{2}$
-feature_check	feature	datetime_regex		datetime	^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}
+feature_check	feature	datetime_regex		datetime	^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2})?$
 feature_check	feature	timestamp_regex		timestamp	^\d{10}$
 feature_check	feature	unicode_exact		U4e2d	中
 feature_check	feature	symbol_exact		/xl	α

@@ -507,14 +507,38 @@ def check_static_dicts() -> dict:
     issues = []
     total_entries = 0
     dict_files = sorted((ROOT / "dicts").glob("*.dict.yaml"))
-    for p in dict_files:
-        header, entries = util.read_dict(str(p))
+    for path in dict_files:
+        try:
+            raw = path.read_bytes()
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            issues.append(f"{path.name}: invalid UTF-8 at byte {exc.start}")
+            continue
+        if b"\r" in raw:
+            issues.append(f"{path.name}: contains CR/CRLF line endings")
+
+        in_body = False
+        for line_no, line in enumerate(text.splitlines(), 1):
+            if not in_body:
+                in_body = line == "..."
+                continue
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) not in (2, 3) or not parts[0].strip() or not parts[1].strip():
+                issues.append(f"{path.name}:{line_no}: malformed dictionary row")
+            elif len(parts) == 3 and not parts[2].strip().isdigit():
+                issues.append(f"{path.name}:{line_no}: invalid integer weight")
+        if not in_body:
+            issues.append(f"{path.name}: missing YAML body delimiter (...)")
+
+        header, entries = util.read_dict(str(path))
         total_entries += len(entries)
         keys = [util.entry_sort_key(e) for e in entries]
         if keys != sorted(keys):
-            issues.append(f"{p.name}: not canonically sorted")
+            issues.append(f"{path.name}: not canonically sorted")
         if len(keys) != len(set((e[0], e[1]) for e in entries)):
-            issues.append(f"{p.name}: duplicate (word, pinyin) entries")
+            issues.append(f"{path.name}: duplicate (word, pinyin) entries")
     return {"dict_count": len(dict_files), "total_entries": total_entries, "issues": issues, "pass": len(issues) == 0}
 
 
@@ -681,6 +705,8 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Run comprehensive LufsX/rime IME benchmark suite")
     p.add_argument("--gram", default=str(ROOT / "qwen-zh-hans.gram"))
     p.add_argument("--compare-gram", default="", help="Optional baseline .gram for A/B comparison")
+    p.add_argument("--fail-on-regression", action="store_true",
+                   help="Return nonzero when A/B comparison contains a worsened case")
     p.add_argument("--cases", default=str(CASES_TSV))
     p.add_argument("--all-schemas", action="store_true",
                    help="Evaluate all five schemas; default only lufs_pinyin")
@@ -722,6 +748,8 @@ def main() -> None:
         )
         for iss in static_res["issues"]:
             print("  [ISSUE]", iss, file=sys.stderr)
+        if not static_res["pass"]:
+            raise SystemExit(1)
 
     probe_bin = ensure_probe()
     schemas = ALL_SCHEMAS if args.all_schemas else ("lufs_pinyin",)
@@ -741,6 +769,31 @@ def main() -> None:
         res["comparison"] = compare_grams(res, baseline)
 
     print_report(res)
+    hard_failures = []
+    if not res["deploy_ok"]:
+        hard_failures.append("schema deployment")
+    if aux := res.get("aux"):
+        if aux["predict"]["hit4"] != aux["predict"]["n"]:
+            hard_failures.append("prediction smoke")
+        if not aux["controls"]["pass"]:
+            hard_failures.append("prediction controls")
+        if aux["features"]["pass"] != aux["features"]["n"]:
+            hard_failures.append("feature regression")
+    if hard_failures:
+        print("[failed] " + ", ".join(hard_failures), file=sys.stderr)
+        raise SystemExit(1)
+    if args.fail_on_regression:
+        if not args.compare_gram:
+            p.error("--fail-on-regression requires --compare-gram")
+        regressions = [
+            miss
+            for mode in sentence_results(res)
+            for stats in res["comparison"][mode].values()
+            for miss in stats["regressions"]
+        ]
+        if regressions:
+            print(f"[regression] {len(regressions)} worsened cases", file=sys.stderr)
+            raise SystemExit(1)
     if args.show_misses:
         print("\n--- Top-1 Misses (lufs_pinyin exact) ---")
         for m in res["exact"]["lufs_pinyin"]["misses"]:
