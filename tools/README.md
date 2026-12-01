@@ -36,7 +36,7 @@ python3 tools/predict/build.py
 python3 tools/predict/validate.py
 
 # 跑单测、快速基准回归与刷新模型算力总账
-python3 -m unittest tools/gram/test_contrastive.py
+python3 -m unittest discover -s tools -p 'test_*.py'
 python3 tools/bench/run_bench.py
 python3 tools/docs/update_ledger.py
 

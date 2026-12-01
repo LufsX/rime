@@ -28,7 +28,7 @@
 ### 词库、语言模型与联想
 
 - **四层词库**：共 16 个分库、`344,937` 条词，约 `9.02 MiB`。按基础、扩展、专业领域、流行兴趣拆分，不需要的词库可以在 `extended.dict.yaml` 里直接注释掉，全词库均由 `Qwen3.8 27B` 进行复核，详见 [词库说明](dicts/README.md)
-- **长句语言模型**：自带 `14.51 MiB` 的 `qwen-zh-hans.gram`，使用 `Qwen3.5 35B A3B Base` 模型蒸馏得到，用于改善整句连打与开启模糊音时的首选准确率
+- **长句语言模型**：自带 `19.90 MiB` 的 `qwen-zh-hans.gram`，使用 `Qwen3.5 35B A3B Base` 模型蒸馏得到，用于改善整句连打与开启模糊音时的首选准确率
 - **上屏联想**：自带 `2.27 MiB` 的 `predict.db`，使用 Rime 官方 `librime-predict` 插件。部署后按 <kbd>F2</kbd> 打开方案菜单勾选「联想」即可启用，推荐手机使用；继续打字、敲标点或按 <kbd>Esc</kbd> 会自动收起候选
 
 ### 默认按键
@@ -38,8 +38,8 @@
 <!--prettier-ignore-->
 | 按键 | 平台或范围 | 作用 |
 | --- | --- | --- |
-| <kbd>;</kbd> / <kbd>'</kbd> | 通用 | 二选 / 三选 |
-| <kbd>Tab</kbd> 或 <kbd>+</kbd> | 通用 | 下一页 |
+| <kbd>;</kbd> | 除微软双拼外 | 二选；微软双拼中为韵母 ing |
+| <kbd>Tab</kbd> 或 <kbd>=</kbd> | 通用 | 下一页 |
 | <kbd>Shift</kbd> + <kbd>Tab</kbd> 或 <kbd>-</kbd> | 通用 | 上一页 |
 | <kbd>[</kbd> / <kbd>]</kbd> | 通用 | 以词定字，分别上屏当前词的首字或尾字 |
 | <kbd>Caps_Lock</kbd> | macOS | 切换系统英文输入法 |
