@@ -118,6 +118,27 @@ def _ensure_tables(db: sqlite3.Connection) -> None:
     ) WITHOUT ROWID""")
 
 
+def _load_context_rows(
+    db: sqlite3.Connection,
+    context: str,
+    words: set[str] | None,
+) -> list[tuple[str, float, float, int]]:
+    if words is None:
+        return list(db.execute(
+            "SELECT word, logp, first, tokens FROM scores WHERE context = ?",
+            (context,),
+        ))
+    rows: list[tuple[str, float, float, int]] = []
+    for batch in itertools.batched(sorted(words), 900):
+        placeholders = ",".join("?" for _ in batch)
+        rows.extend(db.execute(
+            f"SELECT word, logp, first, tokens FROM scores "
+            f"WHERE context = ? AND word IN ({placeholders})",
+            (context, *batch),
+        ))
+    return rows
+
+
 def load_cached_scores(
     database: Path,
     contexts: list[str] | tuple[str, ...],
@@ -130,14 +151,10 @@ def load_cached_scores(
     with sqlite3.connect(database, timeout=45) as db:
         _ensure_tables(db)
         for ctx in contexts:
-            rows = db.execute(
-                "SELECT word, logp, first, tokens FROM scores WHERE context = ?",
-                (ctx,),
-            )
-            if words is None:
-                result[ctx] = {w: (lp, f, t) for w, lp, f, t in rows}
-            else:
-                result[ctx] = {w: (lp, f, t) for w, lp, f, t in rows if w in words}
+            result[ctx] = {
+                word: (logp, first, tokens)
+                for word, logp, first, tokens in _load_context_rows(db, ctx, words)
+            }
     return result
 
 
@@ -155,11 +172,7 @@ def score_words_for_context(
         _ensure_tables(db)
         cached = {
             word: (logp, first, tokens)
-            for word, logp, first, tokens in db.execute(
-                "SELECT word, logp, first, tokens FROM scores WHERE context = ?",
-                (context,),
-            )
-            if word in words
+            for word, logp, first, tokens in _load_context_rows(db, context, words)
         }
         missing = sorted(words - cached.keys())
         print(f"[frequency] {tag}vLLM scores: {len(cached):,} cached, {len(missing):,} to score", flush=True)

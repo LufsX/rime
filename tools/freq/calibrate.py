@@ -662,6 +662,19 @@ def blend_base(args) -> None:
     )
 
 
+def require_offline_full_coverage(
+    active: dict[str, tuple[str, int | None]],
+    raw_scores: dict[str, float],
+) -> None:
+    missing_scores = sorted(word for word in active if word not in raw_scores)
+    if missing_scores:
+        sample = ", ".join(missing_scores[:10])
+        raise RuntimeError(
+            f"离线全量构建缺少 {len(missing_scores):,} 个词的评分"
+            f"（示例：{sample}）；请补齐缓存或改用 patch"
+        )
+
+
 def build(args) -> None:
     active, char_rows, word_pinyins, py_groups = read_lexicon(args.dict_dir)
     if not active or not char_rows:
@@ -747,6 +760,9 @@ def build(args) -> None:
             aligned_lp = al["new_med"] + (old_lp - al["old_med"]) * al["scale"]
             raw_scores[word] = raw_word_score(word, aligned_lp, toks, peaks)
             source_kind[word] = "legacy_aligned"
+
+    if args.offline and not is_patch:
+        require_offline_full_coverage(active, raw_scores)
 
     calibration = old_report["calibration"] if is_patch else fit_length_scales(active, raw_scores)
 
