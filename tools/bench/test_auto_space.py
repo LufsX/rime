@@ -12,6 +12,7 @@ SCHEMAS = bench.ALL_SCHEMAS if os.environ.get("RIME_BENCH_ALL_SCHEMAS") else ("l
 
 
 ENTER = (0xFF0D, 0)
+BACKSPACE = (0xFF08, 0)
 LEFT = (0xFF51, 0)
 RIGHT = (0xFF53, 0)
 SHIFT_DOWN = (0xFFE2, 1)
@@ -54,6 +55,9 @@ class AutoSpaceTest(unittest.TestCase):
                 caret = max(0, caret - 1)
             elif (code, 0) == RIGHT:
                 caret = min(len(text), caret + 1)
+            elif (code, 0) == BACKSPACE and caret:
+                text = text[:caret - 1] + text[caret:]
+                caret -= 1
             elif (code, 0) == ENTER or 0x20 <= code <= 0x7E:
                 char = "\n" if (code, 0) == ENTER else chr(code)
                 text = text[:caret] + char + text[caret:]
@@ -73,6 +77,30 @@ class AutoSpaceTest(unittest.TestCase):
         self.assertEqual(self.text_after("ni'hao ", LEFT, "Test,"), "你 Test，好")
         self.assertEqual(self.text_after("ni'hao ", LEFT, RIGHT, "Test", ENTER), "你好 Test")
         self.assertEqual(self.text_after("Test", ENTER, "ni'hao["), "Test 你")
+
+    def test_empty_field(self):
+        self.assertEqual(self.text_after("AI", ENTER), "AI")
+        self.assertEqual(self.text_after("ni ", BACKSPACE, "AI", ENTER), "AI")
+        for before_clear in ("ni ", "ni x"):
+            with self.subTest(before_clear=before_clear):
+                commands = ["OPT\tauto_space\t1", f"KEYS\t{before_clear}", "CLEAR"]
+                commands.extend(f"KEY\t{ord(char):x}\t0" for char in "AI ")
+                rows = bench.run_probe_session(self.probe, self.user_dir, "lufs_pinyin", commands)
+                self.assertEqual(rows[1], ["KEYS", "你"])
+                self.assertEqual(rows[-1], ["KEY", "1", "AI"])
+
+    def test_repeated_separator(self):
+        for extra in range(4):
+            with self.subTest(extra=extra):
+                spaces = " " * max(1, extra)
+                self.assertEqual(
+                    self.text_after("ni'hao ", LEFT, "Test" + " " * (1 + extra)),
+                    "你 Test" + spaces + "好",
+                )
+                self.assertEqual(self.text_after("Test", ENTER, " " * (1 + extra) + "de "), "Test" + spaces + "的")
+                self.assertEqual(self.text_after(*SWITCH, "Test" + " " * (1 + extra)), "Test" + spaces)
+        self.assertEqual(self.text_after("   AI", ENTER), "   AI")
+        self.assertEqual(self.text_after("Test", ENTER, "  de ", auto_space=False), "Test  的")
 
     def test_ascii_switch_and_shift_capitalization(self):
         self.assertEqual(

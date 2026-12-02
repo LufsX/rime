@@ -107,8 +107,16 @@ function M.init(env)
     local context = env.engine.context
     env.code_switches, env.ascii_before_recognizer = code_switches(env.engine.schema.config)
     env.spacing_id = spacing.attach(context)
+    env.update_conn = context.update_notifier:connect(function(ctx)
+        -- 前端清理会话也会触发空更新；只有正在处理的编辑键或上屏可以沿用邻字。
+        if not env.editing and not ctx:is_composing() then
+            spacing.set_neighbors(ctx, "", "")
+        end
+        env.editing = false
+    end)
     env.commit_conn = context.commit_notifier:connect(function(ctx)
         if ctx:get_option("auto_space") then
+            env.editing = true
             spacing.record(ctx, ctx:get_commit_text())
             env.ascii_committed = env.ascii_pending
         end
@@ -140,6 +148,7 @@ end
 
 function M.fini(env)
     env.commit_conn:disconnect()
+    env.update_conn:disconnect()
     env.option_conn:disconnect()
     if env.unhandled_conn then
         env.unhandled_conn:disconnect()
@@ -208,6 +217,7 @@ function M.func(key, env)
 
     local switch_was_pressed = env.switch_press ~= nil
     if switches_with_code(key, env) and context.input ~= "" then
+        env.editing = true
         if env.ascii_pending then
             flush_ascii(env)
         else
@@ -215,11 +225,19 @@ function M.func(key, env)
         end
         return 2
     end
+    env.editing = not key:release() and context:is_composing()
     if key:release() then
         return 2
     end
 
     local repr = key:repr()
+    -- 鼠须管把 Command 快捷键交给应用，Rime 只能看到修饰键本身。
+    if key:super() or repr == "Super_L" or repr == "Super_R" then
+        spacing.set_neighbors(context, "", "")
+    end
+    if spacing.take_repeat_space(context) and repr == "space" and not context:is_composing() then
+        return 1
+    end
     local enter = repr == "Return" or repr == "KP_Enter"
     local modified = key:ctrl() or key:alt() or key:super()
     local char = not modified and printable(key)

@@ -7,6 +7,7 @@
 //   PRED <k>  <ctx_code>  <ctx_text>         -> PRED\t<ctx_ok>\t<c1|c2|...|cK>
 //   KEYS <keys>                              -> KEYS\t<commit_text>
 //   KEY  <keycode_hex> <mask_hex>             -> KEY\t<handled>\t<commit_text>
+//   CLEAR                                     -> CLEAR (frontend clears composition)
 //   CONTROLS                                 -> CONTROLS\t<pass_count>/6\t<detail>
 //
 // Compile on macOS with Squirrel installed:
@@ -190,6 +191,9 @@ int main(int argc, char **argv) {
             print_top_k(api, session, k);
             putchar('\n');
             api->set_option(session, "prediction", False);
+        } else if (strcmp(f[0], "CLEAR") == 0) {
+            api->clear_composition(session);
+            puts("CLEAR");
         } else if (strcmp(f[0], "KEY") == 0 && nf >= 3) {
             int code = (int)strtoul(f[1], NULL, 16);
             int mask = (int)strtoul(f[2], NULL, 16);

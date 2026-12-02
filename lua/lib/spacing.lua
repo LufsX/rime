@@ -102,6 +102,7 @@ function M.set_neighbors(context, left, right)
         state.left = left:sub(utf8.offset(left, -HISTORY_LENGTH) or 1)
         local end_pos = utf8.offset(right, HISTORY_LENGTH + 1)
         state.right = end_pos and right:sub(1, end_pos - 1) or right
+        state.repeat_space = false
     end
 end
 
@@ -109,8 +110,22 @@ function M.record(context, text)
     local state = state_for(context)
     if state then
         local left = state.left .. text
+        state.repeat_space = false
+        if text:sub(-1) == " " then
+            local before = left:sub(1, -2)
+            state.repeat_space = before:match("[A-Za-z0-9]$") ~= nil or M.needs_space(before, state.right)
+        end
         state.left = left:sub(utf8.offset(left, -HISTORY_LENGTH) or 1)
     end
+end
+
+function M.take_repeat_space(context)
+    local state = state_for(context)
+    if state and state.repeat_space then
+        state.repeat_space = false
+        return true
+    end
+    return false
 end
 
 function M.commit(engine, text)
