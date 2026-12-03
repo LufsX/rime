@@ -32,6 +32,8 @@ class AutoSpaceTest(unittest.TestCase):
         ok, prisms = bench.build_temp_user_dir(cls.user_dir, bench.ROOT / "qwen-zh-hans.gram", schemas=SCHEMAS)
         if not ok:
             raise RuntimeError(f"Schema deployment failed ({prisms})")
+        with (cls.user_dir / "custom_phrase.txt").open("a", encoding="utf-8") as phrases:
+            phrases.write("\n第2张U盘\tmixdigit\t100\n")
         for schema in SCHEMAS:
             shutil.copyfile(bench.ROOT / "tools/patch/enable_ascii.yaml", cls.user_dir / f"{schema}.custom.yaml")
         subprocess.run(
@@ -89,6 +91,20 @@ class AutoSpaceTest(unittest.TestCase):
                 self.assertEqual(rows[1], ["KEYS", "你"])
                 self.assertEqual(rows[-1], ["KEY", "1", "AI"])
 
+    def test_consecutive_chinese_commits(self):
+        words = "shangtou liangzhangka de "
+        self.assertEqual(self.text_after("Fast ", words), "Fast 上头两张卡的")
+        self.assertEqual(self.text_after("FastX ", LEFT, words, RIGHT), "Fast 上头两张卡的 X")
+
+    def test_digit_boundaries(self):
+        self.assertEqual(self.text_after("ni 2de "), "你 2 的")
+        self.assertEqual(self.text_after("ni ", (0xFFB2, 0), "de "), "你 2 的")
+        self.assertEqual(self.text_after("ni'hao ", LEFT, "23", RIGHT), "你 23 好")
+        self.assertEqual(self.text_after("ni 2.5de "), "你 2.5 的")
+        self.assertEqual(self.text_after("mixdigit "), "第 2 张U盘")
+        self.assertEqual(self.text_after("ni 2de ", auto_space=False), "你2的")
+        self.assertEqual(self.text_after("ni2"), self.text_after("ni2", auto_space=False))
+
     def test_repeated_separator(self):
         for extra in range(4):
             with self.subTest(extra=extra):
@@ -116,6 +132,7 @@ class AutoSpaceTest(unittest.TestCase):
             with self.subTest(schema=schema):
                 chinese = bench.load_schema_encoder(schema)("ni hao")
                 self.assertEqual(self.text_after(chinese + " ", *SWITCH, "Test", schema=schema), "你好 Test")
+                self.assertEqual(self.text_after(chinese + " 2" + chinese + " ", schema=schema), "你好 2 你好")
 
 
 if __name__ == "__main__":
