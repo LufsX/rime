@@ -245,6 +245,12 @@ function M.func(key, env)
     local enter = repr == "Return" or repr == "KP_Enter"
     local modified = key:ctrl() or key:alt() or key:super()
     local char = not modified and printable(key)
+    if char and char:match("^%d$") and not context:is_composing()
+        and not context:get_option("full_shape") and not context:get_option("ascii_mode") then
+        local left = spacing.neighbors(context)
+        spacing.commit(engine, spacing.format(char, left, ""))
+        return 1
+    end
     if context:get_option("ascii_mode") then
         if env.ascii_pending and context.input == "" then
             env.ascii_pending = false

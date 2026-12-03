@@ -26,8 +26,8 @@ function M.func(key, env)
     local context = engine.context
     if digit then
         if context:get_option("auto_space") then
-            local left, right = spacing.neighbors(context)
-            digit = spacing.format(digit, left, right)
+            local left = spacing.neighbors(context)
+            digit = spacing.format(digit, left, "")
         end
         spacing.commit(engine, digit)
         return 1

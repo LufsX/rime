@@ -53,7 +53,7 @@ function M.format_inside(text)
         local core = token:gsub("[%.%+_%-]+$", "")
         local before = text:sub(pos, first - 1)
         parts[#parts + 1] = before
-        if #core >= 2 then
+        if #core >= 2 or core:match("^%d$") then
             if M.needs_space(before, core) then
                 parts[#parts + 1] = " "
             end
