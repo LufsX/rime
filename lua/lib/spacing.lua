@@ -36,7 +36,8 @@ function M.format(text, left, right)
     if M.needs_space(left, text) then
         text = " " .. text
     end
-    if M.needs_space(text, right) then
+    -- 中文可以连续分词上屏，右侧英文前的分隔等光标离开时再补。
+    if text:match("[A-Za-z0-9]$") and M.needs_space(text, right) then
         text = text .. " "
     end
     return text
@@ -103,6 +104,7 @@ function M.set_neighbors(context, left, right)
         local end_pos = utf8.offset(right, HISTORY_LENGTH + 1)
         state.right = end_pos and right:sub(1, end_pos - 1) or right
         state.repeat_space = false
+        state.pending_separator = false
     end
 end
 
@@ -110,12 +112,20 @@ function M.record(context, text)
     local state = state_for(context)
     if state then
         local left = state.left .. text
+        state.pending_separator = M.needs_space(text, state.right)
         state.repeat_space = false
         if text:sub(-1) == " " then
             local before = left:sub(1, -2)
             state.repeat_space = before:match("[A-Za-z0-9]$") ~= nil or M.needs_space(before, state.right)
         end
         state.left = left:sub(utf8.offset(left, -HISTORY_LENGTH) or 1)
+    end
+end
+
+function M.finish_separator(engine)
+    local state = state_for(engine.context)
+    if state and state.pending_separator then
+        M.commit(engine, " ")
     end
 end
 

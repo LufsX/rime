@@ -55,6 +55,10 @@ local function unhandled(engine, context, key)
     if name:match("_[LR]$") or name == "Caps_Lock" or name == "Eisu_toggle" then
         return
     end
+    if (name == "Right" or name == "End") and not context:is_composing()
+        and not (key:shift() or key:ctrl() or key:alt() or key:super()) then
+        spacing.finish_separator(engine)
+    end
     if RESET[name] or key:ctrl() or key:alt() or key:super()
         or (key:shift() and (name == "Left" or name == "Right" or name == "Delete" or name == "BackSpace")) then
         spacing.set_neighbors(context, "", "")
