@@ -33,6 +33,7 @@ ROOT_FILES = (
     "weasel.yaml",
     "predict.db",
     "qwen-zh-hans.gram",
+    "lua/sentence_rank.bin",
     "LICENSE",
     "README.md",
 )

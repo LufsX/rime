@@ -4,7 +4,7 @@
 schema:
   schema_id: lufs_pinyin
   name: 朙月拼音
-  version: "2026-11-29"
+  version: "2026-12-13"
   author:
     - 佛振 <chen.sst@gmail.com>
     - Modified by Lufs_X <i@isteed.cc>
@@ -57,6 +57,7 @@ engine:
     - script_translator
     - lua_translator@*auto_space*raw
   filters:
+    - lua_filter@*sentence_rank # 离线整句重排
     - simplifier@emoji_suggestion
     - simplifier@traditionalize # 简繁转化
     - lua_filter@*auto_space # 中英混输自动补空格
@@ -151,6 +152,8 @@ translator:
   contextual_suggestions: true
   enable_completion: false
   max_homophones: 10
+  max_sentences: 8
+  sentence_cutoff_threshold: 0.2
 
   preedit_format:
     - xform/([nl])v/$1ü/
@@ -163,7 +166,7 @@ grammar:
   collocation_max_length: 4
   collocation_min_length: 2
   collocation_penalty: -15
-  non_collocation_penalty: -6
+  non_collocation_penalty: -6.5
   weak_collocation_penalty: -24
   rear_penalty: -19
 
