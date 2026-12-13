@@ -11,9 +11,35 @@
 | `build_gram.py` | 提供共享词典索引 `Lexicon`、同音疑点枚举，以及向本地 SQLite 批量写入句中对数概率 `phrase_lp` |
 | `assemble_qwen35_v2.py` | 把原始蒸馏结果组装成 `.gram`：负责分层配额、合入增量池、筛选 2 字非词搭配、恢复条件虚词桥接、清洗同音残片与句尾 `$` 陷阱 |
 | `contrastive.py` 与 `test_contrastive.py` | 在独立训练语料上回放真实错例，请教师模型在三种语境下判别优劣，达成多源共识后微调 `.gram` 权重，附带 8 项单元测试 |
+| `corpus_adjust.py` | 按词边界、同音竞争和跨来源支持度计算动态权重，使用 `blend-corpus` 快照补偿蒸馏搭配的词频变化 |
+| `rank_codec.py` | 编码分块索引和哈夫曼码流，向 `compact.py` 提供正分三元键 |
+| `sentence_rank.py` | 统计分来源的单字、二元和三元文档频率，用已拟合的系数编译 `lua/sentence_rank.bin` |
+| `compact.py` | 量化叶节点搭配权重，压缩编译后的 `.gram` 体积 |
+| `reverse_audit.py` | `mine` 采集训练句的竞争候选，`score` 分教师缓存三语境评分，`apply` 按双教师共识和正确命中记录降权 |
 | `gram_builder.cc` 与 `darts.h` | `Rime::Grammar/1.0` 格式的独立编译、导出与单键查询工具，底层双数组 Trie 使用 BSD-3-Clause 协议的 `darts.h` |
 
-## 常用命令
+## 重建二字跨词搭配和整句重排模型
+
+以下命令使用本地训练缓存与基础 `.gram`，输出路径须为新文件。`--boundary-pairs` 也可用 `--corpus` 直接读取多来源原文，替代 `--stats-keys` 和 `--stats-comp`。
+
+```bash
+gram_cache=tools/.cache/gram
+python3 tools/gram/corpus_adjust.py --boundary-pairs \
+  --base "$gram_cache/ceiling/base.gram" \
+  --protect "$gram_cache/scale1m/a6_clean.audit.json" \
+  --protect "$gram_cache/joint/reviewed.audit.json" \
+  --stats-keys "$gram_cache/ceiling/pairs.tsv" --stats-comp "$gram_cache/ceiling/comp.tsv" \
+  --bigram2 "$gram_cache/qwen35_v24_inc/bigram2.tsv" \
+  --output "$gram_cache/out/candidate.gram"
+
+python3 tools/gram/sentence_rank.py \
+  "$gram_cache"/joint/parts/{finance,forum,it_blog,lccc,literature,medical,news,reviews,weibo,zhihu}.tsv.gz \
+  --output "$gram_cache/out/sentence_rank.bin"
+```
+
+重排编译器依赖 NumPy。每个来源提供一份 UTF-8 TSV 或 TSV.GZ，每行一篇记录，第一列是来源名，其余列是独立的纯汉字片段。各来源从第 0 行开始计数，行号除以 13 余 3 的记录留给系数拟合。重建时需保留原始记录顺序。统计和拟合方法见[蒸馏记录](../docs/gram-distillation.md)。
+
+## 基础模型蒸馏与对比审计
 
 ```bash
 # 1. 导出词表与上下文列表
@@ -46,6 +72,6 @@ python3 tools/gram/assemble_qwen35_v2.py --name release_cand --install
 
 ## 注意事项
 
-- 已完成的 `stage1.tsv`、`bigram2.tsv` 和句中概率缓存可离线重装配。`--enable-bigram2 --b2-boundary-min-contexts 2` 允许接纳少量低于常规 PMI/CLP 门槛的非词典双字键。候选必须符合蒸馏时的筛选底线（PMI ≥ 2.2、CLP ≥ -6），并在至少两个不同的「多字词 + 单字」中满足常规 PMI/CLP 门槛。这些更长的搭配须保留在清洗后的搭配池里。新增双字键沿用句中概率、词头残片与同音审计，权重最高取 `--col-lo` 与 `--b2-hi` 的中点。默认 `0` 关闭扩展。
+- 已完成的 `stage1.tsv`、`bigram2.tsv` 和句中概率缓存可离线重装配。`--enable-bigram2 --b2-boundary-min-contexts 2` 允许接纳少量低于常规 PMI/CLP 门槛的非词典双字键。候选必须符合 PMI ≥ 2.2、CLP ≥ -6 的蒸馏筛选底线，并在至少两个不同的「多字词 + 单字」中满足常规 PMI/CLP 门槛。这些更长的搭配须保留在清洗后的搭配池里。新增双字键沿用句中概率、词头残片与同音审计，权重最高取 `--col-lo` 与 `--b2-hi` 的中点。默认 `0` 关闭扩展。
 - 不要针对评测集或盲测集写任何硬编码白名单，所有错误分析和对比样本采集都只能在独立训练语料或词库结构上进行。
-- 开放候选蒸馏必须用预训练底座 `Qwen3.5-35B-A3B-Base`；经过对齐微调的 `Qwen3.8-27B` 续写分布过窄，只用来做闭集同音比较和判别。
+- 开放候选蒸馏使用预训练底座 `Qwen3.5-35B-A3B-Base`，双教师闭集审计使用 `Qwen4-35B-A3B` 与 `Qwen3.8-27B`。

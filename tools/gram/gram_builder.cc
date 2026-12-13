@@ -197,6 +197,7 @@ int main(int argc, char** argv) {
       if (enc.empty() || enc.find('\0') != std::string::npos) continue;
       kv.emplace_back(std::move(enc), v);
     }
+    if (fin.bad()) { std::cerr << "Failed to read " << argv[2] << "\n"; return 1; }
     if (kv.empty()) { std::cerr << "No valid entries\n"; return 1; }
     std::sort(kv.begin(), kv.end(), [](const auto& a, const auto& b) {
       int c = std::strcmp(a.first.c_str(), b.first.c_str());
@@ -233,6 +234,8 @@ int main(int argc, char** argv) {
     if (!fout) return 1;
     fout.write(reinterpret_cast<const char*>(&hdr), sizeof(hdr));
     fout.write(reinterpret_cast<const char*>(da.array()), da.total_size());
+    fout.close();
+    if (!fout) { std::cerr << "Failed to write " << argv[3] << "\n"; return 1; }
     double mib = (sizeof(hdr) + da.total_size()) / (1024.0 * 1024.0);
     std::cerr << "Built " << argv[3] << " | keys=" << w << " | units=" << da.size()
               << " | size=" << mib << " MiB\n";
@@ -272,6 +275,8 @@ int main(int argc, char** argv) {
         if (!cur.empty()) cur.pop_back();
       }
     }
+    fout.close();
+    if (!fout) { std::cerr << "Failed to write " << argv[3] << "\n"; return 1; }
     std::cerr << "Dumped " << cnt << " keys from " << argv[2] << "\n";
     return 0;
   }

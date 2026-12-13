@@ -122,6 +122,32 @@ class ContrastiveTests(unittest.TestCase):
         self.assertIn("假陷阱词", changes)
         self.assertEqual(changes["假陷阱词"]["after"], 0)
 
+        for missing in (True, False):
+            review = scores.copy()
+            key = (ct.SENTENCE_CONTEXTS[-1][1], "示例0好搭配")
+            if missing:
+                del review[key]
+            else:
+                review[key] = -16
+            _, reviewed = ct.compute_changes(
+                pairs, scores, entries, self.lex, min_margin=1.5,
+                min_sources=3, max_delta=20_000, review_scores=review,
+            )
+            self.assertNotIn("假陷阱词", reviewed)
+            self.assertEqual(changes["新好搭配"], reviewed["新好搭配"])
+
+        _, single = ct.compute_changes(
+            pairs[:1], scores, entries, self.lex, min_margin=1.5,
+            min_sources=1, max_delta=10_000, review_scores=scores, review_full_only=True,
+        )
+        self.assertIn("新好搭配", single)
+        self.assertNotIn("假陷阱词", single)
+        _, double = ct.compute_changes(
+            pairs[:2], scores, entries, self.lex, min_margin=1.5,
+            min_sources=1, max_delta=10_000, review_scores=scores, review_full_only=True,
+        )
+        self.assertEqual(double["假陷阱词"]["after"], 0)
+
     def test_mixed_jianpin_cannot_purge_bad_keys(self) -> None:
         entries = {
             "正常搭配": 140_000,

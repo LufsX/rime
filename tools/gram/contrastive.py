@@ -397,7 +397,7 @@ def replay(
     probe = bench.ensure_probe()
     with tempfile.TemporaryDirectory(prefix="rime-contrastive-") as temp:
         user_dir = Path(temp)
-        ready, prisms = bench.build_temp_user_dir(user_dir, gram, fuzzy_rules)
+        ready, prisms = bench.build_temp_user_dir(user_dir, gram, fuzzy_rules, schemas=schemas)
         if not ready:
             raise RuntimeError(f"Rime deployment failed for {gram}: {prisms}")
         for schema in schemas:
@@ -497,7 +497,7 @@ def score(args) -> None:
     if not texts:
         raise ValueError("No competing pairs to score")
     fs = bg.fs
-    endpoints, key = fs.model_settings()
+    endpoints, key = fs.model_settings(include_reviewers=True)
     matches = [endpoint for endpoint in endpoints if args.teacher is None or endpoint[1] == args.teacher]
     if not matches:
         raise ValueError("Teacher is missing from the configured vLLM endpoints")
@@ -576,6 +576,8 @@ def compute_changes(
     max_delta: int,
     purge_margin: float = 2.5,
     step_scale: float = 5_000.0,
+    review_scores: dict[tuple[str, str], float] | None = None,
+    review_full_only: bool = False,
 ) -> tuple[int, dict[str, dict]]:
     col_lo, col_hi, rear_lo, rear_hi = infer_gram_bounds(entries)
     votes: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
@@ -596,24 +598,35 @@ def compute_changes(
             continue
         if not all(math.isfinite(margin) and margin >= min_margin for margin in margins):
             continue
-        consensus += 1
         strength = min(margins)
         src = pair["source"]
         inputs_list = pair.get("inputs", ())
         is_full = (not inputs_list) or any(len(inp) >= 2 and inp[1] == "full" for inp in inputs_list)
+        demotion_strength = strength
+        if is_full and review_scores is not None:
+            # 复核只约束降权。缺分或有语境不支持时，放弃该票。
+            for prompt in prompts:
+                margin = review_scores.get((prompt, wanted), math.nan) - review_scores.get((prompt, rival), math.nan)
+                if not math.isfinite(margin) or margin < min_margin:
+                    demotion_strength = 0
+                    break
+                demotion_strength = min(demotion_strength, margin)
+        if review_full_only and (not is_full or not demotion_strength):
+            continue
+        consensus += 1
         for ev in events:
             good_cands = [k for k in ev.get("good", ()) if not lex.is_broken_3char_prefix(k)]
             bad_cands = [k for k in ev.get("bad", ()) if k in entries]
             if good_cands:
                 # Prefer non-rear, already-present entry, then shortest collocation to avoid vote fragmentation
                 chosen_good = min(good_cands, key=lambda k: (k.endswith("$"), k not in entries, len(k), k))
-                votes[chosen_good][src].append(strength)
+                votes[chosen_good][src].append(demotion_strength if review_full_only else strength)
             # Only full-code homophone collisions may vote to demote/purge existing gram keys;
             # mixed jianpin collapses unrelated syllables onto valid high-frequency phrases.
-            if is_full and bad_cands:
+            if is_full and bad_cands and demotion_strength:
                 # Target the highest-weighted existing trap key in the rival path
                 chosen_bad = max(bad_cands, key=lambda k: (entries.get(k, 0), -len(k), k))
-                votes[chosen_bad][src].append(-strength)
+                votes[chosen_bad][src].append(-demotion_strength)
 
     changes: dict[str, dict] = {}
     for key, by_source in sorted(votes.items()):
@@ -629,7 +642,7 @@ def compute_changes(
         if med > 0:
             if before > 0:
                 delta = min(max_delta, round(med * step_scale))
-                after = min(hi, max(lo, before + delta))
+                after = max(before, min(hi, max(lo, before + delta)))
             else:
                 if lex.is_broken_3char_prefix(key):
                     continue
@@ -638,7 +651,7 @@ def compute_changes(
                 insert_base = round(lo + 0.12 * (hi - lo))
                 after = min(hi, max(lo, insert_base + offset))
         else:
-            if before <= 0:
+            if before <= 0 or (review_scores is not None and len(evidence) < 2):
                 continue
             strength_neg = abs(med)
             if strength_neg >= purge_margin and key not in lex.all_words:
@@ -659,19 +672,29 @@ def compute_changes(
     return consensus, changes
 
 
-def build(args) -> None:
-    manifest = json.loads(args.pairs.read_text(encoding="utf-8"))
-    if manifest["gram_sha256"] != digest(args.gram.read_bytes()):
-        raise ValueError("Base gram differs from the gram used to collect pairs")
-    scores_uri = args.scores.resolve().as_uri() + "?mode=ro"
+def read_scores(path: Path, texts: set[str]) -> tuple[str, dict[tuple[str, str], float]]:
+    scores_uri = path.resolve().as_uri() + "?mode=ro"
     with sqlite3.connect(scores_uri, uri=True) as db:
-        (teacher,) = db.execute("SELECT model FROM teacher").fetchone()
-        texts = {pair[field] for pair in manifest["pairs"] for field in ("wanted", "rival")}
+        [(teacher,)] = db.execute("SELECT model FROM teacher")
         scores = {
             (prompt, text): logp
             for prompt, text, logp in db.execute("SELECT prompt, text, logp FROM scores")
             if text in texts
         }
+    return teacher, scores
+
+
+def build(args) -> None:
+    manifest = json.loads(args.pairs.read_text(encoding="utf-8"))
+    if manifest["gram_sha256"] != digest(args.gram.read_bytes()):
+        raise ValueError("Base gram differs from the gram used to collect pairs")
+    texts = {pair[field] for pair in manifest["pairs"] for field in ("wanted", "rival")}
+    teacher, scores = read_scores(args.scores, texts)
+    reviewer = review_scores = None
+    if args.review_scores:
+        reviewer, review_scores = read_scores(args.review_scores, texts)
+        if reviewer == teacher:
+            raise ValueError("Demotion review requires a different teacher model")
     lex = bg.Lexicon()
     entries = gram_entries(args.gram)
     consensus, changes = compute_changes(
@@ -684,6 +707,8 @@ def build(args) -> None:
         args.max_delta,
         purge_margin=args.purge_margin,
         step_scale=args.step_scale,
+        review_scores=review_scores,
+        review_full_only=args.review_full_only,
     )
     print(f"{consensus:,}/{len(manifest['pairs']):,} pairs passed teacher consensus; {len(changes):,} supported key changes")
     if not changes:
@@ -702,6 +727,8 @@ def build(args) -> None:
     output.with_suffix(".contrastive.json").write_text(json.dumps({
         "base_sha256": manifest["gram_sha256"],
         "teacher": teacher,
+        "reviewer": reviewer,
+        "review_full_only": args.review_full_only,
         "consensus_pairs": consensus,
         "min_margin": args.min_margin,
         "min_sources": args.min_sources,
@@ -784,6 +811,9 @@ def main() -> None:
     compiling = commands.add_parser("build")
     compiling.add_argument("--pairs", type=Path, required=True)
     compiling.add_argument("--scores", type=Path, required=True)
+    compiling.add_argument("--review-scores", type=Path, help="Second teacher database for demotions and removals")
+    compiling.add_argument("--review-full-only", action="store_true",
+                           help="Require both teachers for promotions too and use only full-code pairs")
     compiling.add_argument("--gram", type=Path, required=True)
     compiling.add_argument("--name", required=True)
     compiling.add_argument("--min-margin", type=float, default=1.5)
@@ -803,6 +833,8 @@ def main() -> None:
 
     args = parser.parse_args()
     if args.run == build:
+        if args.review_full_only and not args.review_scores:
+            parser.error("--review-full-only requires --review-scores")
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.name):
             parser.error("--name must be a plain candidate name")
         if not math.isfinite(args.min_margin) or args.min_margin <= 0 or args.max_delta > 25_000:

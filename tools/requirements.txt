@@ -1,2 +1,3 @@
 pypinyin
 requests
+numpy

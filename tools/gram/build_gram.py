@@ -82,15 +82,19 @@ def fuzzy_py(py: str) -> str:
 
 
 def ensure_builder() -> Path:
-    if BUILDER_BIN.is_file() and BUILDER_BIN.stat().st_mtime >= BUILDER_SRC.stat().st_mtime:
+    last_edit = max(BUILDER_SRC.stat().st_mtime, (GRAM_DIR / "darts.h").stat().st_mtime)
+    if BUILDER_BIN.is_file() and BUILDER_BIN.stat().st_mtime >= last_edit:
         return BUILDER_BIN
     print(f"[builder] compiling {BUILDER_SRC.name} -> {BUILDER_BIN.name}", flush=True)
-    subprocess.run(["c++", "-O3", "-std=c++17", str(BUILDER_SRC), "-o", str(BUILDER_BIN)], check=True)
+    with tempfile.TemporaryDirectory(dir=GRAM_DIR) as tmp:
+        binary = Path(tmp) / BUILDER_BIN.name
+        subprocess.run(["c++", "-O3", "-std=c++17", BUILDER_SRC, "-o", binary], check=True)
+        binary.replace(BUILDER_BIN)
     return BUILDER_BIN
 
 
 class Lexicon:
-    def __init__(self) -> None:
+    def __init__(self, directory: Path | None = None) -> None:
         self.char_wt: dict[str, int] = {}
         self.char_by_py: dict[str, list[tuple[int, str]]] = collections.defaultdict(list)
         self.char_pys: dict[str, list[str]] = collections.defaultdict(list)
@@ -98,7 +102,7 @@ class Lexicon:
         self.word_pys: dict[str, list[str]] = collections.defaultdict(list)
         self.by_tier: dict[str, list[tuple[str, int]]] = {}
 
-        for p in sorted((ROOT / "dicts").glob("*.dict.yaml")):
+        for p in sorted((directory or ROOT / "dicts").glob("*.dict.yaml")):
             tier = p.name.removesuffix(".dict.yaml")
             tier_best: dict[str, int] = {}
             for w, py, wt in util.read_dict(str(p))[1]:

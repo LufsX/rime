@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import math
 from pathlib import Path
 import sys
 
@@ -25,6 +26,52 @@ sys.path.insert(0, str(GRAM_DIR))
 import build_gram as bg
 
 OUT_DIR = bg.CACHE_DIR / "qwen35_v2"
+
+
+def build_increment(args, lex: bg.Lexicon) -> None:
+    """按来源归一化文档频率，为未蒸馏的词和两词组合构造句中语境。"""
+    from corpus_adjust import source_counts
+
+    seen = set()
+    for path in args.exclude_contexts:
+        with path.open(encoding="utf-8") as stream:
+            seen.update(line.split("\t")[1] for line in stream if line.strip())
+    ranks = {}
+    with args.corpus_components.open(encoding="utf-8") as stream:
+        for line in stream:
+            word, df, _ = line.split()
+            if len(word) in (2, 3) and word in lex.all_words and word not in seen and int(df) >= 10:
+                ranks[word] = math.log1p(int(df)) + 0.5
+    with args.corpus_keys.open(encoding="utf-8") as stream:
+        sizes, _ = source_counts(stream.readline())
+        for line in stream:
+            key, df, _, kind, *counts = line.split()
+            if len(key) != 3 or key in seen or not (int(kind) & 1) or int(df) < 6:
+                continue
+            rates = [int(n) * 150_000 / size for n, size in zip(counts, sizes, strict=True) if n != "0"]
+            if len(rates) >= 2:
+                ranks[key] = sum(math.log1p(min(50, rate)) for rate in rates) + 0.25 * len(rates)
+    contexts = sorted(ranks, key=lambda key: (-ranks[key], key))[:args.context_limit]
+
+    # gram_distill 先写每个语境的单词元，再写双词元。单词元行数取自同次运行的 v1 日志。
+    targets = {}
+    with args.unigrams.open(encoding="utf-8") as stream:
+        for _ in range(args.single_token_count):
+            mode, word, _ = stream.readline().split()
+            if mode != "0":
+                raise ValueError("单词元行数超出首个语境")
+            if len(word) <= 2 and word in lex.all_words:
+                targets[word] = lex.all_words[word]
+    if not contexts or not targets:
+        raise ValueError("没有可蒸馏的新上下文或目标词")
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    with (args.out_dir / "lexicon.tsv").open("x", encoding="utf-8") as lexicon:
+        for word, weight in targets.items():
+            lexicon.write(f"{word}\t{len(word)}\t0\t{weight}\n")
+    with (args.out_dir / "contexts.tsv").open("x", encoding="utf-8") as output:
+        for key in contexts:
+            output.write(f"2\t{key}\t{len(key)}\t0\n")
+    print(f"新增上下文 {len(contexts):,}，单词元目标 {len(targets):,}")
 
 
 def main() -> None:
@@ -38,9 +85,29 @@ def main() -> None:
                         help="Retain entries from a previous payload that still occur in the current dictionary")
     parser.add_argument("--retain-contexts", type=Path, action="append", default=[],
                         help="Retain mode 0 and 1 rows from a previous context payload")
+    parser.add_argument("--dict-dir", type=Path, help="基线词典目录")
+    increment = parser.add_argument_group("增量蒸馏")
+    increment.add_argument("--corpus-keys", type=Path, help="带分来源文档频率的词边界搭配表")
+    increment.add_argument("--corpus-components", type=Path, help="分词组件频率表")
+    increment.add_argument("--exclude-contexts", type=Path, nargs="+", help="历次蒸馏上下文表")
+    increment.add_argument("--unigrams", type=Path, help="同一底座的 unigrams.tsv")
+    increment.add_argument("--single-token-count", type=int, help="对应日志中 [lexicon] v1 的值")
+    increment.add_argument("--context-limit", type=int, help="最多保留的新增语境数，默认 120000")
     args = parser.parse_args()
+    inputs = (args.corpus_keys, args.corpus_components, args.exclude_contexts, args.unigrams, args.single_token_count)
+    if args.context_limit is not None or any(item is not None for item in inputs):
+        if args.context_limit is None:
+            args.context_limit = 120_000
+        if not all(inputs) or args.single_token_count < 1 or args.context_limit < 1:
+            parser.error("请提供完整的增量输入和正数的行数上限")
+        if args.expanded or args.retain_lexicon or args.retain_contexts:
+            parser.error("增量蒸馏仅生成未覆盖的上下文，请去掉全量扩展选项")
+        if any((args.out_dir / name).exists() for name in ("lexicon.tsv", "contexts.tsv")):
+            parser.error("请为增量蒸馏指定新的输出目录")
+        build_increment(args, bg.Lexicon(args.dict_dir))
+        return
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    lex = bg.Lexicon()
+    lex = bg.Lexicon(args.dict_dir)
 
     tech_set: set[str] = set()
     for w, _ in lex.by_tier.get("domain_tech", []):
