@@ -12,6 +12,7 @@ import sqlite3
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import quote
 
 ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 LEGACY_CONTEXT = "下面这句话里用到了一个常见词：「"
@@ -28,7 +29,7 @@ CONTEXT = CONTEXTS[0][1]
 BATCH_SIZE = 16
 
 
-def model_settings() -> tuple[list[tuple[str, str]], str]:
+def model_settings(*, include_reviewers: bool = False) -> tuple[list[tuple[str, str]], str]:
     settings = {}
     if ENV_FILE.is_file():
         for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
@@ -37,7 +38,10 @@ def model_settings() -> tuple[list[tuple[str, str]], str]:
                 settings[name.strip()] = value.strip().strip("\"'")
     settings.update(os.environ)
     endpoints = []
-    for entry in settings.get("LLM_ENDPOINTS", "").split(","):
+    configured = settings.get("LLM_ENDPOINTS", "")
+    if include_reviewers and settings.get("CONTRASTIVE_ENDPOINTS"):
+        configured = settings["CONTRASTIVE_ENDPOINTS"]
+    for entry in configured.split(","):
         if entry.strip():
             base, _, model = entry.partition("=")
             if not base.strip() or not model.strip():
@@ -50,6 +54,24 @@ def model_settings() -> tuple[list[tuple[str, str]], str]:
             raise ValueError("请设置 LLM_ENDPOINTS 或 LLM_API_BASE 和 LLM_MODEL，见 tools/.env.example")
         endpoints.append((base.rstrip("/"), model))
     return endpoints, settings.get("LLM_API_KEY") or settings.get("OPENAI_API_KEY", "")
+
+
+def score_cache_path(directory: Path) -> Path:
+    """历史库沿用原模型，其他模型使用独立文件。"""
+    legacy = directory / "scores.sqlite3"
+    try:
+        endpoints, _ = model_settings()
+    except ValueError:
+        # 无服务配置时仍可查看和离线使用原缓存。
+        return legacy
+    model = endpoints[0][1]
+    if legacy.is_file():
+        with sqlite3.connect(legacy.resolve().as_uri() + "?mode=ro", uri=True) as db:
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name='score_models'").fetchone():
+                recorded = dict(db.execute("SELECT context, models FROM score_models"))
+                if all(model in json.loads(recorded.get(ctx, "[]")) for _, ctx, _ in CONTEXTS):
+                    return legacy
+    return directory / f"scores-{quote(model, safe='')}.sqlite3"
 
 
 def post(url: str, key: str, payload: dict, retries: int = 10) -> dict:
@@ -170,6 +192,19 @@ def score_words_for_context(
     tag = f"[{label}] " if label else ""
     with sqlite3.connect(database, timeout=45) as db:
         _ensure_tables(db)
+        endpoints_config, key = model_settings()
+        model = endpoints_config[0][1]
+        all_endpoints = [endpoint for endpoint in endpoints_config if endpoint[1] == model]
+        db.execute("BEGIN IMMEDIATE")
+        recorded = db.execute("SELECT models FROM score_models WHERE context = ?", (context,)).fetchone()
+        if recorded:
+            if model not in json.loads(recorded[0]):
+                raise ValueError(f"{database.name} 的评分模型与 {model} 不匹配")
+        else:
+            if db.execute("SELECT 1 FROM scores WHERE context = ? LIMIT 1", (context,)).fetchone():
+                raise ValueError(f"{database.name} 中已有评分缺少模型信息")
+            db.execute("INSERT INTO score_models VALUES (?, ?)", (context, json.dumps([model])))
+        db.commit()
         cached = {
             word: (logp, first, tokens)
             for word, logp, first, tokens in _load_context_rows(db, context, words)
@@ -179,7 +214,6 @@ def score_words_for_context(
         if not missing:
             return cached
 
-        all_endpoints, key = model_settings()
         # 探测在线节点：若双节点中某一节点暂时 503，自动使用在线健康节点继续运行
         endpoints: list[tuple[str, str]] = []
         prefixes: dict[tuple[str, str], list[int]] = {}
@@ -196,19 +230,8 @@ def score_words_for_context(
             raise RuntimeError("没有可用的 vLLM 节点，请检查 tools/.env 与服务状态")
 
         models = sorted({model for _, model in endpoints})
-        recorded = db.execute("SELECT models FROM score_models WHERE context = ?", (context,)).fetchone()
-        if recorded and not set(models).issubset(json.loads(recorded[0])):
-            # 若原先仅单节点运行，后续双同源模型加入时放行同前缀分词器校验
-            if len({tuple(prefix) for prefix in prefixes.values()}) != 1:
-                raise ValueError(f"当前节点与 {database.name} 的模型版本不同，请使用原模型或移走该评分缓存")
-            merged_models = sorted(set(json.loads(recorded[0])) | set(models))
-            db.execute("UPDATE score_models SET models = ? WHERE context = ?", (json.dumps(merged_models), context))
-            db.commit()
         if len({tuple(prefix) for prefix in prefixes.values()}) != 1:
             raise ValueError("并发节点必须使用相同的分词器")
-        if not recorded:
-            db.execute("INSERT INTO score_models VALUES (?, ?)", (context, json.dumps(models)))
-            db.commit()
         print(f"[frequency] {tag}models: " + ", ".join(models), flush=True)
 
         available: queue.Queue[tuple[str, str]] = queue.Queue()

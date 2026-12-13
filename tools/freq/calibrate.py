@@ -22,7 +22,7 @@ for _p in (str(FREQ_DIR), str(TOOLS / "dict")):
         sys.path.insert(0, _p)
 
 from common import DICTS_DIR, TIER_RULES, load_dict_fixes, norm_pinyin, process_all, read_dict
-from scorer import CONTEXTS, LEGACY_CONTEXT, load_cached_scores, score_words
+from scorer import CONTEXTS, LEGACY_CONTEXT, load_cached_scores, score_cache_path, score_words
 
 CACHE = TOOLS / ".cache" / "frequency"
 REPORT = FREQ_DIR / "report.json"
@@ -662,6 +662,79 @@ def blend_base(args) -> None:
     )
 
 
+def corpus_evidence(path: Path, source_docs: list[int]) -> dict[str, tuple[float, int, int]]:
+    """汇总分词文档频率。单个来源的贡献最多为次高来源的两倍。"""
+    if len(source_docs) < 4 or min(source_docs) <= 0:
+        raise ValueError("需要至少四个非空来源的文档数")
+    evidence = {}
+    with path.open(encoding="utf-8") as stream:
+        for number, line in enumerate(stream, 1):
+            word, tf, *fields = line.rstrip("\n").split("\t")
+            counts = list(map(int, fields))
+            if len(counts) != len(source_docs) or any(
+                count < 0 or count > size for count, size in zip(counts, source_docs)
+            ) or sum(counts) > int(tf):
+                raise ValueError(f"{path}:{number} 分来源文档频率与语料规模不符")
+            df = sum(counts)
+            support = sum(count >= 2 for count in counts)
+            if df < 20 or support < 3:
+                continue
+            rates = sorted(count / max(70_000, size) for count, size in zip(counts, source_docs))
+            rate = sum(rates[:-1]) + min(rates[-1], 2 * rates[-2])
+            evidence[word] = rate, df, support
+    return evidence
+
+
+def blend_corpus(args) -> None:
+    """按同音组对齐字词先验，把实际对数变化保存在快照内供跨词搭配补偿。"""
+    if args.base_weights.resolve() == args.weights_out.resolve():
+        raise ValueError("基线缓存和输出缓存必须使用不同路径")
+    data = load_weights(args.base_weights)
+    if "corpus_blend" in data:
+        raise ValueError("请使用未经语料融合的基线权重缓存")
+    evidence = corpus_evidence(args.frequency, args.source_docs)
+    _, characters, readings, groups = read_lexicon(args.dict_dir)
+    for word, py, weight in characters:
+        readings[word].add(py)
+        groups[py].append(("base_chars", word, weight))
+    protected = {word for word, _ in load_homophone_calibrations()}
+    protected.update(word for word, _ in load_polyphone_weights()[1])
+    protected.update(word for word, _ in load_dict_fixes()[2])
+
+    shifts = {}
+    changes = Counter()
+    for py, entries in groups.items():
+        pool = [(tier, word, weight) for tier, word, weight in entries if weight and word in evidence]
+        if len(pool) < 2:
+            continue
+        scale = sum(weight for _, _, weight in pool) / sum(evidence[word][0] for _, word, _ in pool)
+        for tier, word, weight in pool:
+            if tier not in ("base_chars", "base_core", "ext_common") or word in protected or len(readings[word]) != 1:
+                continue
+            rate, df, support = evidence[word]
+            if df < 50 or support < 4:
+                continue
+            key = f"{word}\t{py}" if tier == "base_chars" else word
+            target = data["characters"] if tier == "base_chars" else data["words"]
+            if target.get(key) != weight:
+                raise ValueError(f"词典与基线快照权重不一致，条目为 {word} {py}")
+            delta = math.log(rate * scale / weight)
+            if abs(delta) < 0.4:
+                continue
+            confidence = math.sqrt(df / (df + 120)) * min(1, support / 6)
+            alpha = 0.35 if tier == "base_chars" else 0.50
+            ceiling = MAX_WEIGHT if tier == "base_chars" else max(weight, TIER_PRIORS[tier][1])
+            shift = max(-2.0, min(2.0, delta)) * confidence * alpha
+            value = integer_weight(weight * math.exp(shift), ceiling)
+            if value != weight:
+                target[key] = value
+                shifts[word] = math.log(value / weight)
+                changes[tier] += 1
+    data["corpus_blend"] = {"source_docs": args.source_docs, "log_shifts": shifts}
+    save_json(args.weights_out, data, compress=True)
+    print(f"[frequency] {dict(changes)} -> {args.weights_out}")
+
+
 def require_offline_full_coverage(
     active: dict[str, tuple[str, int | None]],
     raw_scores: dict[str, float],
@@ -701,7 +774,7 @@ def build(args) -> None:
         previous = cached_data["words"]
 
     scorable = {word for word in active if HAN.search(word)}
-    score_database = CACHE / "scores.sqlite3"
+    score_database = score_cache_path(CACHE)
     legacy_scores = load_cached_scores(score_database, [LEGACY_CONTEXT], scorable)[LEGACY_CONTEXT]
 
     if args.words_file is not None:
@@ -809,8 +882,12 @@ def build(args) -> None:
             "words": dict(sorted(merged_words.items())),
             "word_readings": dict(sorted(merged_readings.items())),
         }
-        if cached_data is not None and "reference_alignment" in cached_data:
-            data["reference_alignment"] = cached_data["reference_alignment"]
+        for field in ("reference_alignment", "base_unigram_blend", "corpus_blend"):
+            if cached_data is not None and field in cached_data:
+                data[field] = cached_data[field]
+        if "corpus_blend" in data:
+            for word in patched_words:
+                data["corpus_blend"]["log_shifts"].pop(word, None)
         # 默认仅在操作仓库词库目录时更新本地缓存；显式指定 --weights-out 时写到指定路径供 sync.py 原子提交。
         # 首次无缓存且存在待标定词时，即使本次 0 个拿到评分，也保存排除待补标词的旧词基线，便于补齐评分后自动补标。
         weights_target = args.weights_out
@@ -917,7 +994,7 @@ def show_status(args) -> None:
     else:
         uncached = {w for w, (_, wt) in active.items() if wt is None or wt <= 10}
 
-    score_db = CACHE / "scores.sqlite3"
+    score_db = score_cache_path(CACHE)
     scored_uncached = 0
     if uncached and score_db.is_file():
         ctx_list = [ctx for _, ctx, _ in CONTEXTS]
@@ -978,6 +1055,12 @@ def main() -> None:
     blending.add_argument("--low-l2-penalty", type=float, default=-2.0)
     blending.add_argument("--low-l2-threshold", type=int, default=3000)
     blending.add_argument("--no-apply", action="store_true")
+    corpus = commands.add_parser("blend-corpus", help="用分来源文档频率校准同音字词，生成供 apply 使用的新快照")
+    corpus.add_argument("--dict-dir", type=Path, default=Path(DICTS_DIR))
+    corpus.add_argument("--base-weights", type=Path, required=True)
+    corpus.add_argument("--weights-out", type=Path, required=True)
+    corpus.add_argument("--frequency", type=Path, required=True, help="每行依次为词、总词频、各来源文档频率，以制表符分隔")
+    corpus.add_argument("--source-docs", type=int, nargs="+", required=True, help="按频率表列顺序给出各来源文档数")
     args = parser.parse_args()
     if args.command == "apply":
         apply_weights(args.dict_dir, load_weights(args.weights_file))
@@ -985,6 +1068,8 @@ def main() -> None:
         align_reference(args)
     elif args.command == "blend-base":
         blend_base(args)
+    elif args.command == "blend-corpus":
+        blend_corpus(args)
     elif args.command == "status":
         show_status(args)
     else:

@@ -11,8 +11,7 @@
     "external_downloads": []
   },
   "models": [
-    "Qwen3.8-27B",
-    "Qwen3.8-27B-Fast"
+    "Qwen3.8-27B"
   ],
   "contexts": [
     {
