@@ -59,8 +59,10 @@ $$\text{Score}(k \to w_2) = \ln P_{\text{dict}}(w_2) + \text{Octagram::Query}(k,
 因为词典本身已经算过一次 $\ln P_{\text{dict}}(w_2)$，如果 `.gram` 里再塞联合概率 $\ln P(k, w_2)$，前缀词频就会被重复算两遍，真正紧俏的固定搭配反而拉不开差距，实测整句首选只能打到 `221/358`。所以这里写入的是点互信息 PMI，再配一点温和的流利度修正：
 
 $$\text{PMI}(k, w_2) = \ln P_{\text{LM}}(w_2 \mid k) - \ln P_{\text{LM}}(w_2)$$
-$$\text{fluency\_adj} = \text{clip}\big((\ln P(w_2 \mid k) + 4.8) \times 0.55,\ -2.0,\ +1.8\big)$$
-$$\text{eff\_bonus} = 1.4 + 0.72 \cdot \text{PMI}(k, w_2) + \text{fluency\_adj} + \text{domain\_boost}$$
+
+$$\text{fluency}_{\text{adj}} = \text{clip}\big((\ln P(w_2 \mid k) + 4.8) \times 0.55,\ -2.0,\ +1.8\big)$$
+
+$$\text{eff}_{\text{bonus}} = 1.4 + 0.72 \cdot \text{PMI}(k, w_2) + \text{fluency}_{\text{adj}} + \text{domain}_{\text{boost}}$$
 
 ### 五套方案 `grammar:` 惩罚参数为什么要改
 
