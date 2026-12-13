@@ -37,6 +37,16 @@ ARCHIVED_27B_V24_PLP = (130_444, 4_077)
 ARCHIVED_27B_DOMAIN_CS = 3_492
 ARCHIVED_27B_PRED_BASE = (69_390, 1_706)
 ARCHIVED_35B_HTTP_V1 = 470_851
+# 独立候选对照、完整编码复核、两批反向审计。三语境分词请求计入 HTTP 总数。
+AUDIT_27B = ((4_194, 135), (21_165, 1_326), (19_608, 1_230), (13_791, 867))
+QWEN4_AUDIT_STAGES = (
+    ("全拼候选判别对照", 4_194, 135, "699 对仅差一字的全拼候选三语境评分，共 58,842 tokens"),
+    ("完整编码候选复核", 12_498, 786, "2,090 对完整编码候选三语境复核"),
+    ("首轮反向错误搭配审计", 19_608, 1_230, "8 领域 67,934 句回放挖掘的 3,383 对竞争句对"),
+    ("二轮反向错误搭配审计", 13_791, 867, "10 领域 160,000 次回放挖掘的 2,355 对竞争句对，共 186,994 tokens"),
+)
+JOINT_CONTEXTS = 120_000
+JOINT_TARGETS = 27_219
 
 PLACEHOLDER_RE = re.compile(r"\{\{([a-zA-Z0-9_]+)\}\}")
 
@@ -90,6 +100,19 @@ def collect_metrics() -> dict:
     v24_dir = CACHE_DIR / "gram" / "qwen35_v24_inc"
     freq_db = CACHE_DIR / "frequency" / "scores.sqlite3"
     cont_dir = CACHE_DIR / "gram" / "contrastive_v23"
+    joint_dir = CACHE_DIR / "gram" / "joint"
+    joint_bytes = sum(file_or_dir_bytes(joint_dir / name) for name in (
+        "original", "old.gram", "parts", "contexts.tsv", "target.tsv", "full",
+        "keys.tsv", "components.tsv", "cond.tsv", "frequency.tsv", "train_audit.tsv",
+        "audit.json", "reviewed.audit.json", "fast.sqlite3", "qwen4.sqlite3", "blind.tsv",
+    )) + file_or_dir_bytes(CACHE_DIR / "gram/scale1m/a6_clean.audit.json")
+    ceiling_bytes = sum(file_or_dir_bytes(CACHE_DIR / "gram" / name) for name in (
+        "ceiling/base.gram", "ceiling/pairs.tsv", "ceiling/comp.tsv",
+        "ceiling/training.tsv", "ceiling/trainw.json", "ceiling/coeff-adjusted-2-3-knots.json",
+        "ceiling/blind.tsv", "ceiling/short.tsv", "ceiling/tech.tsv",
+        "lexicon_ab/distilled/full/bigram2.tsv", "a100_context_v2/distilled/full/bigram2.tsv",
+    ))
+    prune_blind_bytes = file_or_dir_bytes(CACHE_DIR / "gram/prune/blind.tsv")
     tok_idx = CACHE_DIR / "gram" / "lexicon_tok_index.json"
     part_db = CACHE_DIR / "predict" / "particles.sqlite3"
 
@@ -107,6 +130,9 @@ def collect_metrics() -> dict:
         + file_or_dir_bytes(v24_dir)
         + file_or_dir_bytes(freq_db)
         + file_or_dir_bytes(cont_dir)
+        + joint_bytes
+        + ceiling_bytes
+        + prune_blind_bytes
         + freq_aux_b
         + file_or_dir_bytes(tok_idx)
         + file_or_dir_bytes(part_db)
@@ -162,6 +188,9 @@ def collect_metrics() -> dict:
     pred_evals = ARCHIVED_27B_PRED_BASE[0] + part_evals
     pred_reqs = ARCHIVED_27B_PRED_BASE[1] + part_reqs
 
+    audit_27b_evals, audit_27b_reqs = map(sum, zip(*AUDIT_27B))
+    qwen4_evals = sum(row[1] for row in QWEN4_AUDIT_STAGES)
+    qwen4_reqs = sum(row[2] for row in QWEN4_AUDIT_STAGES)
     active_27b_evals = (
         freq_rows
         + ARCHIVED_27B_EARLY_JSONL[0]
@@ -171,6 +200,7 @@ def collect_metrics() -> dict:
         + dict_audit_rows
         + pred_evals
         + cont_rows
+        + audit_27b_evals
     )
     active_27b_reqs = (
         freq_reqs
@@ -181,6 +211,7 @@ def collect_metrics() -> dict:
         + dict_audit_reqs
         + pred_reqs
         + cont_reqs
+        + audit_27b_reqs
     )
     all_27b_evals = active_27b_evals + ARCHIVED_27B_INIT_FREQ[0] + ARCHIVED_27B_OPEN_TRIAL[0]
     all_27b_reqs = active_27b_reqs + ARCHIVED_27B_INIT_FREQ[1] + ARCHIVED_27B_OPEN_TRIAL[1]
@@ -199,11 +230,23 @@ def collect_metrics() -> dict:
     v24_rear = line_count(v24_dir / "rear.tsv")
     v24_seqs = 604_493
 
-    native_35b_seqs = v2_seqs + v24_seqs
+    joint_full_dir = joint_dir / "full"
+    joint_s1 = line_count(joint_full_dir / "stage1.tsv")
+    joint_rear = line_count(joint_full_dir / "rear.tsv")
+    joint_uni = line_count(joint_full_dir / "unigrams.tsv")
+    joint_seqs = JOINT_CONTEXTS + 3
+    joint_tok_evals = JOINT_CONTEXTS * JOINT_TARGETS
+    native_35b_seqs = v2_seqs + v24_seqs + joint_seqs
     total_35b_seqs = ARCHIVED_35B_HTTP_V1 + native_35b_seqs
     v1_tok_evals = v2_ctx * count_single_token_lex(v2_dir / "lexicon.tsv")
     v24_tok_evals = 1_977_000_000
-    total_tok_evals = v1_tok_evals + v24_tok_evals
+    total_tok_evals = v1_tok_evals + v24_tok_evals + joint_tok_evals
+    total_35b_native_records = (
+        v2_s1 + v2_s2 + v2_rear + v2_uni
+        + v24_s1 + v24_s2 + v24_b2 + v24_rear + v24_uni
+        + joint_s1 + joint_rear + joint_uni
+    )
+    prune_blind_lines = line_count(CACHE_DIR / "gram/prune/blind.tsv")
 
     bench_jsons = sorted(p.name for p in (CACHE_DIR / "bench").glob("*.json")) if (CACHE_DIR / "bench").is_dir() else []
 
@@ -216,6 +259,20 @@ def collect_metrics() -> dict:
         "v24_dir_b": file_or_dir_bytes(v24_dir),
         "freq_db_b": file_or_dir_bytes(freq_db),
         "cont_dir_b": file_or_dir_bytes(cont_dir),
+        "joint_b": joint_bytes,
+        "ceiling_b": ceiling_bytes,
+        "prune_blind_b": prune_blind_bytes,
+        "prune_blind_lines": prune_blind_lines,
+        "joint_seqs": joint_seqs,
+        "joint_tok_evals": joint_tok_evals,
+        "joint_s1": joint_s1,
+        "joint_rear": joint_rear,
+        "joint_uni": joint_uni,
+        "total_35b_native_records": total_35b_native_records,
+        "audit_27b_evals": audit_27b_evals,
+        "audit_27b_reqs": audit_27b_reqs,
+        "qwen4_evals": qwen4_evals,
+        "qwen4_reqs": qwen4_reqs,
         "freq_aux_b": freq_aux_b,
         "tok_idx_b": file_or_dir_bytes(tok_idx),
         "part_db_b": file_or_dir_bytes(part_db),
@@ -270,10 +327,10 @@ def collect_metrics() -> dict:
 
 
 def build_template_context(m: dict) -> dict[str, str]:
-    active_http_total = m["active_27b_reqs"] + ARCHIVED_35B_HTTP_V1
-    all_http_total = m["all_27b_reqs"] + ARCHIVED_35B_HTTP_V1
-    active_eval_total = m["active_27b_evals"] + m["total_35b_seqs"]
-    all_eval_total = m["all_27b_evals"] + m["total_35b_seqs"]
+    active_http_total = m["active_27b_reqs"] + m["qwen4_reqs"] + ARCHIVED_35B_HTTP_V1
+    all_http_total = m["all_27b_reqs"] + m["qwen4_reqs"] + ARCHIVED_35B_HTTP_V1
+    active_eval_total = m["active_27b_evals"] + m["qwen4_evals"] + m["total_35b_seqs"]
+    all_eval_total = m["all_27b_evals"] + m["qwen4_evals"] + m["total_35b_seqs"]
 
     return {
         "total_cache_mib": fmt_mib(m["total_cache_b"], 0),
@@ -286,6 +343,27 @@ def build_template_context(m: dict) -> dict[str, str]:
         "freq_aux_mib": fmt_mib(m["freq_aux_b"], 1),
         "freq_total_mib": fmt_mib(m["freq_db_b"] + m["freq_aux_b"], 0),
         "cont_dir_mib": fmt_mib(m["cont_dir_b"], 1),
+        "joint_mib": fmt_mib(m["joint_b"], 0),
+        "ceiling_mib": fmt_mib(m["ceiling_b"], 0),
+        "prune_blind_mib": fmt_mib(m["prune_blind_b"]),
+        "prune_blind_lines": f"{m['prune_blind_lines']:,}",
+        "joint_contexts": f"{JOINT_CONTEXTS:,}",
+        "joint_targets": f"{JOINT_TARGETS:,}",
+        "joint_seqs": f"{m['joint_seqs']:,}",
+        "joint_tok_evals": f"{m['joint_tok_evals']:,}",
+        "joint_s1": f"{m['joint_s1']:,}",
+        "joint_rear": f"{m['joint_rear']:,}",
+        "joint_uni": f"{m['joint_uni']:,}",
+        "total_35b_native_records": f"{m['total_35b_native_records']:,}",
+        "qwen4_audit_rows": "\n".join(
+            f"| {name} | `{evals:,}` | `{reqs:,}` | {desc} |"
+            for name, evals, reqs, desc in QWEN4_AUDIT_STAGES
+        ),
+        "pred_base_reqs": f"{ARCHIVED_27B_PRED_BASE[1]:,}",
+        "audit_27b_evals": f"{m['audit_27b_evals']:,}",
+        "audit_27b_reqs": f"{m['audit_27b_reqs']:,}",
+        "qwen4_evals": f"{m['qwen4_evals']:,}",
+        "qwen4_reqs": f"{m['qwen4_reqs']:,}",
         "part_db_mib": fmt_mib(m["part_db_b"], 1),
         "tok_idx_mib": fmt_mib(m["tok_idx_b"], 1),
         "pred_tsv_mib": fmt_mib(m["pred_tsv_b"], 1),
@@ -337,7 +415,9 @@ def build_template_context(m: dict) -> dict[str, str]:
         "total_35b_seqs": f"{m['total_35b_seqs']:,}",
         "total_35b_seqs_wan": f"{m['total_35b_seqs'] / 1e4:.1f}",
         "v1_tok_evals": f"{m['v1_tok_evals']:,}",
+        "v1_tok_evals_yi": f"{m['v1_tok_evals'] / 1e8:.2f}",
         "v24_tok_evals": f"{m['v24_tok_evals']:,}",
+        "v24_tok_evals_yi": f"{m['v24_tok_evals'] / 1e8:.2f}",
         "total_tok_evals_yi": f"{m['total_tok_evals'] / 1e8:.2f}",
         "active_http_total_wan": f"{active_http_total / 1e4:.1f}",
         "all_http_total_wan": f"{all_http_total / 1e4:.1f}",

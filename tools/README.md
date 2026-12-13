@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | `tools/dict/` | 拉取上游词库、统一生成词典头部、纠音去重、过滤可自然拼出的冗余词 | [dict/README.md](dict/README.md) |
 | `tools/freq/` | 三语境词频打分、多音字与多音词分权、同音微调与离线权重回写 | [freq/README.md](freq/README.md) |
-| `tools/gram/` | `qwen-zh-hans.gram` 全词表 PMI 蒸馏、同音与对比审计、二进制编译 | [gram/README.md](gram/README.md) |
+| `tools/gram/` | 全词表 PMI 蒸馏、跨词搭配标定、同音审计与离线整句重排模型编译 | [gram/README.md](gram/README.md) |
 | `tools/predict/` | `predict.db` 联想候选生成、结构助词门控、编译与逐字节往返校验 | [predict/README.md](predict/README.md) |
 | `tools/bench/` | 调用本机 `librime` 跑 18 个整句场景与 7 类专项共 491 项端到端回归测试 | [bench/README.md](bench/README.md) |
 | `tools/docs/` | 设计原理、实验复盘、评测结果，以及总账渲染脚本 `update_ledger.py` 与 Markdown 模板目录 `templates/` | 见下方文档列表 |
@@ -37,7 +37,7 @@ python3 tools/predict/validate.py
 
 # 跑单测、快速基准回归与刷新模型算力总账
 python3 -m unittest discover -s tools/bench -p 'test_*.py'
-python3 -m unittest tools/gram/test_contrastive.py
+python3 -m unittest discover -s tools/gram -p 'test_*.py'
 python3 tools/bench/run_bench.py
 python3 tools/docs/update_ledger.py
 
