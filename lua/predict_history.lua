@@ -2,12 +2,15 @@ local is_han = require("lib.han")
 local M = {}
 
 local function han_text(text)
+    local has_han = false
     for _, cp in utf8.codes(text) do
-        if cp ~= 0x20 and not is_han(cp) then
+        if is_han(cp) then
+            has_han = true
+        elseif cp ~= 0x20 then
             return false
         end
     end
-    return text ~= ""
+    return has_han
 end
 
 local function original_query(composition, candidate)
@@ -45,7 +48,7 @@ local function capture(ctx)
     if segment:has_tag("prediction") then
         -- OpenCC wraps converted candidates as "simplified". Keep the native iteration limit.
         kind = "prediction"
-    elseif ctx:get_option("traditionalization") then
+    elseif ctx:get_option("traditionalization") or ctx:get_option("auto_space") then
         local candidate = segment:get_selected_candidate()
         if candidate and han_text(candidate.text) then
             text = original_query(composition, candidate)

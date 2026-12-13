@@ -1,5 +1,5 @@
 local spacing = require("lib.spacing")
-local RAW_TAGS = {"uppercase", "camel", "email", "url", "url_plus"}
+local RAW_TAGS = {"uppercase", "camel", "email", "html", "url", "url_plus"}
 
 local function auto_space(input, env)
     local context = env.engine.context
@@ -16,7 +16,7 @@ local function auto_space(input, env)
     for candidate in input:iter() do
         local start = candidate.start
         if start ~= previous_start then
-            prefix = start == 0 and left or spacing.prefix(context, start)
+            prefix = start == 0 and left or (left .. spacing.prefix(context, start))
             previous_start = start
         end
         local text = candidate.text
@@ -38,7 +38,7 @@ local function translate_raw(input, segment, env)
         if segment:has_tag(tag) then
             local left, right = spacing.neighbors(context)
             if segment.start > 0 then
-                left = spacing.prefix(context, segment.start)
+                left = left .. spacing.prefix(context, segment.start)
             end
             if segment._end < #context.input then
                 right = ""

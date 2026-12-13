@@ -6,7 +6,17 @@ local RESET = {
     Up = true, Down = true, Home = true, End = true, Page_Up = true, Page_Down = true,
     Escape = true, Insert = true,
 }
+local NEWLINE = {
+    Return = true, KP_Enter = true, Linefeed = true,
+}
 local MODIFIER_SWITCHES = {Shift_L = true, Shift_R = true, Control_L = true, Control_R = true}
+local KEYPAD_OPS = {
+    [0xFFAA] = "*",
+    [0xFFAB] = "+",
+    [0xFFAD] = "-",
+    [0xFFAE] = ".",
+    [0xFFAF] = "/",
+}
 local NEUTRAL_KEYCODE = 0
 
 local function code_switches(config)
@@ -25,16 +35,16 @@ local function code_switches(config)
             end
             local switches = {}
             if bindings then
-                for _, name in ipairs(bindings:keys()) do
-                    if bindings:get_value(name):get_string() == "commit_code" then
-                        switches[KeyEvent(name).keycode] = name
+                for _, key_name in ipairs(bindings:keys()) do
+                    if bindings:get_value(key_name):get_string() == "commit_code" then
+                        switches[KeyEvent(key_name).keycode] = key_name
                     end
                 end
             end
-            return switches, not recognizer_seen
+            return switches, not recognizer_seen, true
         end
     end
-    return {}, false
+    return {}, false, false
 end
 
 local function printable(key)
@@ -42,17 +52,32 @@ local function printable(key)
     if code >= 0xFFB0 and code <= 0xFFB9 then
         return string.char(code - 0xFFB0 + 0x30)
     end
+    if KEYPAD_OPS[code] then
+        return KEYPAD_OPS[code]
+    end
     if code >= 0x20 and code <= 0x7E then
         return string.char(code)
     end
 end
 
-local function unhandled(engine, context, key)
+local function unhandled(env, context, key)
+    local engine = env.engine
     if key:release() or not context:get_option("auto_space") then
         return
     end
+    if env.newline_recorded then
+        env.newline_recorded = false
+        return
+    end
     local name = key:repr():match("[^+]+$")
-    if name:match("_[LR]$") or name == "Caps_Lock" or name == "Eisu_toggle" then
+    if name:match("_[LR]$") then
+        return
+    end
+    if name == "Caps_Lock" or name == "Eisu_toggle" then
+        -- 未启用 Rime ascii_composer 时，Caps_Lock / Eisu_toggle 会切向系统输入法，无法跟踪外部输入。
+        if not env.has_ascii_composer then
+            spacing.set_neighbors(context, "", "")
+        end
         return
     end
     if (name == "Right" or name == "End") and not context:is_composing()
@@ -64,7 +89,7 @@ local function unhandled(engine, context, key)
         spacing.set_neighbors(context, "", "")
         return
     end
-    if name == "Return" or name == "KP_Enter" then
+    if NEWLINE[name] then
         spacing.record(context, "\n")
         return
     end
@@ -109,11 +134,14 @@ end
 
 function M.init(env)
     local context = env.engine.context
-    env.code_switches, env.ascii_before_recognizer = code_switches(env.engine.schema.config)
+    env.code_switches, env.ascii_before_recognizer, env.has_ascii_composer = code_switches(env.engine.schema.config)
     env.spacing_id = spacing.attach(context)
+    env.newline_recorded = false
+    env.editing = false
+    env.bare_shift = nil
     env.update_conn = context.update_notifier:connect(function(ctx)
-        -- 前端清理会话也会触发空更新；只有正在处理的编辑键或上屏可以沿用邻字。
-        if not env.editing and not ctx:is_composing() then
+        -- 前端清理会话也会触发空更新；只有内部上屏/清理或刚触发的删空/提交可以沿用邻字。
+        if not env.editing and not spacing.is_committing(ctx) and not ctx:is_composing() then
             spacing.set_neighbors(ctx, "", "")
         end
         env.editing = false
@@ -127,7 +155,7 @@ function M.init(env)
     end)
     if context.unhandled_key_notifier then
         env.unhandled_conn = context.unhandled_key_notifier:connect(function(ctx, key)
-            unhandled(env.engine, ctx, key)
+            unhandled(env, ctx, key)
         end)
     end
     env.option_conn = context.option_update_notifier:connect(function(ctx, option)
@@ -175,7 +203,7 @@ local function raw_commit(engine, keep_selection)
     end
     local prefix, consumed = spacing.prefix(context, #input, true)
     local raw = input:sub(consumed + 1)
-    local formatted = spacing.format(spacing.format_inside(raw), prefix ~= "" and prefix or left, right)
+    local formatted = spacing.format(spacing.format_inside(raw), left .. prefix, right)
     if raw == "" or formatted == raw then
         return 2
     end
@@ -211,6 +239,8 @@ end
 function M.func(key, env)
     local engine = env.engine
     local context = engine.context
+    env.newline_recorded = false
+    env.editing = false
     if not context:get_option("auto_space") then
         env.switch_press = nil
         return 2
@@ -221,7 +251,6 @@ function M.func(key, env)
 
     local switch_was_pressed = env.switch_press ~= nil
     if switches_with_code(key, env) and context.input ~= "" then
-        env.editing = true
         if env.ascii_pending then
             flush_ascii(env)
         else
@@ -229,21 +258,78 @@ function M.func(key, env)
         end
         return 2
     end
-    env.editing = not key:release() and context:is_composing()
+    local repr = key:repr()
+    local base_name = repr:match("[^+]+$")
+    local is_shift = base_name == "Shift_L" or base_name == "Shift_R"
     if key:release() then
+        -- 聊天软件（如 Telegram）常在非编码态直接拦截 Shift+Return 换行而不转发 Return，
+        -- 鼠须管仅能看到孤立的 Shift 按下与松开；非切换用途的孤立 Shift 释放时清空邻字。
+        if env.bare_shift and key.keycode == env.bare_shift then
+            env.bare_shift = nil
+            if not context:is_composing() then
+                spacing.set_neighbors(context, "", "")
+            end
+        end
         return 2
     end
+    if is_shift then
+        if not context:is_composing() and not env.code_switches[key.keycode]
+            and not key:ctrl() and not key:alt() and not key:super() then
+            env.bare_shift = key.keycode
+        else
+            env.bare_shift = nil
+        end
+    else
+        env.bare_shift = nil
+    end
 
-    local repr = key:repr()
-    -- 鼠须管把 Command 快捷键交给应用，Rime 只能看到修饰键本身。
-    if key:super() or repr == "Super_L" or repr == "Super_R" then
+    local modified = key:ctrl() or key:alt() or key:super()
+    -- 仅在非编码态按键入口统一执行空闲过期检查，编码期间保留同一次输入的邻字。
+    if not context:is_composing() then
+        spacing.expire_if_stale(context)
+    end
+    -- 仅对确实会改变编码并可能删空输入的退格/删除/取消键开启一次性的 editing 保护，
+    -- 避免 Right 或修饰键等不产生 update_notifier 的按键留下跨事件标志干扰前端 CLEAR。
+    if context:is_composing() and not modified and (
+        (base_name == "BackSpace" and context.caret_pos > 0)
+        or (base_name == "Delete" and context.caret_pos < #context.input)
+        or base_name == "Escape"
+    ) then
+        env.editing = true
+    end
+
+    -- 鼠须管会把 Command 及部分应用拦截的 Option / Control 快捷键交给应用，Rime 只能看到修饰键本身。
+    if key:super() or base_name == "Super_L" or base_name == "Super_R"
+        or base_name == "Alt_L" or base_name == "Alt_R"
+        or ((base_name == "Control_L" or base_name == "Control_R") and not env.code_switches[key.keycode]) then
         spacing.set_neighbors(context, "", "")
+    end
+    -- 未启用 Rime ascii_composer 时，按 Caps_Lock / Eisu_toggle 切系统输入法必须清空邻字。
+    if not env.has_ascii_composer and (base_name == "Caps_Lock" or base_name == "Eisu_toggle") then
+        spacing.set_neighbors(context, "", "")
+        return 2
     end
     if spacing.take_repeat_space(context) and repr == "space" and not context:is_composing() then
         return 1
     end
-    local enter = repr == "Return" or repr == "KP_Enter"
-    local modified = key:ctrl() or key:alt() or key:super()
+    local raw_enter = repr == "Return" or repr == "KP_Enter"
+    local newline_key = NEWLINE[base_name] == true
+    -- 非编码态下直接记录换行或清空快捷键上下文，避免依赖 unhandled_key_notifier 导致漏记。
+    if not context:is_composing() then
+        if newline_key then
+            if modified then
+                spacing.set_neighbors(context, "", "")
+            else
+                spacing.record(context, "\n")
+                env.newline_recorded = true
+            end
+            return 2
+        elseif modified and not base_name:match("_[LR]$") then
+            spacing.set_neighbors(context, "", "")
+            return 2
+        end
+    end
+
     local char = not modified and printable(key)
     if char and char:match("^%d$") and not context:is_composing()
         and not context:get_option("full_shape") and not context:get_option("ascii_mode") then
@@ -261,14 +347,19 @@ function M.func(key, env)
                 engine:process_key(KeyEvent(NEUTRAL_KEYCODE, 0))
             end
             if repr == "BackSpace" then
-                context:pop_input()
-                if context.input == " " then
-                    context:clear()
+                local input = context.input
+                if #input <= 1 or (#input == 2 and input:sub(1, 1) == " ") then
+                    env.ascii_pending = false
+                    env.ascii_committed = false
+                    spacing.clear(context)
+                else
+                    context:pop_input(1)
                 end
                 return 1
             elseif repr == "Escape" then
                 env.ascii_pending = false
-                context:clear()
+                env.ascii_committed = false
+                spacing.clear(context)
                 return 1
             elseif char == " " then
                 env.ascii_pending = false
@@ -277,8 +368,15 @@ function M.func(key, env)
             elseif char then
                 context:push_input(char)
                 return 1
-            elseif enter or RESET[repr] or repr == "Left" or repr == "Right" or repr == "Delete" then
-                flush_ascii(env, enter)
+            elseif raw_enter or (newline_key and not modified) then
+                flush_ascii(env, true)
+                spacing.record(context, "\n")
+                env.newline_recorded = true
+            elseif newline_key and modified then
+                flush_ascii(env, true)
+                spacing.set_neighbors(context, "", "")
+            elseif RESET[repr] or repr == "Left" or repr == "Right" or repr == "Delete" then
+                flush_ascii(env, false)
             end
             return 2
         elseif context.input == "" and char then
@@ -301,8 +399,8 @@ function M.func(key, env)
         end
     end
 
-    if context.input ~= "" and (enter or (repr == "space" and not context:has_menu())) then
-        return raw_commit(engine, not enter)
+    if context.input ~= "" and (raw_enter or (repr == "space" and not context:has_menu())) then
+        return raw_commit(engine, not raw_enter)
     end
     return 2
 end
