@@ -234,8 +234,11 @@ def apply_structural_particle(key: str, result: list[str], preferred: list[str],
     if choice is None:
         return result
     p, slot = choice
-    if p in result or any(item.startswith(p) or item.startswith("+" + p) for item in result):
+    if p in result:
         return result
+    # 「的人」等具体续写优先保留，有空位时仍可单独选「的」。
+    if any(item.removeprefix("+").startswith(p) for item in result):
+        return (result + [p])[:MAX_CANDIDATES]
     idx = min(slot, len(result))
     return (result[:idx] + [p] + result[idx:])[:MAX_CANDIDATES]
 
@@ -401,6 +404,32 @@ def rank(key, legacy, corpus, generated, manual, lexicon, core, places, proper, 
     return apply_structural_particle(key, result, preferred, particle_scores)
 
 
+def refine_tech_predictions(table, tech_keys, tech_words, core, curated):
+    """四字术语缺少续写时，用末两字的联想与词典交叉验证。"""
+    for key in tech_keys:
+        if len(key) != 4 or key in curated:
+            continue
+        options = table.get(key, [])
+        if options and (len(options) != 1 or len(options[0]) != 1):
+            continue
+        suffix = key[-2:]
+        tails = [
+            text for text in table.get(suffix, [])
+            if len(text) >= 2 and not is_echo(key, text)
+            and (suffix + text in tech_words or suffix + text in core)
+        ]
+        # 跨库去重会把「测试用例」等常用术语归入核心库，至少要有一个技术库搭配佐证。
+        if not any(suffix + text in tech_words for text in tails):
+            tails = []
+        # 单独的并列连词不提供具体的术语续写。
+        if options and options[0] in {"与", "和", "及"}:
+            options = []
+        if tails or options:
+            table[key] = (options + tails)[:MAX_CANDIDATES]
+        else:
+            table.pop(key, None)
+
+
 def find_build_predict(explicit: Path | None) -> Path:
     if explicit is not None:
         if not explicit.is_file():
@@ -418,7 +447,7 @@ def find_build_predict(explicit: Path | None) -> Path:
 def format_native_tsv(table: dict[str, list[str]]) -> str:
     """Format table as librime-predict stdin: key<TAB>candidate<TAB>weight."""
     lines = []
-    for key, options in table.items():
+    for key, options in sorted(table.items()):
         clean = [opt.removeprefix("+") for opt in options]
         total = len(clean)
         for idx, text in enumerate(clean):
@@ -492,12 +521,13 @@ def main():
     corpus = read_corpus(corpus_paths, keys, chars)
     default = ([], [])
     table = {}
-    for key in sorted(keys):
+    for key in keys:
         options = rank(key, legacy[key], corpus[key], generated.get(key, default), manual.get(key, default),
                        lexicon, core, place_keys, proper, qwen35=qwen35.get(key), particle_scores=particles.get(key))
         if options:
             table[key] = options
 
+    refine_tech_predictions(table, tech_keys & keys, dom_tech, core, manual.keys() | generated.keys())
     tsv_text = format_native_tsv(table)
     if args.output.suffix == ".db":
         build_predict = find_build_predict(args.build_predict)

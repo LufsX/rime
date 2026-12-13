@@ -30,7 +30,7 @@
 - **四层词库**：共 16 个分库、`345,385` 条词，约 `9.00 MiB`。按基础、扩展、专业领域、流行兴趣拆分，可在 `extended.dict.yaml` 中注释掉不需要的词库。详见 [词库说明](dicts/README.md)
 - **长句语言模型**：自带 `20.45 MiB`、`3,534,418` 条搭配的 `qwen-zh-hans.gram`。模型由 `Qwen3.5-35B-A3B-Base` 蒸馏并结合多领域语料联合标定，由 `Qwen4-35B-A3B` 与 `Qwen3.8-27B` 复核容易抢占首选的搭配。详见 [语言模型蒸馏记录](tools/docs/gram-distillation.md)
 - **离线整句重排**：自带 `18.17 MiB` 的 `lua/sentence_rank.bin`，按上下文从最多 8 条整句候选中重排首选，详见 [基准测试与实测表现](tools/docs/benchmarks.md)
-- **上屏联想**：自带 `2.27 MiB` 的 `predict.db`，使用 Rime 官方 `librime-predict` 插件。部署后按 <kbd>F2</kbd> 打开方案菜单勾选「联想」即可启用，推荐手机使用。联想候选跟随简繁开关。继续打字、敲标点或按 <kbd>Esc</kbd> 会自动收起候选
+- **上屏联想**：自带 `2.38 MiB` 的 `predict.db`，使用 Rime 官方 `librime-predict` 插件。部署后按 <kbd>F2</kbd> 打开方案菜单勾选「联想」即可启用，推荐手机使用。联想候选跟随简繁开关。继续打字、敲标点或按 <kbd>Esc</kbd> 会自动收起候选
 
 ### 默认按键
 
