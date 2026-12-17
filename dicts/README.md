@@ -1,6 +1,6 @@
 # 词库说明
 
-`dicts/` 下共有 16 个词库文件，合计 `345,385` 条词、约 `9.00 MiB`。所有词库按四层前缀命名，由根目录的 [extended.dict.yaml](../extended.dict.yaml) 统一引入；平时用不上的领域库或兴趣库，直接在 `extended.dict.yaml` 里注释掉对应行再重新部署即可。
+`dicts/` 下共有 16 个词库文件，合计 `345,384` 条词、约 `9.00 MiB`。所有词库按四层前缀命名，由根目录的 [extended.dict.yaml](../extended.dict.yaml) 统一引入；平时用不上的领域库或兴趣库，直接在 `extended.dict.yaml` 里注释掉对应行再重新部署即可。
 
 ## 四层结构与规模
 
@@ -18,7 +18,7 @@
 | | 按需开关 | `domain_medical.dict.yaml` | 14,377 | 453 KiB | 医学、临床检验与药学词汇 |
 | | 按需开关 | `domain_food.dict.yaml` | 7,534 | 222 KiB | 菜名、地方小吃、食材与饮品 |
 | | 按需开关 | `domain_animal.dict.yaml` | 6,382 | 184 KiB | 动物与生物物种名 |
-| **L4 流行** | 按个人偏好 | `extra_net.dict.yaml` | 73,876 | 1.87 MiB | 搜狗网络热词与口语流行表达 |
+| **L4 流行** | 按个人偏好 | `extra_net.dict.yaml` | 73,875 | 1.87 MiB | 搜狗网络热词与口语流行表达 |
 | | 按个人偏好 | `extra_acg.dict.yaml` | 73,842 | 1.95 MiB | 萌娘百科与东方 Project 词条 |
 | | 按个人偏好 | `extra_minecraft.dict.yaml` | 1,936 | 65 KiB | Minecraft 物品、方块与生物译名 |
 | | 按个人偏好 | `extra_emoji.dict.yaml` | 1,533 | 43 KiB | 主词库未收录的 Emoji 触发兜底词，权重封顶 `2,000` |
